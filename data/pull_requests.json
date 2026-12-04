@@ -1,8 +1,63 @@
 {
   "generated_at": "2026-12-04T03:25:45.732149Z",
-  "repos_tracked": 14,
-  "pr_count": 20,
+  "repos_tracked": 34,
+  "pr_count": 88,
   "pull_requests": [
+    {
+      "repo": "JeelGajera/jspdf-md-renderer",
+      "pr_number": 104,
+      "pr_title": "feat: add opt-in link.underline option",
+      "pr_url": "https://github.com/JeelGajera/jspdf-md-renderer/pull/104",
+      "author": "rootsiemen",
+      "state": "open",
+      "linked_issue_numbers": [
+        78
+      ]
+    },
+    {
+      "repo": "JeelGajera/jspdf-md-renderer",
+      "pr_number": 105,
+      "pr_title": "feat: make #anchor links jump to headings in the PDF",
+      "pr_url": "https://github.com/JeelGajera/jspdf-md-renderer/pull/105",
+      "author": "rootsiemen",
+      "state": "open",
+      "linked_issue_numbers": [
+        85
+      ]
+    },
+    {
+      "repo": "JeelGajera/jspdf-md-renderer",
+      "pr_number": 109,
+      "pr_title": "feat: let callers supply image data via image.load",
+      "pr_url": "https://github.com/JeelGajera/jspdf-md-renderer/pull/109",
+      "author": "rootsiemen",
+      "state": "open",
+      "linked_issue_numbers": [
+        87
+      ]
+    },
+    {
+      "repo": "JeelGajera/jspdf-md-renderer",
+      "pr_number": 110,
+      "pr_title": "feat: add codeBlock.highlight hook for syntax highlighting (closes #86)",
+      "pr_url": "https://github.com/JeelGajera/jspdf-md-renderer/pull/110",
+      "author": "rootsiemen",
+      "state": "open",
+      "linked_issue_numbers": [
+        86
+      ]
+    },
+    {
+      "repo": "JeelGajera/jspdf-md-renderer",
+      "pr_number": 111,
+      "pr_title": "perf: draw same-style words with one text call (closes #88)",
+      "pr_url": "https://github.com/JeelGajera/jspdf-md-renderer/pull/111",
+      "author": "rootsiemen",
+      "state": "open",
+      "linked_issue_numbers": [
+        88
+      ]
+    },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
       "pr_number": 90,
@@ -89,6 +144,83 @@
       "state": "open",
       "linked_issue_numbers": [
         29
+      ]
+    },
+    {
+      "repo": "aden-hive/hive",
+      "pr_number": 7359,
+      "pr_title": "[Feature] Route raw exceptions in GraphExecutor to existing retry logic",
+      "pr_url": "https://github.com/aden-hive/hive/pull/7359",
+      "author": "bhusareMayur",
+      "state": "open",
+      "linked_issue_numbers": [
+        5105
+      ]
+    },
+    {
+      "repo": "aden-hive/hive",
+      "pr_number": 7397,
+      "pr_title": "docs(readme): fix hive open CLI mismatch in quickstart",
+      "pr_url": "https://github.com/aden-hive/hive/pull/7397",
+      "author": "Aashutosh-Mahajan",
+      "state": "open",
+      "linked_issue_numbers": [
+        6176
+      ]
+    },
+    {
+      "repo": "aden-hive/hive",
+      "pr_number": 7400,
+      "pr_title": "docs(readme): clarify hive CLI repo-root requirement (Fixes #6176)",
+      "pr_url": "https://github.com/aden-hive/hive/pull/7400",
+      "author": "pxlcrtiv",
+      "state": "open",
+      "linked_issue_numbers": [
+        6176
+      ]
+    },
+    {
+      "repo": "aden-hive/hive",
+      "pr_number": 7535,
+      "pr_title": "docs: document LLM provider selection, error handling and runtime switching",
+      "pr_url": "https://github.com/aden-hive/hive/pull/7535",
+      "author": "krisnaparahita",
+      "state": "open",
+      "linked_issue_numbers": [
+        2573
+      ]
+    },
+    {
+      "repo": "arc53/DocsGPT",
+      "pr_number": 3370,
+      "pr_title": "feat(connectors): add Fireflies MCP connector preset",
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3370",
+      "author": "krisnaparahita",
+      "state": "open",
+      "linked_issue_numbers": [
+        2936
+      ]
+    },
+    {
+      "repo": "arc53/DocsGPT",
+      "pr_number": 3374,
+      "pr_title": "feat(connectors): add Fireflies MCP connector preset (#2936)",
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3374",
+      "author": "jeffdrizzy",
+      "state": "open",
+      "linked_issue_numbers": [
+        2936
+      ]
+    },
+    {
+      "repo": "arc53/DocsGPT",
+      "pr_number": 3380,
+      "pr_title": "feat: add Todoist MCP connector preset",
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3380",
+      "author": "sameer727",
+      "state": "open",
+      "linked_issue_numbers": [
+        2903
       ]
     },
     {
@@ -202,6 +334,17 @@
       ]
     },
     {
+      "repo": "kestra-io/kestra",
+      "pr_number": 23400,
+      "pr_title": "fix(flows): activate error navigation from keyboard",
+      "pr_url": "https://github.com/kestra-io/kestra/pull/23400",
+      "author": "sanketpatel32",
+      "state": "open",
+      "linked_issue_numbers": [
+        23389
+      ]
+    },
+    {
       "repo": "kubernetes/kubernetes",
       "pr_number": 144639,
       "pr_title": "e2e: make sure the NFS test server has nfsd threads before it's used",
@@ -221,6 +364,612 @@
       "state": "open",
       "linked_issue_numbers": [
         144622
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34926,
+      "pr_title": "Add Kansai dialect entry to regional dialects JSON",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34926",
+      "author": "Paulinetherese",
+      "state": "open",
+      "linked_issue_numbers": [
+        34924
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34928,
+      "pr_title": "Add etiquette for public spaces in Japan",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34928",
+      "author": "Paulinetherese",
+      "state": "open",
+      "linked_issue_numbers": [
+        34927
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34934,
+      "pr_title": "theme: add new Midnight Ramen theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34934",
+      "author": "07-Vignesh",
+      "state": "open",
+      "linked_issue_numbers": [
+        34931
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34944,
+      "pr_title": "content: add new regional dialect entry",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34944",
+      "author": "AlexTakao",
+      "state": "open",
+      "linked_issue_numbers": [
+        34939
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34947,
+      "pr_title": "theme: add new Plaza Snow theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34947",
+      "author": "itzzhazzy",
+      "state": "open",
+      "linked_issue_numbers": [
+        34946
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34951,
+      "pr_title": "fix(content): add missing punctuation to Konnichiwa example sentence",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34951",
+      "author": "rohitkumar329",
+      "state": "open",
+      "linked_issue_numbers": [
+        34930
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34954,
+      "pr_title": "fix: correct Japanese grammar JSON syntax",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34954",
+      "author": "Raj-kumar18",
+      "state": "open",
+      "linked_issue_numbers": [
+        34952
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34957,
+      "pr_title": "content: add new regional dialect entry",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34957",
+      "author": "Vignesh1231234",
+      "state": "open",
+      "linked_issue_numbers": [
+        34956
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34958,
+      "pr_title": "content: add new video game quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34958",
+      "author": "Vignesh1231234",
+      "state": "open",
+      "linked_issue_numbers": [
+        34955
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34961,
+      "pr_title": "fix(kana): prevent missing correct answers in quiz options",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34961",
+      "author": "namangoyal176-10",
+      "state": "open",
+      "linked_issue_numbers": [
+        28102
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34963,
+      "pr_title": "fix: restore pronunciation when speech synthesis voices are unavailable",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34963",
+      "author": "namangoyal176-10",
+      "state": "open",
+      "linked_issue_numbers": [
+        30123
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34969,
+      "pr_title": "content: add new anime quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34969",
+      "author": "asxxb",
+      "state": "open",
+      "linked_issue_numbers": [
+        34967
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34973,
+      "pr_title": "fixed issue #84",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34973",
+      "author": "ankit2008-aky",
+      "state": "open",
+      "linked_issue_numbers": [
+        34970
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34976,
+      "pr_title": "content: add new cultural etiquette tip",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34976",
+      "author": "adarshpatil-07",
+      "state": "open",
+      "linked_issue_numbers": [
+        34974
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34978,
+      "pr_title": "content: add video game quote 892",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34978",
+      "author": "adarshpatil-07",
+      "state": "open",
+      "linked_issue_numbers": [
+        34968
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34986,
+      "pr_title": "content: add new grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34986",
+      "author": "francis-r-code",
+      "state": "open",
+      "linked_issue_numbers": [
+        34985
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 34987,
+      "pr_title": "fix(kana): show standard spelling when alternative romaji is accepted",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/34987",
+      "author": "codelikepreety",
+      "state": "open",
+      "linked_issue_numbers": [
+        34982
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35004,
+      "pr_title": "fix(kana): correct answer validation in mixed Hiragana/Katakana mode",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35004",
+      "author": "namangoyal176-10",
+      "state": "open",
+      "linked_issue_numbers": [
+        28638
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35007,
+      "pr_title": "content: add new video game quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35007",
+      "author": "yashverma-cyber",
+      "state": "open",
+      "linked_issue_numbers": [
+        35005
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35012,
+      "pr_title": "content: add new japanese proverb",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35012",
+      "author": "aridepai17",
+      "state": "open",
+      "linked_issue_numbers": [
+        34983
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35014,
+      "pr_title": "content: add new japanese false friend",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35014",
+      "author": "aridepai17",
+      "state": "open",
+      "linked_issue_numbers": [
+        34909
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35018,
+      "pr_title": "content: add new trivia question",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35018",
+      "author": "etolip",
+      "state": "open",
+      "linked_issue_numbers": [
+        35017
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35020,
+      "pr_title": "content: add new video game quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35020",
+      "author": "tanmaysainighy",
+      "state": "open",
+      "linked_issue_numbers": [
+        34889
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35021,
+      "pr_title": "content: add new grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35021",
+      "author": "iderek937",
+      "state": "open",
+      "linked_issue_numbers": [
+        35019
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35035,
+      "pr_title": "content: add new common mistake",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35035",
+      "author": "pranavprasad25",
+      "state": "open",
+      "linked_issue_numbers": [
+        35026
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35036,
+      "pr_title": "fix: added new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35036",
+      "author": "AnthonyCampana",
+      "state": "open",
+      "linked_issue_numbers": [
+        35028
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 344,
+      "pr_title": "[Internals]: split the single file into a package without behaviour change",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/344",
+      "author": "neila31",
+      "state": "open",
+      "linked_issue_numbers": [
+        30
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 345,
+      "pr_title": "[Performance] Precompile rule pattern tables at module load (fixes #142)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/345",
+      "author": "abbasali014311",
+      "state": "open",
+      "linked_issue_numbers": [
+        142
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 401,
+      "pr_title": "Fix #156: port DESER001 to Go (gob.Decode / yaml.Unmarshal)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/401",
+      "author": "gagerdas3",
+      "state": "open",
+      "linked_issue_numbers": [
+        156
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 403,
+      "pr_title": "feat: scan .env files with SEC001-SEC005 (#147)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/403",
+      "author": "taniajackline1",
+      "state": "open",
+      "linked_issue_numbers": [
+        147
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 408,
+      "pr_title": "docs: drop false C# support claim; fix skill rule count 90 -&gt; 102 (fixes #375)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/408",
+      "author": "razamiss00",
+      "state": "open",
+      "linked_issue_numbers": [
+        375
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 409,
+      "pr_title": "Port SSTI001 to Ruby \u2014 ERB.new and render inline: with user input (fixes #207)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/409",
+      "author": "caliphajaleeb",
+      "state": "open",
+      "linked_issue_numbers": [
+        207
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 415,
+      "pr_title": "Regenerate REFERENCE.md rule table and pin it in selftest (fixes #376)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/415",
+      "author": "raviyogitan",
+      "state": "open",
+      "linked_issue_numbers": [
+        376
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 432,
+      "pr_title": "Add positive fixtures for the rules that never fired (fixes #372)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/432",
+      "author": "alivianeil",
+      "state": "open",
+      "linked_issue_numbers": [
+        372
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 436,
+      "pr_title": "feat: port TIMEOUT001 to Go \u2014 http.Client with no timeout (#303)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/436",
+      "author": "taniajackline1",
+      "state": "open",
+      "linked_issue_numbers": [
+        303
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 438,
+      "pr_title": "[Rule]: new rule EVAL007 \u2014 Ruby require / require_relative / load with user-controlled path (Fixes #367)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/438",
+      "author": "aladdinbhor3",
+      "state": "open",
+      "linked_issue_numbers": [
+        367
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 442,
+      "pr_title": "[JWT001] Port to Ruby \u2014 JWT.decode with verification disabled (fixes #211)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/442",
+      "author": "zgule3",
+      "state": "open",
+      "linked_issue_numbers": [
+        211
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 447,
+      "pr_title": "Fix #390: CMD002 recognises allowlist-validated variables (Python)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/447",
+      "author": "kiranhassan1472",
+      "state": "open",
+      "linked_issue_numbers": [
+        390
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 448,
+      "pr_title": "Port CRY003 to Ruby \u2014 DES/3DES/RC4 via OpenSSL::Cipher (Fixes #288)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/448",
+      "author": "gabrielbrooks0",
+      "state": "open",
+      "linked_issue_numbers": [
+        288
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 450,
+      "pr_title": "Port CRY005 to Ruby \u2014 zero IV into CBC and DES cipher use",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/450",
+      "author": "raviyogitan",
+      "state": "open",
+      "linked_issue_numbers": [
+        290
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 452,
+      "pr_title": "Port TIMEOUT001 to Ruby \u2014 HTTParty calls with no timeout (fixes #362)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/452",
+      "author": "EJacob8",
+      "state": "open",
+      "linked_issue_numbers": [
+        362
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 455,
+      "pr_title": "Port EXC001 to Go \u2014 empty err check swallows errors (fixes #361)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/455",
+      "author": "shiastatus125",
+      "state": "open",
+      "linked_issue_numbers": [
+        361
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 457,
+      "pr_title": "Port EXC001 to Go \u2014 flag empty `if err != nil {}` (fixes #361)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/457",
+      "author": "brooklynstebler3",
+      "state": "open",
+      "linked_issue_numbers": [
+        361
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 458,
+      "pr_title": "Port CMP001 to Ruby: flag secret == comparisons",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/458",
+      "author": "ahsanalihassan12",
+      "state": "open",
+      "linked_issue_numbers": [
+        286
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 459,
+      "pr_title": "CMD003 stays silent on literal-assigned command variables (fixes #391)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/459",
+      "author": "alexanderpascher00",
+      "state": "open",
+      "linked_issue_numbers": [
+        391
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 461,
+      "pr_title": "Port AUTH001 to PHP: Laravel Route:: and Symfony #[Route] (#164)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/461",
+      "author": "maryamhassan0078",
+      "state": "open",
+      "linked_issue_numbers": [
+        164
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 464,
+      "pr_title": "Add EVAL008: dynamic require/import with user-controlled specifier (JS)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/464",
+      "author": "h06304790",
+      "state": "open",
+      "linked_issue_numbers": [
+        370
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 514,
+      "pr_title": "[Rule]: XSS007 \u2014 Ruby ERB escaping bypass via raw / html_safe (Closes #216)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/514",
+      "author": "yoursraza",
+      "state": "open",
+      "linked_issue_numbers": [
+        216,
+        372
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 517,
+      "pr_title": "tests: add EXC001 fixtures for Python and PHP (fixes #498)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/517",
+      "author": "lthompson26",
+      "state": "open",
+      "linked_issue_numbers": [
+        498
+      ]
+    },
+    {
+      "repo": "mlco2/codecarbon",
+      "pr_number": 1461,
+      "pr_title": "docs: update dashboard screenshot",
+      "pr_url": "https://github.com/mlco2/codecarbon/pull/1461",
+      "author": "KLGani",
+      "state": "open",
+      "linked_issue_numbers": [
+        1423
+      ]
+    },
+    {
+      "repo": "sandstorm-io/sandstorm",
+      "pr_number": 3782,
+      "pr_title": "docs: align inbound SMTP port documentation with installer behavior",
+      "pr_url": "https://github.com/sandstorm-io/sandstorm/pull/3782",
+      "author": "erensh27",
+      "state": "open",
+      "linked_issue_numbers": [
+        3680
+      ]
+    },
+    {
+      "repo": "sandstorm-io/sandstorm",
+      "pr_number": 3783,
+      "pr_title": "install.sh, recover-sandcats.sh: Lowercase all domain and hostname inputs (fixes #3641)",
+      "pr_url": "https://github.com/sandstorm-io/sandstorm/pull/3783",
+      "author": "Abhirup0",
+      "state": "open",
+      "linked_issue_numbers": [
+        3641
+      ]
+    },
+    {
+      "repo": "sandstorm-io/sandstorm",
+      "pr_number": 3787,
+      "pr_title": "Fix(issue): #3665 GitHub primary email on account creation",
+      "pr_url": "https://github.com/sandstorm-io/sandstorm/pull/3787",
+      "author": "Ahmedkhan78",
+      "state": "open",
+      "linked_issue_numbers": [
+        3665
+      ]
+    },
+    {
+      "repo": "sandstorm-io/sandstorm",
+      "pr_number": 3788,
+      "pr_title": "Make apiPath examples end with \"/\"",
+      "pr_url": "https://github.com/sandstorm-io/sandstorm/pull/3788",
+      "author": "CodeXAniket",
+      "state": "open",
+      "linked_issue_numbers": [
+        3654
+      ]
+    },
+    {
+      "repo": "sandstorm-io/sandstorm",
+      "pr_number": 3792,
+      "pr_title": "Grain list: allow sorting by app",
+      "pr_url": "https://github.com/sandstorm-io/sandstorm/pull/3792",
+      "author": "AnkushMittal552",
+      "state": "open",
+      "linked_issue_numbers": [
+        3527
       ]
     }
   ]
