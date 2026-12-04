@@ -218,6 +218,9 @@ def fetch_repo_prs(repo: str, token: str | None) -> tuple[list[dict], dict[int, 
     for raw in items:
         if not isinstance(raw, dict):
             continue
+        author = raw.get("user") or {}
+        if author.get("type") == "Bot" or author.get("login", "").endswith("[bot]"):
+            continue
         prs.append(normalize_pr(raw, repo))
         if raw.get("number") is not None:
             bodies[raw["number"]] = raw.get("body") or ""
