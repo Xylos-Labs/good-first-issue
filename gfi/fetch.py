@@ -37,6 +37,7 @@ Notes:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -317,6 +318,9 @@ def update_readme_table(readme_text: str, table: str) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="Fetch and summarize without writing files")
+    args = parser.parse_args(argv)
     repos = parse_repo_list(REPOS_FILE.read_text(encoding="utf-8"))
     if not repos:
         print(f"No repos found in {REPOS_FILE}", file=sys.stderr)
@@ -367,33 +371,37 @@ def main(argv: list[str] | None = None) -> int:
         "issue_count": len(all_issues),
         "issues": all_issues,
     }
-    ISSUES_FILE.parent.mkdir(parents=True, exist_ok=True)
-    ISSUES_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    if not args.dry_run:
+        ISSUES_FILE.parent.mkdir(parents=True, exist_ok=True)
+        ISSUES_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
-    pr_payload = {
-        "generated_at": payload["generated_at"],
-        "repos_tracked": len(repos),
-        "pr_count": len(all_prs),
-        "pull_requests": all_prs,
-    }
-    PRS_FILE.write_text(json.dumps(pr_payload, indent=2) + "\n", encoding="utf-8")
+        pr_payload = {
+            "generated_at": payload["generated_at"],
+            "repos_tracked": len(repos),
+            "pr_count": len(all_prs),
+            "pull_requests": all_prs,
+        }
+        PRS_FILE.write_text(json.dumps(pr_payload, indent=2) + "\n", encoding="utf-8")
 
-    rows = build_repo_rows(repos, meta, counts, pr_counts)
-    table = render_repo_table(rows)
-    if README_FILE.exists():
-        old_text = README_FILE.read_text(encoding="utf-8")
-        new_text = update_readme_table(old_text, table)
-        if new_text != old_text:
-            README_FILE.write_text(new_text, encoding="utf-8")
-            print("Updated the tracked-repos table in README.md")
-        else:
-            print("README.md markers not found, table not updated", file=sys.stderr)
+        rows = build_repo_rows(repos, meta, counts, pr_counts)
+        table = render_repo_table(rows)
+        if README_FILE.exists():
+            old_text = README_FILE.read_text(encoding="utf-8")
+            new_text = update_readme_table(old_text, table)
+            if new_text != old_text:
+                README_FILE.write_text(new_text, encoding="utf-8")
+                print("Updated the tracked-repos table in README.md")
+            else:
+                print("README.md markers not found, table not updated", file=sys.stderr)
 
     print(
         f"Fetched {len(all_issues)} issues and {len(all_prs)} linked PRs "
         f"from {len(repos) - len(failed)}/{len(repos)} repos."
     )
-    print(f"Wrote {ISSUES_FILE} and {PRS_FILE}")
+    if args.dry_run:
+        print("Dry run: no files written.")
+    else:
+        print(f"Wrote {ISSUES_FILE} and {PRS_FILE}")
     return 0
 
 
