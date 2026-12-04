@@ -1,8 +1,23 @@
-# Good First Issue
+<p align="center">
+  <a href="https://goodfirstissue.xyloslabs.com" target="_blank">
+    <img src="assets/readme-logo.svg" alt="Good First Issue">
+  </a>
+</p>
 
-Make your first open-source contribution. This repo tracks repositories with
-open issues labelled `good first issue` or `help wanted`, starting with the
-Xylos-Labs projects and a few popular open-source repos.
+<p align="center">
+  <a href="https://github.com/Xylos-Labs/good-first-issue/stargazers"><img src="https://img.shields.io/github/stars/Xylos-Labs/good-first-issue" alt="GitHub stars"></a>
+  <a href="https://github.com/Xylos-Labs/good-first-issue/network/members"><img src="https://img.shields.io/github/forks/Xylos-Labs/good-first-issue" alt="GitHub forks"></a>
+  <a href="https://github.com/Xylos-Labs/good-first-issue/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Xylos-Labs/good-first-issue" alt="License: MIT"></a>
+  <a href="https://github.com/Xylos-Labs/good-first-issue/issues"><img src="https://img.shields.io/github/issues/Xylos-Labs/good-first-issue" alt="Open issues"></a>
+</p>
+
+---
+
+Welcome!
+
+**Good First Issue** is an initiative to curate easy pickings from popular projects, so developers who have never contributed to open source can get started quickly.
+
+Open-source maintainers are always looking to get more people involved, but new developers generally think it is challenging to become a contributor. We believe getting developers to fix super-easy issues removes the barrier for future contributions. This is why Good First Issue exists.
 
 **Browse all new good first issues at [goodfirstissue.xyloslabs.com](https://goodfirstissue.xyloslabs.com) - new good first issues are listed there.**
 
@@ -38,6 +53,24 @@ The table above is refreshed daily by the refresh workflow (see
 tracked-issue search on GitHub. The raw data behind the table lives in
 `data/issues.json` (issues, with a `linked_prs` field per issue) and
 `data/pull_requests.json` (open pull requests linked to tracked issues).
+
+## Adding a new project
+
+You are welcome to add a new project to Good First Issue, and we encourage all projects - old and new, big and small.
+
+**[Suggest a repository by opening a request issue](../../issues/new?template=suggest_repo.md)**
+
+To maintain the quality of projects in Good First Issue, please make sure the GitHub repository meets the following criteria:
+
+| Requirement | Description |
+| --- | --- |
+| Good First Issues | At least 3 open issues with beginner-friendly labels (`good first issue`, `help wanted`, etc.) |
+| Active Maintenance | Recent commits and activity |
+| README.md | Detailed setup instructions |
+| CONTRIBUTING.md | Guidelines for new contributors |
+| License | Valid open source license |
+
+Once your suggestion is reviewed and approved, it will be added to the tracked list above.
 
 ## Add a repository
 
@@ -77,6 +110,12 @@ python -m unittest discover -s tests -v
 A scheduled workflow runs the fetch daily at 06:00 UTC and commits
 `data/issues.json`, `data/pull_requests.json` and `README.md` back to `main`
 when they change.
+
+## Contributors
+
+Thanks to everyone who contributes to Good First Issue.
+
+[![Contributors](https://contrib.rocks/image?repo=Xylos-Labs/good-first-issue)](https://github.com/Xylos-Labs/good-first-issue/graphs/contributors)
 
 ## License
 
