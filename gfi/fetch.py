@@ -14,6 +14,7 @@ both labels is listed once, with both labels recorded in "matched_labels".
 Linked PRs: for each repo the open pull requests (up to 30) are fetched, and
 a PR is linked to a tracked issue when the PR title or body mentions the
 issue number as "#<number>" (for example "Fixes #123" or "closes #45").
+With a token, GitHub's manually linked issues are also included.
 Links are recorded per issue ("linked_prs") and in data/pull_requests.json.
 
 Usage:
@@ -24,7 +25,8 @@ Environment:
         authenticated (5,000 requests/hour). Without a token the API allows
         only 60 requests/hour from the caller's IP. One run makes 4 requests
         per repo (metadata, one issues call per label, one pull-request call),
-        so the default 14-repo list needs about 56 requests unauthenticated.
+        plus one GraphQL request for manual links when authenticated and the
+        repo has both tracked issues and open PRs.
 
 Notes:
     - The list-issues endpoint returns pull requests too; those are filtered
@@ -231,10 +233,54 @@ def fetch_repo_prs(repo: str, token: str | None) -> tuple[list[dict], dict[int, 
     return prs, bodies, ""
 
 
+def fetch_manual_pr_links(repo: str, prs: list[dict], token: str) -> dict[int, set[int]]:
+    """Fetch manually linked issues for this repo's open PRs in one request."""
+    owner, name = repo.split("/", 1)
+    numbers = [pr["pr_number"] for pr in prs if isinstance(pr["pr_number"], int)]
+    if not numbers:
+        return {}
+    # GitHub allows at most 10 manual issue links per PR.
+    selections = "\n".join(
+        f"pr{n}: pullRequest(number: {n}) {{"
+        " closingIssuesReferences(first: 10, userLinkedOnly: true)"
+        " { nodes { number repository { nameWithOwner } } } }"
+        for n in numbers
+    )
+    query = (
+        "query($owner: String!, $name: String!) {"
+        f" repository(owner: $owner, name: $name) {{ {selections} }} }}"
+    )
+    payload = {"query": query, "variables": {"owner": owner, "name": name}}
+    request = urllib.request.Request(
+        f"{API_BASE}/graphql",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={**build_headers(token), "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        result = json.load(response)
+    repository = (result.get("data") or {}).get("repository")
+    if result.get("errors") or not repository:
+        raise ValueError("GitHub did not return manual PR links")
+
+    links: dict[int, set[int]] = {}
+    for number in numbers:
+        pr = repository.get(f"pr{number}") or {}
+        connection = pr.get("closingIssuesReferences") or {}
+        links[number] = {
+            node["number"]
+            for node in connection.get("nodes") or []
+            if node and node["repository"]["nameWithOwner"].casefold() == repo.casefold()
+        }
+    return links
+
+
 def link_prs_to_issues(
-    issues: list[dict], prs: list[dict], raw_pr_bodies: dict[int, str]
+    issues: list[dict],
+    prs: list[dict],
+    raw_pr_bodies: dict[int, str],
+    manual_links: dict[int, set[int]] | None = None,
 ) -> list[dict]:
-    """Link PRs to tracked issues by #<number> mentions in title or body.
+    """Link PRs by GitHub manual links and #<number> mentions in title or body.
 
     Only links to issues present in the tracked list for the same repo.
     Returns the PRs that link to at least one tracked issue, with
@@ -243,12 +289,14 @@ def link_prs_to_issues(
     tracked = {issue["number"] for issue in issues}
     by_number = {issue["number"]: issue for issue in issues}
     linked: list[dict] = []
+    manual_links = manual_links or {}
     for pr in prs:
-        text = pr["pr_title"] + "\n" + raw_pr_bodies.get(pr["pr_number"], "")
-        refs = [n for n in extract_issue_refs(text) if n in tracked]
+        number = pr["pr_number"]
+        text = pr["pr_title"] + "\n" + raw_pr_bodies.get(number, "")
+        refs = tracked.intersection(set(extract_issue_refs(text)) | manual_links.get(number, set()))
         if not refs:
             continue
-        pr["linked_issue_numbers"] = sorted(set(refs))
+        pr["linked_issue_numbers"] = sorted(refs)
         linked.append(pr)
         for number in pr["linked_issue_numbers"]:
             by_number[number]["linked_prs"].append(pr["pr_number"])
@@ -361,7 +409,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Warning: {repo} PRs not fetched: {pr_error}", file=sys.stderr)
             prs = []
             bodies = {}
-        linked = link_prs_to_issues(issues, prs, bodies)
+        manual_links = {}
+        if token and issues and prs:
+            try:
+                manual_links = fetch_manual_pr_links(repo, prs, token)
+            except (OSError, ValueError) as exc:
+                print(f"Warning: {repo} manual PR links not fetched: {exc}", file=sys.stderr)
+        linked = link_prs_to_issues(issues, prs, bodies, manual_links)
         pr_counts[repo] = len(linked)
         all_issues.extend(issues)
         all_prs.extend(linked)
