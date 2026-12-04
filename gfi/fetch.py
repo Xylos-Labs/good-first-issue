@@ -67,17 +67,21 @@ def parse_repo_list(text: str) -> list[str]:
     """Parse a repositories.txt body into a list of "owner/repo" strings.
 
     Blank lines and lines starting with "#" are ignored. Duplicates are
-    removed, keeping the first occurrence. Entries without a "/" are skipped.
+    removed, keeping the first occurrence. Invalid entries raise ValueError.
     """
     repos: list[str] = []
+    invalid: list[str] = []
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        if "/" not in line:
+        if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", line) or line.split("/")[1] in {".", ".."}:
+            invalid.append(line)
             continue
         if line not in repos:
             repos.append(line)
+    if invalid:
+        raise ValueError("Invalid repository entries: " + ", ".join(repr(line) for line in invalid))
     return repos
 
 
@@ -317,7 +321,11 @@ def update_readme_table(readme_text: str, table: str) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    repos = parse_repo_list(REPOS_FILE.read_text(encoding="utf-8"))
+    try:
+        repos = parse_repo_list(REPOS_FILE.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        print(f"Invalid entries in {REPOS_FILE}: {exc}", file=sys.stderr)
+        return 1
     if not repos:
         print(f"No repos found in {REPOS_FILE}", file=sys.stderr)
         return 1
