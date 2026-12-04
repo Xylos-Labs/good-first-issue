@@ -137,7 +137,10 @@ def fetch_repo_issues(
     try:
         meta = api_get(f"{API_BASE}/repos/{repo}", token)
     except urllib.error.HTTPError as exc:
-        return [], None, 0, f"HTTP {exc.code} on repo metadata"
+        return [], None, 0, (
+            f"{repo} returned 404 - the repo may have been renamed or deleted"
+            if exc.code == 404 else f"HTTP {exc.code} on repo metadata"
+        )
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return [], None, 0, f"network error on repo metadata: {exc}"
     if not isinstance(meta, dict):
@@ -328,6 +331,7 @@ def main(argv: list[str] | None = None) -> int:
     all_issues: list[dict] = []
     all_prs: list[dict] = []
     failed: list[str] = []
+    failure_reasons: dict[str, str] = {}
     meta: dict[str, dict] = {}
     counts: dict[str, int] = {}
     pr_counts: dict[str, int] = {}
@@ -336,6 +340,7 @@ def main(argv: list[str] | None = None) -> int:
         if error and not issues:
             print(f"Warning: skipping {repo}: {error}", file=sys.stderr)
             failed.append(repo)
+            failure_reasons[repo] = error
             counts[repo] = 0
             pr_counts[repo] = 0
             continue
@@ -364,6 +369,7 @@ def main(argv: list[str] | None = None) -> int:
         "labels_tracked": LABELS,
         "repos_tracked": len(repos),
         "repos_failed": failed,
+        "repo_failure_reasons": failure_reasons,
         "issue_count": len(all_issues),
         "issues": all_issues,
     }
