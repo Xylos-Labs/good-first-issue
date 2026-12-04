@@ -1,0 +1,14 @@
+Xylos-Labs/agent-memory-mini
+Xylos-Labs/agent-ops-mini
+Xylos-Labs/xylos-llm-apps
+Xylos-Labs/dna-promoter-classifier
+microsoft/vscode
+kubernetes/kubernetes
+vercel/next.js
+facebook/react
+python/cpython
+golang/go
+rust-lang/rust
+freeCodeCamp/freeCodeCamp
+firstcontributions/first-contributions
+nodejs/node

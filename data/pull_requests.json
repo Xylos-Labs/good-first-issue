@@ -1,0 +1,227 @@
+{
+  "generated_at": "2026-12-04T03:25:45.732149Z",
+  "repos_tracked": 14,
+  "pr_count": 20,
+  "pull_requests": [
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 90,
+      "pr_title": "feat(cli): add a readable table format for list",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/90",
+      "author": "cloudgpuapp",
+      "state": "open",
+      "linked_issue_numbers": [
+        80
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 136,
+      "pr_title": "feat: add backup command",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/136",
+      "author": "Dicka18",
+      "state": "open",
+      "linked_issue_numbers": [
+        15
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 138,
+      "pr_title": "feat: add doctor command to validate the store file",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/138",
+      "author": "Dicka18",
+      "state": "open",
+      "linked_issue_numbers": [
+        39
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 30,
+      "pr_title": "feat(traces): add --session filter to traces list",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/30",
+      "author": "Dicka18",
+      "state": "open",
+      "linked_issue_numbers": [
+        22
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 31,
+      "pr_title": "feat(prompts): add --session filter to prompts list",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/31",
+      "author": "Dicka18",
+      "state": "open",
+      "linked_issue_numbers": [
+        23
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 32,
+      "pr_title": "feat(cost): add --date option to cost log",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/32",
+      "author": "Dicka18",
+      "state": "open",
+      "linked_issue_numbers": [
+        26
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/xylos-llm-apps",
+      "pr_number": 34,
+      "pr_title": "feat: add shared dark theme for Streamlit apps",
+      "pr_url": "https://github.com/Xylos-Labs/xylos-llm-apps/pull/34",
+      "author": "zinkerme-bit",
+      "state": "open",
+      "linked_issue_numbers": [
+        31
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/xylos-llm-apps",
+      "pr_number": 35,
+      "pr_title": "feat: add summary length control to text-summarizer",
+      "pr_url": "https://github.com/Xylos-Labs/xylos-llm-apps/pull/35",
+      "author": "zinkerme-bit",
+      "state": "open",
+      "linked_issue_numbers": [
+        29
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71754,
+      "pr_title": "fix(client): dispatch error actions in settings sagas",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71754",
+      "author": "venkatsammm",
+      "state": "open",
+      "linked_issue_numbers": [
+        71585
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71832,
+      "pr_title": "fix(client): set table at full width and include colspan value",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71832",
+      "author": "JoshuaCaba",
+      "state": "open",
+      "linked_issue_numbers": [
+        71399
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71843,
+      "pr_title": "test(e2e): add failing test for screen reader caret past 500 chars",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71843",
+      "author": "rizwan-rizu",
+      "state": "open",
+      "linked_issue_numbers": [
+        70025
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71845,
+      "pr_title": "fix(client): announce quiz score to screen reader users",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71845",
+      "author": "NikolaKrtinic",
+      "state": "open",
+      "linked_issue_numbers": [
+        70497
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71848,
+      "pr_title": "fix(a11y): announce quiz scores after submission",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71848",
+      "author": "yashagarwal6",
+      "state": "open",
+      "linked_issue_numbers": [
+        70497
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71850,
+      "pr_title": "fix(client): invoke error action creators in settings sagas",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71850",
+      "author": "Jivhesh",
+      "state": "open",
+      "linked_issue_numbers": [
+        71585
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71859,
+      "pr_title": "fix(curriculum): handle undefined rooms in campus directory",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71859",
+      "author": "syedryaaan",
+      "state": "open",
+      "linked_issue_numbers": [
+        71783
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71870,
+      "pr_title": "fix(curriculum): make colspan visible in Book Catalog Table footer",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71870",
+      "author": "jeethgame",
+      "state": "open",
+      "linked_issue_numbers": [
+        71856
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71871,
+      "pr_title": "fix(curriculum): handle nullish rooms in campus directory normalizer",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71871",
+      "author": "BuddiePowell",
+      "state": "open",
+      "linked_issue_numbers": [
+        71783
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71874,
+      "pr_title": "fix(client): align settings hash scroll offset",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71874",
+      "author": "YassineDammak08",
+      "state": "open",
+      "linked_issue_numbers": [
+        70139
+      ]
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 144639,
+      "pr_title": "e2e: make sure the NFS test server has nfsd threads before it's used",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/144639",
+      "author": "sAchin-680",
+      "state": "open",
+      "linked_issue_numbers": [
+        144618
+      ]
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 144654,
+      "pr_title": "fix flaking tests in feature CriProxy",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/144654",
+      "author": "mohamedShakerr",
+      "state": "open",
+      "linked_issue_numbers": [
+        144622
+      ]
+    }
+  ]
+}

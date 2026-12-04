@@ -1,0 +1,401 @@
+"""Fetch open beginner issues and their linked PRs for tracked repos.
+
+Stdlib only, Python 3.10+. Reads data/repositories.txt (one owner/repo per
+line), calls the GitHub REST API, writes data/issues.json and
+data/pull_requests.json, and refreshes the tracked-repos table in README.md
+between the markers:
+
+    <!-- BEGIN REPOS -->
+    <!-- END REPOS -->
+
+Tracked issue labels: "good first issue" and "help wanted". An issue carrying
+both labels is listed once, with both labels recorded in "matched_labels".
+
+Linked PRs: for each repo the open pull requests (up to 30) are fetched, and
+a PR is linked to a tracked issue when the PR title or body mentions the
+issue number as "#<number>" (for example "Fixes #123" or "closes #45").
+Links are recorded per issue ("linked_prs") and in data/pull_requests.json.
+
+Usage:
+    python -m gfi.fetch
+
+Environment:
+    GITHUB_TOKEN - optional personal access token. When set, requests are
+        authenticated (5,000 requests/hour). Without a token the API allows
+        only 60 requests/hour from the caller's IP. One run makes 4 requests
+        per repo (metadata, one issues call per label, one pull-request call),
+        so the default 14-repo list needs about 56 requests unauthenticated.
+
+Notes:
+    - The list-issues endpoint returns pull requests too; those are filtered
+      out (API items with a "pull_request" key).
+    - Issues are sorted newest first.
+    - A repo that fails (network error, 404, rate limit) is skipped with a
+      warning; the other repos still make it into the output, and the failed
+      repo shows a count of 0 in the README table.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+API_BASE = "https://api.github.com"
+LABELS = ["good first issue", "help wanted"]
+PER_PAGE = 100
+PR_PER_PAGE = 30
+TABLE_BEGIN = "<!-- BEGIN REPOS -->"
+TABLE_END = "<!-- END REPOS -->"
+ISSUE_REF_RE = re.compile(r"#(\d+)\b")
+
+ROOT = Path(__file__).resolve().parent.parent
+REPOS_FILE = ROOT / "data" / "repositories.txt"
+ISSUES_FILE = ROOT / "data" / "issues.json"
+PRS_FILE = ROOT / "data" / "pull_requests.json"
+README_FILE = ROOT / "README.md"
+
+
+def parse_repo_list(text: str) -> list[str]:
+    """Parse a repositories.txt body into a list of "owner/repo" strings.
+
+    Blank lines and lines starting with "#" are ignored. Duplicates are
+    removed, keeping the first occurrence. Entries without a "/" are skipped.
+    """
+    repos: list[str] = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "/" not in line:
+            continue
+        if line not in repos:
+            repos.append(line)
+    return repos
+
+
+def build_headers(token: str | None) -> dict[str, str]:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "xylos-labs-good-first-issue",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+def api_get(url: str, token: str | None) -> object:
+    """GET a GitHub API URL and return the decoded JSON body."""
+    request = urllib.request.Request(url, headers=build_headers(token))
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def normalize_issue(
+    raw: dict, repo: str, language: str | None, stars: int, matched_labels: list[str]
+) -> dict | None:
+    """Normalise one raw API issue dict, or return None for pull requests.
+
+    Pull requests appear in the issues endpoint with a "pull_request" key.
+    """
+    if "pull_request" in raw:
+        return None
+    labels = [label.get("name", "") for label in raw.get("labels", []) if isinstance(label, dict)]
+    return {
+        "repo": repo,
+        "number": raw.get("number"),
+        "title": raw.get("title", ""),
+        "url": raw.get("html_url", ""),
+        "labels": labels,
+        "matched_labels": matched_labels,
+        "created_at": raw.get("created_at", ""),
+        "author": (raw.get("user") or {}).get("login", ""),
+        "language": language,
+        "stars": stars,
+        "linked_prs": [],
+    }
+
+
+def fetch_repo_issues(
+    repo: str, token: str | None
+) -> tuple[list[dict], str | None, int, str]:
+    """Fetch open tracked-label issues for one repo, deduplicated by number.
+
+    Returns (issues, language, stars, error). error is "" on success.
+    An issue matching both labels is returned once, with both labels in
+    "matched_labels". If the metadata call fails, the whole repo is skipped;
+    if one label call fails, the other label's issues are still kept and the
+    error is reported.
+    """
+    try:
+        meta = api_get(f"{API_BASE}/repos/{repo}", token)
+    except urllib.error.HTTPError as exc:
+        return [], None, 0, f"HTTP {exc.code} on repo metadata"
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return [], None, 0, f"network error on repo metadata: {exc}"
+    if not isinstance(meta, dict):
+        return [], None, 0, "unexpected repo metadata shape"
+    language = meta.get("language")
+    stars = meta.get("stargazers_count", 0) or 0
+
+    by_number: dict[int, dict] = {}
+    errors: list[str] = []
+    for label in LABELS:
+        encoded = label.replace(" ", "%20")
+        url = (
+            f"{API_BASE}/repos/{repo}/issues"
+            f"?state=open&labels={encoded}&per_page={PER_PAGE}"
+        )
+        try:
+            items = api_get(url, token)
+        except urllib.error.HTTPError as exc:
+            errors.append(f"HTTP {exc.code} on issues labelled {label!r}")
+            continue
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            errors.append(f"network error on issues labelled {label!r}: {exc}")
+            continue
+        if not isinstance(items, list):
+            errors.append(f"unexpected issues shape for label {label!r}")
+            continue
+        for raw in items:
+            if not isinstance(raw, dict):
+                continue
+            number = raw.get("number")
+            if number in by_number:
+                existing = by_number[number]
+                if label not in existing["matched_labels"]:
+                    existing["matched_labels"].append(label)
+                continue
+            issue = normalize_issue(raw, repo, language, stars, [label])
+            if issue is not None:
+                by_number[number] = issue
+    return list(by_number.values()), language, stars, "; ".join(errors)
+
+
+def normalize_pr(raw: dict, repo: str) -> dict:
+    """Normalise one raw API pull-request dict."""
+    return {
+        "repo": repo,
+        "pr_number": raw.get("number"),
+        "pr_title": raw.get("title", ""),
+        "pr_url": raw.get("html_url", ""),
+        "author": (raw.get("user") or {}).get("login", ""),
+        "state": raw.get("state", "open"),
+        "linked_issue_numbers": [],
+    }
+
+
+def extract_issue_refs(text: str) -> list[int]:
+    """Find issue numbers mentioned as #<number> in a title or body."""
+    return [int(match) for match in ISSUE_REF_RE.findall(text or "")]
+
+
+def fetch_repo_prs(repo: str, token: str | None) -> tuple[list[dict], dict[int, str], str]:
+    """Fetch open pull requests for one repo (up to PR_PER_PAGE).
+
+    Returns (prs, bodies, error). bodies maps PR number to its body text,
+    which is where "Fixes #123" references usually live. error is "" on
+    success.
+    """
+    url = f"{API_BASE}/repos/{repo}/pulls?state=open&per_page={PR_PER_PAGE}"
+    try:
+        items = api_get(url, token)
+    except urllib.error.HTTPError as exc:
+        return [], {}, f"HTTP {exc.code} on pull requests"
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return [], {}, f"network error on pull requests: {exc}"
+    if not isinstance(items, list):
+        return [], {}, "unexpected pull requests shape"
+    prs: list[dict] = []
+    bodies: dict[int, str] = {}
+    for raw in items:
+        if not isinstance(raw, dict):
+            continue
+        prs.append(normalize_pr(raw, repo))
+        if raw.get("number") is not None:
+            bodies[raw["number"]] = raw.get("body") or ""
+    return prs, bodies, ""
+
+
+def link_prs_to_issues(
+    issues: list[dict], prs: list[dict], raw_pr_bodies: dict[int, str]
+) -> list[dict]:
+    """Link PRs to tracked issues by #<number> mentions in title or body.
+
+    Only links to issues present in the tracked list for the same repo.
+    Returns the PRs that link to at least one tracked issue, with
+    "linked_issue_numbers" filled in, and fills each issue's "linked_prs".
+    """
+    tracked = {issue["number"] for issue in issues}
+    by_number = {issue["number"]: issue for issue in issues}
+    linked: list[dict] = []
+    for pr in prs:
+        text = pr["pr_title"] + "\n" + raw_pr_bodies.get(pr["pr_number"], "")
+        refs = [n for n in extract_issue_refs(text) if n in tracked]
+        if not refs:
+            continue
+        pr["linked_issue_numbers"] = sorted(set(refs))
+        linked.append(pr)
+        for number in pr["linked_issue_numbers"]:
+            by_number[number]["linked_prs"].append(pr["pr_number"])
+    for issue in issues:
+        issue["linked_prs"] = sorted(set(issue["linked_prs"]))
+    return linked
+
+
+def sort_issues_newest_first(issues: list[dict]) -> list[dict]:
+    def key(item: dict) -> str:
+        return item.get("created_at", "")
+
+    return sorted(issues, key=key, reverse=True)
+
+
+def tracked_issues_url(repo: str) -> str:
+    """GitHub search URL for a repo's open tracked-label issues."""
+    query = 'is:issue is:open label:"good first issue" OR label:"help wanted"'
+    return f"https://github.com/{repo}/issues?q=" + urllib.parse.quote(query, safe="")
+
+
+def build_repo_rows(
+    repos: list[str],
+    meta: dict[str, dict],
+    counts: dict[str, int],
+    pr_counts: dict[str, int],
+) -> list[dict]:
+    """Build one README table row per tracked repo, in repositories.txt order."""
+    rows: list[dict] = []
+    for repo in repos:
+        info = meta.get(repo, {})
+        rows.append(
+            {
+                "repo": repo,
+                "language": info.get("language") or "-",
+                "count": counts.get(repo, 0),
+                "stars": info.get("stars", 0),
+                "pr_count": pr_counts.get(repo, 0),
+                "url": tracked_issues_url(repo),
+            }
+        )
+    return rows
+
+
+def render_repo_table(rows: list[dict]) -> str:
+    """Render the tracked-repos Markdown table."""
+    lines = [
+        "| Repository | Language | Stars | Open issues | Open linked PRs |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+    for row in rows:
+        lines.append(
+            f"| [{row['repo']}](https://github.com/{row['repo']}) "
+            f"| {row['language']} | {row['stars']} "
+            f"| [{row['count']}]({row['url']}) | {row['pr_count']} |"
+        )
+    return "\n".join(lines)
+
+
+def update_readme_table(readme_text: str, table: str) -> str:
+    """Replace the content between the REPOS markers with the new table.
+
+    Returns the updated text. If the markers are missing, the text is
+    returned unchanged.
+    """
+    begin = readme_text.find(TABLE_BEGIN)
+    end = readme_text.find(TABLE_END)
+    if begin == -1 or end == -1 or end < begin:
+        return readme_text
+    head = readme_text[: begin + len(TABLE_BEGIN)]
+    tail = readme_text[end:]
+    return f"{head}\n\n{table}\n\n{tail}"
+
+
+def main(argv: list[str] | None = None) -> int:
+    repos = parse_repo_list(REPOS_FILE.read_text(encoding="utf-8"))
+    if not repos:
+        print(f"No repos found in {REPOS_FILE}", file=sys.stderr)
+        return 1
+    token = os.environ.get("GITHUB_TOKEN") or None
+    if token is None:
+        print("No GITHUB_TOKEN set, using unauthenticated requests (60/hour limit).")
+
+    all_issues: list[dict] = []
+    all_prs: list[dict] = []
+    failed: list[str] = []
+    meta: dict[str, dict] = {}
+    counts: dict[str, int] = {}
+    pr_counts: dict[str, int] = {}
+    for repo in repos:
+        issues, language, stars, error = fetch_repo_issues(repo, token)
+        if error and not issues:
+            print(f"Warning: skipping {repo}: {error}", file=sys.stderr)
+            failed.append(repo)
+            counts[repo] = 0
+            pr_counts[repo] = 0
+            continue
+        if error:
+            print(f"Warning: {repo} partially fetched: {error}", file=sys.stderr)
+        meta[repo] = {"language": language, "stars": stars}
+        counts[repo] = len(issues)
+
+        prs, bodies, pr_error = fetch_repo_prs(repo, token)
+        if pr_error:
+            print(f"Warning: {repo} PRs not fetched: {pr_error}", file=sys.stderr)
+            prs = []
+            bodies = {}
+        linked = link_prs_to_issues(issues, prs, bodies)
+        pr_counts[repo] = len(linked)
+        all_issues.extend(issues)
+        all_prs.extend(linked)
+        print(f"{repo}: {len(issues)} open issues, {len(linked)} linked open PRs")
+        if token is None:
+            time.sleep(1)
+
+    all_issues = sort_issues_newest_first(all_issues)
+    all_prs = sorted(all_prs, key=lambda p: (p["repo"], p["pr_number"]))
+    payload = {
+        "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "labels_tracked": LABELS,
+        "repos_tracked": len(repos),
+        "repos_failed": failed,
+        "issue_count": len(all_issues),
+        "issues": all_issues,
+    }
+    ISSUES_FILE.parent.mkdir(parents=True, exist_ok=True)
+    ISSUES_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+    pr_payload = {
+        "generated_at": payload["generated_at"],
+        "repos_tracked": len(repos),
+        "pr_count": len(all_prs),
+        "pull_requests": all_prs,
+    }
+    PRS_FILE.write_text(json.dumps(pr_payload, indent=2) + "\n", encoding="utf-8")
+
+    rows = build_repo_rows(repos, meta, counts, pr_counts)
+    table = render_repo_table(rows)
+    if README_FILE.exists():
+        old_text = README_FILE.read_text(encoding="utf-8")
+        new_text = update_readme_table(old_text, table)
+        if new_text != old_text:
+            README_FILE.write_text(new_text, encoding="utf-8")
+            print("Updated the tracked-repos table in README.md")
+        else:
+            print("README.md markers not found, table not updated", file=sys.stderr)
+
+    print(
+        f"Fetched {len(all_issues)} issues and {len(all_prs)} linked PRs "
+        f"from {len(repos) - len(failed)}/{len(repos)} repos."
+    )
+    print(f"Wrote {ISSUES_FILE} and {PRS_FILE}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
