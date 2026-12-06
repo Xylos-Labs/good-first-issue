@@ -153,6 +153,12 @@ from the same repo rows as the table, so its totals always match the table.
 # but a token raises the limit from 60 to 5,000 requests/hour)
 GITHUB_TOKEN=ghp_... python -m gfi.fetch
 
+# Refresh only one repo (repeatable); the other repos' entries in
+# data/issues.json, data/pull_requests.json and the README table are
+# left untouched. The repo must be listed in data/repositories.txt.
+python -m gfi.fetch --repo microsoft/vscode
+python -m gfi.fetch --repo microsoft/vscode --repo facebook/react
+
 # Run the tests (stdlib unittest, no network)
 python -m unittest discover -s tests -v
 ```
