@@ -73,6 +73,10 @@ The table above is refreshed daily by the refresh workflow (see
 tracked-issue search on GitHub. The raw data behind the table lives in
 `data/issues.json` (issues, with a `linked_prs` field per issue) and
 `data/pull_requests.json` (open pull requests linked to tracked issues).
+`data/issues.json` also has a `by_language` grouping with per-language repo
+and open issue counts, so consumers can filter issues by the language they
+know - for example `{"Python": {"repos": 12, "issues": 300}}`. The counts
+in `by_language` always match the per-repo counts in the table above.
 
 ## Adding a new project
 
@@ -116,7 +120,9 @@ metadata, open issues for each tracked label, and open pull requests), writes
 `data/issues.json` and `data/pull_requests.json`, and rewrites the table in
 this README between the `<!-- BEGIN REPOS -->` and `<!-- END REPOS -->`
 markers. An issue carrying both labels is listed once, with both labels
-recorded in its `matched_labels` field.
+recorded in its `matched_labels` field. `data/issues.json` also includes a
+`by_language` grouping (per-language repo and open issue counts) built from
+the same rows as the README table, so the two can never disagree.
 
 ```sh
 # Refresh the data (needs no token for the default repo list,

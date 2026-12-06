@@ -1,5 +1,10 @@
 """Tests for gfi.fetch helpers. Stdlib unittest, no network access."""
+import contextlib
+import io
+import os
+import tempfile
 from unittest import mock
+from unittest.mock import patch
 import sys
 import unittest
 from pathlib import Path
@@ -211,6 +216,118 @@ class TestRepoTable(unittest.TestCase):
     def test_update_readme_table_missing_markers(self):
         readme = "# Title\n\nNo markers here.\n"
         self.assertEqual(fetch.update_readme_table(readme, "| new |"), readme)
+
+
+class TestByLanguage(unittest.TestCase):
+    def test_groups_repos_and_sums_issues(self):
+        rows = [
+            {"repo": "owner/py-a", "language": "Python", "count": 3, "stars": 1, "pr_count": 0, "url": "u"},
+            {"repo": "owner/py-b", "language": "Python", "count": 2, "stars": 1, "pr_count": 0, "url": "u"},
+            {"repo": "owner/go-a", "language": "Go", "count": 4, "stars": 1, "pr_count": 0, "url": "u"},
+        ]
+        self.assertEqual(
+            fetch.build_by_language(rows),
+            {
+                "Python": {"repos": 2, "issues": 5},
+                "Go": {"repos": 1, "issues": 4},
+            },
+        )
+
+    def test_ordered_by_issues_desc_then_name_asc(self):
+        rows = [
+            {"repo": "owner/a", "language": "Rust", "count": 3, "stars": 0, "pr_count": 0, "url": "u"},
+            {"repo": "owner/b", "language": "Go", "count": 3, "stars": 0, "pr_count": 0, "url": "u"},
+            {"repo": "owner/c", "language": "Python", "count": 10, "stars": 0, "pr_count": 0, "url": "u"},
+        ]
+        self.assertEqual(
+            list(fetch.build_by_language(rows)),
+            ["Python", "Go", "Rust"],
+        )
+
+    def test_unknown_language_for_missing_language(self):
+        rows = [
+            {"repo": "owner/a", "language": "-", "count": 1, "stars": 0, "pr_count": 0, "url": "u"},
+            {"repo": "owner/b", "language": "-", "count": 0, "stars": 0, "pr_count": 0, "url": "u"},
+        ]
+        self.assertEqual(
+            fetch.build_by_language(rows),
+            {"Unknown": {"repos": 2, "issues": 1}},
+        )
+
+    def test_zero_issue_repos_still_count(self):
+        rows = [
+            {"repo": "owner/a", "language": "Python", "count": 0, "stars": 0, "pr_count": 0, "url": "u"},
+        ]
+        self.assertEqual(
+            fetch.build_by_language(rows),
+            {"Python": {"repos": 1, "issues": 0}},
+        )
+
+    def test_empty_rows(self):
+        self.assertEqual(fetch.build_by_language([]), {})
+
+
+class TestMainByLanguage(unittest.TestCase):
+    def test_fetch_output_by_language_matches_readme_table(self):
+        import json
+
+        def mock_issue(number):
+            return {"number": number, "created_at": "2026-12-01T10:00:00Z", "linked_prs": []}
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            repos_file = root / "repositories.txt"
+            repos_file.write_text("owner/py-a\nowner/py-b\nowner/go-a\nowner/nolang\n")
+            issues_file = root / "issues.json"
+            prs_file = root / "pull_requests.json"
+            readme_file = root / "README.md"
+            readme_file.write_text(
+                "# Title\n\n<!-- BEGIN REPOS -->\n\nold\n\n<!-- END REPOS -->\n"
+            )
+            with (
+                patch.object(fetch, "REPOS_FILE", repos_file),
+                patch.object(fetch, "ISSUES_FILE", issues_file),
+                patch.object(fetch, "PRS_FILE", prs_file),
+                patch.object(fetch, "README_FILE", readme_file),
+                patch.dict(os.environ, {"GITHUB_TOKEN": "test"}),
+                patch.object(
+                    fetch,
+                    "fetch_repo_issues",
+                    side_effect=[
+                        ([mock_issue(1), mock_issue(2)], "Python", 10, ""),
+                        ([mock_issue(3)], "Python", 5, ""),
+                        ([mock_issue(4), mock_issue(5), mock_issue(6)], "Go", 7, ""),
+                        ([], None, 0, ""),
+                    ],
+                ),
+                patch.object(fetch, "fetch_repo_prs", return_value=([], {}, "")),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(fetch.main([]), 0)
+            payload = json.loads(issues_file.read_text(encoding="utf-8"))
+            self.assertEqual(
+                payload["by_language"],
+                {
+                    "Go": {"repos": 1, "issues": 3},
+                    "Python": {"repos": 2, "issues": 3},
+                    "Unknown": {"repos": 1, "issues": 0},
+                },
+            )
+            # Counts match the totals in the same payload.
+            self.assertEqual(
+                sum(entry["issues"] for entry in payload["by_language"].values()),
+                payload["issue_count"],
+            )
+            self.assertEqual(
+                sum(entry["repos"] for entry in payload["by_language"].values()),
+                payload["repos_tracked"],
+            )
+            # And the README table written in the same run agrees.
+            table = readme_file.read_text(encoding="utf-8")
+            self.assertIn("| Python | 10 | [2](", table)
+            self.assertIn("| Python | 5 | [1](", table)
+            self.assertIn("| Go | 7 | [3](", table)
+            self.assertIn("| - | 0 | [0](", table)
 class TestRepoHealthCheck(unittest.TestCase):
     def test_archived_and_renamed_repo(self):
         fake_meta = {
