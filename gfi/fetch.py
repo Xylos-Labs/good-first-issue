@@ -13,6 +13,11 @@ repo and open issue counts, built from the same rows as the README table,
 so the counts always match the table.
 A "Last refreshed: ..." line in UTC, matching the generated_at timestamp in
 data/issues.json, is written under the table on every run.
+It also refreshes the "Issues by language" breakdown in README.md between
+the markers:
+
+    <!-- BEGIN LANGUAGES -->
+    <!-- END LANGUAGES -->
 
 Tracked issue labels: "good first issue" and "help wanted". An issue carrying
 both labels is listed once, with both labels recorded in "matched_labels".
@@ -72,6 +77,8 @@ PER_PAGE = 100
 PR_PER_PAGE = 30
 TABLE_BEGIN = "<!-- BEGIN REPOS -->"
 TABLE_END = "<!-- END REPOS -->"
+LANG_BEGIN = "<!-- BEGIN LANGUAGES -->"
+LANG_END = "<!-- END LANGUAGES -->"
 ISSUE_REF_RE = re.compile(r"#(\d+)\b")
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -496,6 +503,54 @@ def load_json_payload(path: Path) -> dict:
     except (OSError, json.JSONDecodeError):
         return {}
     return data if isinstance(data, dict) else {}
+def build_language_rows(repo_rows: list[dict]) -> list[dict]:
+    """Aggregate repo rows into one row per language.
+
+    Each row has the language, the number of tracked repos in that language
+    and the number of open issues in that language. Repos with no language
+    already show as "-" in the repo rows, so they group under one "-" row.
+    Rows are sorted by open issues descending, then repos descending, then
+    language ascending, so the order is deterministic. Totals match the
+    repos table exactly because both are built from the same repo rows.
+    """
+    totals: dict[str, dict] = {}
+    for row in repo_rows:
+        language = row["language"]
+        entry = totals.setdefault(language, {"language": language, "repos": 0, "issues": 0})
+        entry["repos"] += 1
+        entry["issues"] += row["count"]
+    return sorted(
+        totals.values(),
+        key=lambda item: (-item["issues"], -item["repos"], item["language"]),
+    )
+
+
+def render_language_table(rows: list[dict]) -> str:
+    """Render the per-language breakdown Markdown table."""
+    lines = [
+        "| Language | Repos | Open issues |",
+        "| --- | ---: | ---: |",
+    ]
+    for row in rows:
+        lines.append(f"| {row['language']} | {row['repos']} | {row['issues']} |")
+    return "\n".join(lines)
+
+
+def update_readme_section(
+    readme_text: str, content: str, begin_marker: str, end_marker: str
+) -> str:
+    """Replace the content between two markers with new content.
+
+    Returns the updated text. If the markers are missing, the text is
+    returned unchanged.
+    """
+    begin = readme_text.find(begin_marker)
+    end = readme_text.find(end_marker)
+    if begin == -1 or end == -1 or end < begin:
+        return readme_text
+    head = readme_text[: begin + len(begin_marker)]
+    tail = readme_text[end:]
+    return f"{head}\n\n{content}\n\n{tail}"
 
 
 def update_readme_table(readme_text: str, table: str, generated_at: str | None = None) -> str:
@@ -506,16 +561,19 @@ def update_readme_table(readme_text: str, table: str, generated_at: str | None =
     refresh updates it. Returns the updated text. If the markers are
     missing, the text is returned unchanged.
     """
-    begin = readme_text.find(TABLE_BEGIN)
-    end = readme_text.find(TABLE_END)
-    if begin == -1 or end == -1 or end < begin:
-        return readme_text
     content = table
     if generated_at is not None:
         content = f"{table}\n\n{format_last_refreshed(generated_at)}"
-    head = readme_text[: begin + len(TABLE_BEGIN)]
-    tail = readme_text[end:]
-    return f"{head}\n\n{content}\n\n{tail}"
+    return update_readme_section(readme_text, content, TABLE_BEGIN, TABLE_END)
+
+
+def update_readme_language_table(readme_text: str, table: str) -> str:
+    """Replace the content between the LANGUAGES markers with the new table.
+
+    Returns the updated text. If the markers are missing, the text is
+    returned unchanged.
+    """
+    return update_readme_section(readme_text, table, LANG_BEGIN, LANG_END)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -686,11 +744,26 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 table = render_repo_table(rows)
                 new_text = update_readme_table(old_text, table, payload["generated_at"])
+        table = render_repo_table(rows)
+        language_table = render_language_table(build_language_rows(rows))
+        if README_FILE.exists():
+            old_text = README_FILE.read_text(encoding="utf-8")
+            repos_text = update_readme_rows(old_text, rows, repos) if selected is not None else update_readme_table(old_text, table, payload["generated_at"])
+            if repos_text == old_text:
+                print(
+                    "README.md repos markers not found, repos table not updated",
+                    file=sys.stderr,
+                )
+            new_text =repos_text if selected is not None else  update_readme_language_table(repos_text, language_table)
+            if selected is None and new_text == repos_text:
+                print(
+                    "README.md language markers not found, "
+                    "language table not updated",
+                    file=sys.stderr,
+                )
             if new_text != old_text:
                 README_FILE.write_text(new_text, encoding="utf-8")
-                print("Updated the tracked-repos table in README.md")
-            else:
-                print("README.md markers not found, table not updated", file=sys.stderr)
+                print("Updated the tables in README.md")
 
     print(
         f"Fetched {len(all_issues)} issues and {len(all_prs)} linked PRs "
