@@ -66,6 +66,8 @@ requests that mention a tracked issue number (for example "Fixes #123").
 | [petertzy/markdown-reader](https://github.com/petertzy/markdown-reader) | Python | 48 | [0](https://github.com/petertzy/markdown-reader/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 |
 | [foobara/foobara](https://github.com/foobara/foobara) | Ruby | 39 | [0](https://github.com/foobara/foobara/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 |
 
+Last refreshed: 2026-12-05 06:56 UTC
+
 <!-- END REPOS -->
 
 The table above is refreshed daily by the refresh workflow (see
@@ -115,7 +117,8 @@ criteria.
 metadata, open issues for each tracked label, and open pull requests), writes
 `data/issues.json` and `data/pull_requests.json`, and rewrites the table in
 this README between the `<!-- BEGIN REPOS -->` and `<!-- END REPOS -->`
-markers. An issue carrying both labels is listed once, with both labels
+markers, with a "Last refreshed" line in UTC under the table matching the
+`generated_at` timestamp in `data/issues.json`. An issue carrying both labels is listed once, with both labels
 recorded in its `matched_labels` field.
 
 ```sh

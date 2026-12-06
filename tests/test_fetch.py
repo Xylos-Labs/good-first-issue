@@ -311,6 +311,60 @@ class TestRepoTable(unittest.TestCase):
         readme = "# Title\n\nNo markers here.\n"
         self.assertEqual(fetch.update_readme_table(readme, "| new |"), readme)
 
+
+class TestLastRefreshed(unittest.TestCase):
+    def test_format_last_refreshed_iso_with_z(self):
+        self.assertEqual(
+            fetch.format_last_refreshed("2026-12-04T03:25:00.123456Z"),
+            "Last refreshed: 2026-12-04 03:25 UTC",
+        )
+
+    def test_format_last_refreshed_offset_converted_to_utc(self):
+        self.assertEqual(
+            fetch.format_last_refreshed("2026-12-04T05:25:00+02:00"),
+            "Last refreshed: 2026-12-04 03:25 UTC",
+        )
+
+    def test_format_last_refreshed_unparseable_shown_as_is(self):
+        self.assertEqual(
+            fetch.format_last_refreshed("not-a-timestamp"),
+            "Last refreshed: not-a-timestamp",
+        )
+
+    def test_update_readme_table_writes_line_under_table(self):
+        readme = "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        updated = fetch.update_readme_table(
+            readme, "| new | table |", "2026-12-04T03:25:00.123456Z"
+        )
+        self.assertIn("| new | table |", updated)
+        self.assertIn("Last refreshed: 2026-12-04 03:25 UTC", updated)
+        self.assertNotIn("old table", updated)
+        self.assertIn("More text.", updated)
+        # The line sits under the table, inside the markers.
+        self.assertLess(
+            updated.index("| new | table |"),
+            updated.index("Last refreshed: 2026-12-04 03:25 UTC"),
+        )
+        self.assertLess(
+            updated.index("Last refreshed: 2026-12-04 03:25 UTC"),
+            updated.index("<!-- END REPOS -->"),
+        )
+
+    def test_update_readme_table_replaces_old_line_on_rerun(self):
+        readme = "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        first = fetch.update_readme_table(readme, "| new | table |", "2026-12-04T03:25:00Z")
+        second = fetch.update_readme_table(first, "| new | table |", "2026-12-05T06:56:32Z")
+        self.assertIn("Last refreshed: 2026-12-05 06:56 UTC", second)
+        self.assertNotIn("2026-12-04", second)
+        self.assertEqual(second.count("Last refreshed:"), 1)
+
+    def test_update_readme_table_without_timestamp_keeps_old_behaviour(self):
+        readme = "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n"
+        updated = fetch.update_readme_table(readme, "| new | table |")
+        self.assertIn("| new | table |", updated)
+        self.assertNotIn("Last refreshed:", updated)
+
+
     def test_update_readme_table_missing_begin_marker_only(self):
         readme = "# Title\n\n<!-- END REPOS -->\n"
         self.assertEqual(fetch.update_readme_table(readme, "| new |"), readme)
