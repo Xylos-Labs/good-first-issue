@@ -169,19 +169,34 @@ class TestRepoTable(unittest.TestCase):
         self.assertIn("good", url)
         self.assertIn("help", url)
 
-    def test_build_rows_keeps_repo_order(self):
+    def test_build_rows_sorted_by_count_descending(self):
         repos = ["owner/b", "owner/a"]
         meta = {"owner/a": {"language": "Python", "stars": 5}}
         counts = {"owner/a": 3}
         pr_counts = {"owner/a": 1}
         rows = fetch.build_repo_rows(repos, meta, counts, pr_counts)
-        self.assertEqual([r["repo"] for r in rows], ["owner/b", "owner/a"])
-        self.assertEqual(rows[0]["language"], "-")
-        self.assertEqual(rows[0]["count"], 0)
-        self.assertEqual(rows[0]["pr_count"], 0)
-        self.assertEqual(rows[1]["language"], "Python")
-        self.assertEqual(rows[1]["count"], 3)
-        self.assertEqual(rows[1]["pr_count"], 1)
+        self.assertEqual([r["repo"] for r in rows], ["owner/a", "owner/b"])
+        self.assertEqual(rows[0]["language"], "Python")
+        self.assertEqual(rows[0]["count"], 3)
+        self.assertEqual(rows[0]["pr_count"], 1)
+        self.assertEqual(rows[1]["language"], "-")
+        self.assertEqual(rows[1]["count"], 0)
+        self.assertEqual(rows[1]["pr_count"], 0)
+
+    def test_build_rows_ties_keep_repo_order(self):
+        repos = ["owner/c", "owner/a", "owner/b"]
+        meta = {}
+        counts = {"owner/c": 2, "owner/a": 2, "owner/b": 5}
+        rows = fetch.build_repo_rows(repos, meta, counts, {})
+        self.assertEqual(
+            [r["repo"] for r in rows], ["owner/b", "owner/c", "owner/a"]
+        )
+
+    def test_build_rows_does_not_change_input_order(self):
+        repos = ["owner/b", "owner/a"]
+        counts = {"owner/a": 3}
+        fetch.build_repo_rows(repos, {}, counts, {})
+        self.assertEqual(repos, ["owner/b", "owner/a"])
 
     def test_render_table(self):
         rows = [
@@ -198,6 +213,29 @@ class TestRepoTable(unittest.TestCase):
         self.assertIn("| Repository | Language | Stars | Open issues | Open linked PRs |", table)
         self.assertIn("[owner/a](https://github.com/owner/a)", table)
         self.assertIn("| Python | 10 | [2](https://github.com/owner/a/issues?q=x) | 1 |", table)
+
+    def test_render_table_keeps_sorted_order(self):
+        rows = [
+            {
+                "repo": "owner/big",
+                "language": "Python",
+                "count": 10,
+                "stars": 1,
+                "pr_count": 0,
+                "url": "https://github.com/owner/big/issues?q=x",
+            },
+            {
+                "repo": "owner/small",
+                "language": "Python",
+                "count": 2,
+                "stars": 1,
+                "pr_count": 0,
+                "url": "https://github.com/owner/small/issues?q=x",
+            },
+        ]
+        table = fetch.render_repo_table(rows)
+        self.assertLess(table.index("[owner/big]"), table.index("[owner/small]"))
+        self.assertLess(table.index("[10]("), table.index("[2]("))
 
     def test_update_readme_table(self):
         readme = "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
