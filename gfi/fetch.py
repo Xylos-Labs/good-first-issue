@@ -336,7 +336,12 @@ def build_repo_rows(
     counts: dict[str, int],
     pr_counts: dict[str, int],
 ) -> list[dict]:
-    """Build one README table row per tracked repo, in repositories.txt order."""
+    """Build one README table row per tracked repo, sorted by open-issue count.
+
+    Rows are sorted by open-issue count, highest first. The sort is stable,
+    so repos with the same count keep their repositories.txt order. The
+    input list is not modified; only the display order changes.
+    """
     rows: list[dict] = []
     for repo in repos:
         info = meta.get(repo, {})
@@ -350,7 +355,7 @@ def build_repo_rows(
                 "url": tracked_issues_url(repo),
             }
         )
-    return rows
+    return sorted(rows, key=lambda row: row["count"], reverse=True)
 
 
 def render_repo_table(rows: list[dict]) -> str:
