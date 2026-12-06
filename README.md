@@ -145,7 +145,8 @@ metadata, open issues for each tracked label, and open pull requests), writes
 this README between the `<!-- BEGIN REPOS -->` and `<!-- END REPOS -->`
 markers, with a "Last refreshed" line in UTC under the table matching the
 `generated_at` timestamp in `data/issues.json`. An issue carrying both labels is listed once, with both labels
-recorded in its `matched_labels` field. `data/issues.json` also includes a  `by_language` grouping (per-language repo and open issue counts) built from the same rows as the README table, so the two can never disagree. The per-language breakdown is built from the same repo rows as the table, so its totals always match the table.
+recorded in its `matched_labels` field. `data/issues.json` also includes a  `by_language` grouping (per-language repo and open issue counts) built from the same rows as the README table, so the two can never disagree. The per-language breakdown is built
+from the same repo rows as the table, so its totals always match the table.
 
 ```sh
 # Refresh the data (needs no token for the default repo list,
