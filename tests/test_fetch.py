@@ -162,6 +162,67 @@ class TestIssueRefs(unittest.TestCase):
         self.assertEqual(issue_b["linked_prs"], [7])
 
 
+class TestLinkPrsToIssues(unittest.TestCase):
+    """Direct tests for the PR-linking rules in issue #16."""
+
+    def test_fixes_123_in_body_links_issue_123(self):
+        issues = [fetch.normalize_issue(sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"])]
+        prs = [fetch.normalize_pr(sample_pr(body="Fixes #123"), "owner/a")]
+        linked = fetch.link_prs_to_issues(issues, prs, {7: "Fixes #123"})
+        self.assertEqual(len(linked), 1)
+        self.assertEqual(linked[0]["linked_issue_numbers"], [123])
+        self.assertEqual(issues[0]["linked_prs"], [7])
+
+    def test_untracked_ref_ignored_alongside_tracked_ref(self):
+        issues = [fetch.normalize_issue(sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"])]
+        prs = [fetch.normalize_pr(sample_pr(body="Fixes #123 and #999"), "owner/a")]
+        linked = fetch.link_prs_to_issues(issues, prs, {7: "Fixes #123 and #999"})
+        self.assertEqual(len(linked), 1)
+        self.assertEqual(linked[0]["linked_issue_numbers"], [123])
+        self.assertEqual(issues[0]["linked_prs"], [7])
+
+    def test_pr_linking_two_tracked_issues_lists_both(self):
+        issue_a = fetch.normalize_issue(sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"])
+        issue_b = fetch.normalize_issue(sample_issue(number=124), "owner/a", "Python", 1, ["help wanted"])
+        prs = [fetch.normalize_pr(sample_pr(body="Fixes #123, closes #124"), "owner/a")]
+        linked = fetch.link_prs_to_issues([issue_a, issue_b], prs, {7: "Fixes #123, closes #124"})
+        self.assertEqual(len(linked), 1)
+        self.assertEqual(linked[0]["linked_issue_numbers"], [123, 124])
+        self.assertEqual(issue_a["linked_prs"], [7])
+        self.assertEqual(issue_b["linked_prs"], [7])
+
+    def test_same_issue_mentioned_twice_links_once(self):
+        issues = [fetch.normalize_issue(sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"])]
+        prs = [fetch.normalize_pr(sample_pr(title="Fix #123", body="Fixes #123, see also #123"), "owner/a")]
+        linked = fetch.link_prs_to_issues(issues, prs, {7: "Fixes #123, see also #123"})
+        self.assertEqual(len(linked), 1)
+        self.assertEqual(linked[0]["linked_issue_numbers"], [123])
+        self.assertEqual(issues[0]["linked_prs"], [7])
+
+    def test_linked_prs_filled_for_every_pr_linking_the_issue(self):
+        issue_linked = fetch.normalize_issue(sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"])
+        issue_unlinked = fetch.normalize_issue(sample_issue(number=124), "owner/a", "Python", 1, ["help wanted"])
+        prs = [
+            fetch.normalize_pr(sample_pr(number=7, body="Fixes #123"), "owner/a"),
+            fetch.normalize_pr(sample_pr(number=8, body="Closes #123"), "owner/a"),
+        ]
+        linked = fetch.link_prs_to_issues(
+            [issue_linked, issue_unlinked], prs, {7: "Fixes #123", 8: "Closes #123"}
+        )
+        self.assertEqual(len(linked), 2)
+        self.assertEqual([pr["linked_issue_numbers"] for pr in linked], [[123], [123]])
+        self.assertEqual(issue_linked["linked_prs"], [7, 8])
+        self.assertEqual(issue_unlinked["linked_prs"], [])
+
+    def test_extract_refs_fixes_123(self):
+        self.assertEqual(fetch.extract_issue_refs("Fixes #123"), [123])
+        self.assertEqual(fetch.extract_issue_refs("Fixes #123."), [123])
+
+    def test_extract_refs_empty_or_missing_text(self):
+        self.assertEqual(fetch.extract_issue_refs(""), [])
+        self.assertEqual(fetch.extract_issue_refs(None), [])
+
+
 class TestRepoTable(unittest.TestCase):
     def test_tracked_issues_url(self):
         url = fetch.tracked_issues_url("owner/a")
