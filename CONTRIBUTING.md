@@ -1,6 +1,9 @@
 # Contributing
 
-Thanks for helping grow the list. There are two ways to contribute:
+Thanks for helping grow the list. Please read and follow our
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+There are two ways to contribute:
 
 ## Suggest a repository
 

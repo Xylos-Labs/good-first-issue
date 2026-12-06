@@ -137,6 +137,11 @@ Thanks to everyone who contributes to Good First Issue.
 
 [![Contributors](https://contrib.rocks/image?repo=Xylos-Labs/good-first-issue)](https://github.com/Xylos-Labs/good-first-issue/graphs/contributors)
 
+## Code of Conduct
+
+Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
+We expect everyone to follow it in all community spaces.
+
 ## License
 
 MIT - see [LICENSE](LICENSE).
