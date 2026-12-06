@@ -8,6 +8,12 @@ between the markers:
     <!-- BEGIN REPOS -->
     <!-- END REPOS -->
 
+data/issues.json also carries a "by_language" grouping with per-language
+repo and open issue counts, built from the same rows as the README table,
+so the counts always match the table.
+A "Last refreshed: ..." line in UTC, matching the generated_at timestamp in
+data/issues.json, is written under the table on every run.
+
 Tracked issue labels: "good first issue" and "help wanted". An issue carrying
 both labels is listed once, with both labels recorded in "matched_labels".
 
@@ -342,7 +348,12 @@ def build_repo_rows(
     counts: dict[str, int],
     pr_counts: dict[str, int],
 ) -> list[dict]:
-    """Build one README table row per tracked repo, in repositories.txt order."""
+    """Build one README table row per tracked repo, sorted by open-issue count.
+
+    Rows are sorted by open-issue count, highest first. The sort is stable,
+    so repos with the same count keep their repositories.txt order. The
+    input list is not modified; only the display order changes.
+    """
     rows: list[dict] = []
     for repo in repos:
         info = meta.get(repo, {})
@@ -356,7 +367,7 @@ def build_repo_rows(
                 "url": tracked_issues_url(repo),
             }
         )
-    return rows
+    return sorted(rows, key=lambda row: row["count"], reverse=True)
 
 
 def render_repo_row(row: dict) -> str:
@@ -446,19 +457,65 @@ def load_json_payload(path: Path) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def update_readme_table(readme_text: str, table: str) -> str:
+UNKNOWN_LANGUAGE = "Unknown"
+
+
+def build_by_language(rows: list[dict]) -> dict[str, dict[str, int]]:
+    """Group repo and open-issue counts by primary language.
+
+    Rows are the same rows rendered in the README table, so the counts
+    here always match the table. Repos without a known language (shown
+    as "-" in the table) are grouped under "Unknown". Languages are
+    ordered by issue count descending, then name ascending.
+    """
+    grouped: dict[str, dict[str, int]] = {}
+    for row in rows:
+        language = row["language"]
+        if language == "-":
+            language = UNKNOWN_LANGUAGE
+        entry = grouped.setdefault(language, {"repos": 0, "issues": 0})
+        entry["repos"] += 1
+        entry["issues"] += row["count"]
+    return dict(
+        sorted(grouped.items(), key=lambda item: (-item[1]["issues"], item[0]))
+    )
+
+
+def format_last_refreshed(generated_at: str) -> str:
+    """Format a generated_at timestamp as a README "Last refreshed" line.
+
+    generated_at is the ISO 8601 UTC timestamp stored in data/issues.json
+    (for example "2026-12-04T03:25:00.123456Z"). The line shows the same
+    moment in UTC to minute precision, for example
+    "Last refreshed: 2026-12-04 03:25 UTC". An unparseable value is shown
+    as-is rather than failing the refresh.
+    """
+    try:
+        moment = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+        stamp = moment.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except (ValueError, TypeError, AttributeError):
+        stamp = generated_at
+    return f"Last refreshed: {stamp}"
+
+
+def update_readme_table(readme_text: str, table: str, generated_at: str | None = None) -> str:
     """Replace the content between the REPOS markers with the new table.
 
-    Returns the updated text. If the markers are missing, the text is
-    returned unchanged.
+    When generated_at is given, a "Last refreshed: ..." line matching that
+    timestamp is written under the table, inside the markers, so every
+    refresh updates it. Returns the updated text. If the markers are
+    missing, the text is returned unchanged.
     """
     begin = readme_text.find(TABLE_BEGIN)
     end = readme_text.find(TABLE_END)
     if begin == -1 or end == -1 or end < begin:
         return readme_text
+    content = table
+    if generated_at is not None:
+        content = f"{table}\n\n{format_last_refreshed(generated_at)}"
     head = readme_text[: begin + len(TABLE_BEGIN)]
     tail = readme_text[end:]
-    return f"{head}\n\n{table}\n\n{tail}"
+    return f"{head}\n\n{content}\n\n{tail}"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -595,6 +652,9 @@ def main(argv: list[str] | None = None) -> int:
 
     all_issues = sort_issues_newest_first(all_issues)
     all_prs = sorted(all_prs, key=lambda p: (p["repo"], p["pr_number"]))
+    # Built once here so the README table and the by_language grouping
+    # always come from the same rows and can never disagree.
+    rows = build_repo_rows(repos, meta, counts, pr_counts)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "labels_tracked": LABELS,
@@ -604,7 +664,8 @@ def main(argv: list[str] | None = None) -> int:
         "issue_count": len(all_issues),
         "issues": all_issues,
         "repo_notes": payload_notes,
-    }
+        "by_language": build_by_language(rows),
+        
     if not args.dry_run:
         ISSUES_FILE.parent.mkdir(parents=True, exist_ok=True)
         ISSUES_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -625,7 +686,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 rows = build_repo_rows(repos, meta, counts, pr_counts)
                 table = render_repo_table(rows)
-                new_text = update_readme_table(old_text, table)
+                new_text = update_readme_table(old_text, table, payload["generated_at"])
             if new_text != old_text:
                 README_FILE.write_text(new_text, encoding="utf-8")
                 print("Updated the tracked-repos table in README.md")
