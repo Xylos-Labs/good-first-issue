@@ -2,6 +2,7 @@
 from unittest import mock
 import sys
 import unittest
+import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -106,6 +107,60 @@ class TestSortIssues(unittest.TestCase):
             [i["created_at"] for i in result],
             ["2026-12-01T00:00:00Z", "2026-06-01T00:00:00Z", "2026-01-01T00:00:00Z"],
         )
+
+
+class TestTrackedLabels(unittest.TestCase):
+    def fake_api(self, issues_by_label):
+        meta = {
+            "archived": False,
+            "full_name": "owner/repo",
+            "language": "Python",
+            "stargazers_count": 5,
+        }
+
+        def api_get(url, token):
+            parsed = urllib.parse.urlparse(url)
+            if not parsed.path.endswith("/issues"):
+                return meta
+            label = urllib.parse.parse_qs(parsed.query)["labels"][0]
+            return issues_by_label.get(label, [])
+
+        return api_get
+
+    def test_new_labels_are_tracked(self):
+        for label in ("easy", "E-good-first-issue", "beginner", "good-first-issue"):
+            self.assertIn(label, fetch.LABELS)
+
+    def test_issue_with_two_labels_is_listed_once(self):
+        issue_42 = sample_issue(number=42)
+        issue_43 = sample_issue(number=43)
+        api_get = self.fake_api(
+            {
+                "good first issue": [issue_42],
+                "easy": [issue_42],
+                "beginner": [issue_43],
+            }
+        )
+        with mock.patch.object(fetch, "api_get", side_effect=api_get):
+            issues, _, _, err = fetch.fetch_repo_issues("owner/repo", None)
+        self.assertEqual(err, "")
+        by_number = {issue["number"]: issue for issue in issues}
+        self.assertEqual(sorted(by_number), [42, 43])
+        self.assertEqual(by_number[42]["matched_labels"], ["good first issue", "easy"])
+        self.assertEqual(by_number[43]["matched_labels"], ["beginner"])
+
+    def test_issue_found_only_by_new_label_is_kept(self):
+        api_get = self.fake_api({"E-good-first-issue": [sample_issue(number=9)]})
+        with mock.patch.object(fetch, "api_get", side_effect=api_get):
+            issues, _, _, _ = fetch.fetch_repo_issues("owner/repo", None)
+        self.assertEqual([issue["number"] for issue in issues], [9])
+        self.assertEqual(issues[0]["matched_labels"], ["E-good-first-issue"])
+
+    def test_tracked_issues_url_includes_every_label(self):
+        url = fetch.tracked_issues_url("owner/a")
+        query = urllib.parse.unquote(url.split("?q=", 1)[1])
+        for label in fetch.LABELS:
+            self.assertIn(f'label:"{label}"', query)
 
 
 class TestIssueRefs(unittest.TestCase):
@@ -220,7 +275,7 @@ class TestRepoHealthCheck(unittest.TestCase):
             "stargazers_count": 10,
         }
         notes: list[str] = []
-        with mock.patch.object(fetch, "api_get", side_effect=[fake_meta, [], []]):
+        with mock.patch.object(fetch, "api_get", side_effect=[fake_meta] + [[] for _ in fetch.LABELS]):
             issues, lang, stars, err = fetch.fetch_repo_issues(
                 "owner/old-name", None, notes_out=notes
             )
@@ -238,7 +293,7 @@ class TestRepoHealthCheck(unittest.TestCase):
             "stargazers_count": 5,
         }
         notes: list[str] = []
-        with mock.patch.object(fetch, "api_get", side_effect=[fake_meta, [], []]):
+        with mock.patch.object(fetch, "api_get", side_effect=[fake_meta] + [[] for _ in fetch.LABELS]):
             fetch.fetch_repo_issues("owner/repo", None, notes_out=notes)
         self.assertEqual(notes, ["archived"])
 
@@ -250,7 +305,7 @@ class TestRepoHealthCheck(unittest.TestCase):
             "stargazers_count": 5,
         }
         notes: list[str] = []
-        with mock.patch.object(fetch, "api_get", side_effect=[fake_meta, [], []]):
+        with mock.patch.object(fetch, "api_get", side_effect=[fake_meta] + [[] for _ in fetch.LABELS]):
             fetch.fetch_repo_issues("owner/old-repo", None, notes_out=notes)
         self.assertEqual(notes, ["renamed to owner/new-repo"])
 
@@ -262,7 +317,7 @@ class TestRepoHealthCheck(unittest.TestCase):
             "stargazers_count": 5,
         }
         notes: list[str] = []
-        with mock.patch.object(fetch, "api_get", side_effect=[fake_meta, [], []]):
+        with mock.patch.object(fetch, "api_get", side_effect=[fake_meta] + [[] for _ in fetch.LABELS]):
             fetch.fetch_repo_issues("owner/repo", None, notes_out=notes)
         self.assertEqual(notes, [])
 if __name__ == "__main__":

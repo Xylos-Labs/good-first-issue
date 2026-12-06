@@ -23,8 +23,10 @@ Open-source maintainers are always looking to get more people involved, but new 
 
 ## Tracked repositories
 
-Counts below cover open issues labelled `good first issue` **plus** open
-issues labelled `help wanted`. "Open linked PRs" counts the open pull
+Counts below cover open issues labelled `good first issue` or `help wanted`,
+**plus** the variants other projects use for the same idea: `easy`,
+`E-good-first-issue`, `beginner` and `good-first-issue`. "Open linked PRs"
+counts the open pull
 requests that mention a tracked issue number (for example "Fixes #123").
 
 <!-- BEGIN REPOS -->
@@ -115,9 +117,9 @@ criteria.
 metadata, open issues for each tracked label, and open pull requests), writes
 `data/issues.json` and `data/pull_requests.json`, and rewrites the table in
 this README between the `<!-- BEGIN REPOS -->` and `<!-- END REPOS -->`
-markers. An issue carrying both labels is listed once, with both labels
-recorded in its `matched_labels` field.
-
+markers. An issue carrying several tracked labels is listed once, with all of
+them recorded in its `matched_labels` field. The tracked labels live in the
+`LABELS` list in `gfi/fetch.py`.
 ```sh
 # Refresh the data (needs no token for the default repo list,
 # but a token raises the limit from 60 to 5,000 requests/hour)

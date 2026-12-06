@@ -8,8 +8,8 @@ between the markers:
     <!-- BEGIN REPOS -->
     <!-- END REPOS -->
 
-Tracked issue labels: "good first issue" and "help wanted". An issue carrying
-both labels is listed once, with both labels recorded in "matched_labels".
+Tracked issue labels are listed in LABELS. An issue carrying more than one of
+them is listed once, with all of them recorded in "matched_labels".
 
 Linked PRs: for each repo the open pull requests (up to 30) are fetched, and
 a PR is linked to a tracked issue when the PR title or body mentions the
@@ -23,10 +23,10 @@ Usage:
 Environment:
     GITHUB_TOKEN - optional personal access token. When set, requests are
         authenticated (5,000 requests/hour). Without a token the API allows
-        only 60 requests/hour from the caller's IP. One run makes 4 requests
-        per repo (metadata, one issues call per label, one pull-request call),
-        plus one GraphQL request for manual links when authenticated and the
-        repo has both tracked issues and open PRs.
+        only 60 requests/hour from the caller's IP. One run makes 2 requests
+        per repo (metadata, one pull-request call) plus one issues call per
+        label in LABELS, plus one GraphQL request for manual links when
+        authenticated and the repo has both tracked issues and open PRs.
 
 Notes:
     - The list-issues endpoint returns pull requests too; those are filtered
@@ -52,7 +52,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 API_BASE = "https://api.github.com"
-LABELS = ["good first issue", "help wanted"]
+LABELS = [
+    "good first issue",
+    "help wanted",
+    "easy",
+    "E-good-first-issue",
+    "beginner",
+    "good-first-issue",
+]
 PER_PAGE = 100
 PR_PER_PAGE = 30
 TABLE_BEGIN = "<!-- BEGIN REPOS -->"
@@ -134,10 +141,10 @@ def fetch_repo_issues(
     """Fetch open tracked-label issues for one repo, deduplicated by number.
 
     Returns (issues, language, stars, error). error is "" on success.
-    An issue matching both labels is returned once, with both labels in
-    "matched_labels". If the metadata call fails, the whole repo is skipped;
-    if one label call fails, the other label's issues are still kept and the
-    error is reported.
+    An issue matching several labels is returned once, with every matched
+    label in "matched_labels". If the metadata call fails, the whole repo is
+    skipped; if one label call fails, the other labels' issues are still kept
+    and the error is reported.
     """
     try:
         meta = api_get(f"{API_BASE}/repos/{repo}", token)
@@ -323,7 +330,8 @@ def sort_issues_newest_first(issues: list[dict]) -> list[dict]:
 
 def tracked_issues_url(repo: str) -> str:
     """GitHub search URL for a repo's open tracked-label issues."""
-    query = 'is:issue is:open label:"good first issue" OR label:"help wanted"'
+    label_query = " OR ".join(f'label:"{label}"' for label in LABELS)
+    query = f"is:issue is:open {label_query}"
     return f"https://github.com/{repo}/issues?q=" + urllib.parse.quote(query, safe="")
 
 
