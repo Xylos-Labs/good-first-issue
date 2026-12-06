@@ -141,4 +141,6 @@ Thanks to everyone who contributes to Good First Issue.
 
 MIT - see [LICENSE](LICENSE).
 
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
+
 To preview fetched counts without modifying generated JSON or this README, run `python -m gfi.fetch --dry-run`. Network requests and authentication behave as in a normal refresh.
