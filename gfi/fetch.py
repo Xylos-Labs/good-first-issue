@@ -8,6 +8,9 @@ between the markers:
     <!-- BEGIN REPOS -->
     <!-- END REPOS -->
 
+data/issues.json also carries a "by_language" grouping with per-language
+repo and open issue counts, built from the same rows as the README table,
+so the counts always match the table.
 A "Last refreshed: ..." line in UTC, matching the generated_at timestamp in
 data/issues.json, is written under the table on every run.
 
@@ -373,6 +376,30 @@ def render_repo_table(rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
+UNKNOWN_LANGUAGE = "Unknown"
+
+
+def build_by_language(rows: list[dict]) -> dict[str, dict[str, int]]:
+    """Group repo and open-issue counts by primary language.
+
+    Rows are the same rows rendered in the README table, so the counts
+    here always match the table. Repos without a known language (shown
+    as "-" in the table) are grouped under "Unknown". Languages are
+    ordered by issue count descending, then name ascending.
+    """
+    grouped: dict[str, dict[str, int]] = {}
+    for row in rows:
+        language = row["language"]
+        if language == "-":
+            language = UNKNOWN_LANGUAGE
+        entry = grouped.setdefault(language, {"repos": 0, "issues": 0})
+        entry["repos"] += 1
+        entry["issues"] += row["count"]
+    return dict(
+        sorted(grouped.items(), key=lambda item: (-item[1]["issues"], item[0]))
+    )
+
+
 def format_last_refreshed(generated_at: str) -> str:
     """Format a generated_at timestamp as a README "Last refreshed" line.
 
@@ -477,6 +504,9 @@ def main(argv: list[str] | None = None) -> int:
 
     all_issues = sort_issues_newest_first(all_issues)
     all_prs = sorted(all_prs, key=lambda p: (p["repo"], p["pr_number"]))
+    # Built once here so the README table and the by_language grouping
+    # always come from the same rows and can never disagree.
+    rows = build_repo_rows(repos, meta, counts, pr_counts)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "labels_tracked": LABELS,
@@ -485,6 +515,7 @@ def main(argv: list[str] | None = None) -> int:
         "repo_failure_reasons": failure_reasons,
         "issue_count": len(all_issues),
         "issues": all_issues,
+        "by_language": build_by_language(rows),
         "repo_notes": repo_notes,
     }
     if not args.dry_run:
@@ -499,7 +530,6 @@ def main(argv: list[str] | None = None) -> int:
         }
         PRS_FILE.write_text(json.dumps(pr_payload, indent=2) + "\n", encoding="utf-8")
 
-        rows = build_repo_rows(repos, meta, counts, pr_counts)
         table = render_repo_table(rows)
         if README_FILE.exists():
             old_text = README_FILE.read_text(encoding="utf-8")

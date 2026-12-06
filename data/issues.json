@@ -18117,6 +18117,48 @@
       "linked_prs": []
     }
   ],
+  "by_language": {
+    "Python": {
+      "repos": 13,
+      "issues": 353
+    },
+    "TypeScript": {
+      "repos": 6,
+      "issues": 233
+    },
+    "Go": {
+      "repos": 2,
+      "issues": 200
+    },
+    "Java": {
+      "repos": 1,
+      "issues": 52
+    },
+    "JavaScript": {
+      "repos": 5,
+      "issues": 43
+    },
+    "C++": {
+      "repos": 1,
+      "issues": 11
+    },
+    "Rust": {
+      "repos": 3,
+      "issues": 3
+    },
+    "Unknown": {
+      "repos": 1,
+      "issues": 1
+    },
+    "Kotlin": {
+      "repos": 1,
+      "issues": 0
+    },
+    "Ruby": {
+      "repos": 1,
+      "issues": 0
+    }
+  },
   "repo_notes": {
     "facebook/react": [
       "renamed to react/react"
