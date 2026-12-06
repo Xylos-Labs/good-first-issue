@@ -11,6 +11,8 @@ between the markers:
 data/issues.json also carries a "by_language" grouping with per-language
 repo and open issue counts, built from the same rows as the README table,
 so the counts always match the table.
+A "Last refreshed: ..." line in UTC, matching the generated_at timestamp in
+data/issues.json, is written under the table on every run.
 
 Tracked issue labels: "good first issue" and "help wanted". An issue carrying
 both labels is listed once, with both labels recorded in "matched_labels".
@@ -337,7 +339,12 @@ def build_repo_rows(
     counts: dict[str, int],
     pr_counts: dict[str, int],
 ) -> list[dict]:
-    """Build one README table row per tracked repo, in repositories.txt order."""
+    """Build one README table row per tracked repo, sorted by open-issue count.
+
+    Rows are sorted by open-issue count, highest first. The sort is stable,
+    so repos with the same count keep their repositories.txt order. The
+    input list is not modified; only the display order changes.
+    """
     rows: list[dict] = []
     for repo in repos:
         info = meta.get(repo, {})
@@ -351,7 +358,7 @@ def build_repo_rows(
                 "url": tracked_issues_url(repo),
             }
         )
-    return rows
+    return sorted(rows, key=lambda row: row["count"], reverse=True)
 
 
 def render_repo_table(rows: list[dict]) -> str:
@@ -393,19 +400,41 @@ def build_by_language(rows: list[dict]) -> dict[str, dict[str, int]]:
     )
 
 
-def update_readme_table(readme_text: str, table: str) -> str:
+def format_last_refreshed(generated_at: str) -> str:
+    """Format a generated_at timestamp as a README "Last refreshed" line.
+
+    generated_at is the ISO 8601 UTC timestamp stored in data/issues.json
+    (for example "2026-12-04T03:25:00.123456Z"). The line shows the same
+    moment in UTC to minute precision, for example
+    "Last refreshed: 2026-12-04 03:25 UTC". An unparseable value is shown
+    as-is rather than failing the refresh.
+    """
+    try:
+        moment = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+        stamp = moment.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except (ValueError, TypeError, AttributeError):
+        stamp = generated_at
+    return f"Last refreshed: {stamp}"
+
+
+def update_readme_table(readme_text: str, table: str, generated_at: str | None = None) -> str:
     """Replace the content between the REPOS markers with the new table.
 
-    Returns the updated text. If the markers are missing, the text is
-    returned unchanged.
+    When generated_at is given, a "Last refreshed: ..." line matching that
+    timestamp is written under the table, inside the markers, so every
+    refresh updates it. Returns the updated text. If the markers are
+    missing, the text is returned unchanged.
     """
     begin = readme_text.find(TABLE_BEGIN)
     end = readme_text.find(TABLE_END)
     if begin == -1 or end == -1 or end < begin:
         return readme_text
+    content = table
+    if generated_at is not None:
+        content = f"{table}\n\n{format_last_refreshed(generated_at)}"
     head = readme_text[: begin + len(TABLE_BEGIN)]
     tail = readme_text[end:]
-    return f"{head}\n\n{table}\n\n{tail}"
+    return f"{head}\n\n{content}\n\n{tail}"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -504,7 +533,7 @@ def main(argv: list[str] | None = None) -> int:
         table = render_repo_table(rows)
         if README_FILE.exists():
             old_text = README_FILE.read_text(encoding="utf-8")
-            new_text = update_readme_table(old_text, table)
+            new_text = update_readme_table(old_text, table, payload["generated_at"])
             if new_text != old_text:
                 README_FILE.write_text(new_text, encoding="utf-8")
                 print("Updated the tracked-repos table in README.md")
