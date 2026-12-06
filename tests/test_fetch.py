@@ -211,6 +211,99 @@ class TestRepoTable(unittest.TestCase):
     def test_update_readme_table_missing_markers(self):
         readme = "# Title\n\nNo markers here.\n"
         self.assertEqual(fetch.update_readme_table(readme, "| new |"), readme)
+
+    def test_update_readme_table_missing_begin_marker_only(self):
+        readme = "# Title\n\n<!-- END REPOS -->\n"
+        self.assertEqual(fetch.update_readme_table(readme, "| new |"), readme)
+
+    def test_update_readme_table_missing_end_marker_only(self):
+        readme = "# Title\n\n<!-- BEGIN REPOS -->\n"
+        self.assertEqual(fetch.update_readme_table(readme, "| new |"), readme)
+
+    def test_update_readme_table_end_before_begin_is_unchanged(self):
+        readme = "<!-- END REPOS -->\n\n<!-- BEGIN REPOS -->\n"
+        self.assertEqual(fetch.update_readme_table(readme, "| new |"), readme)
+
+    def test_update_readme_table_inserts_into_empty_markers(self):
+        readme = "# Title\n\n<!-- BEGIN REPOS -->\n<!-- END REPOS -->\n\nMore text.\n"
+        updated = fetch.update_readme_table(readme, "| new | table |")
+        self.assertIn("| new | table |", updated)
+        self.assertIn("More text.", updated)
+        begin = updated.index("<!-- BEGIN REPOS -->")
+        end = updated.index("<!-- END REPOS -->")
+        self.assertGreater(updated.index("| new | table |"), begin)
+        self.assertLess(updated.index("| new | table |"), end)
+
+    def test_update_readme_table_twice_renders_table_once(self):
+        readme = "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        table = fetch.render_repo_table(
+            [
+                {
+                    "repo": "owner/a",
+                    "language": "Python",
+                    "count": 2,
+                    "stars": 10,
+                    "pr_count": 1,
+                    "url": "https://github.com/owner/a/issues?q=x",
+                }
+            ]
+        )
+        updated = fetch.update_readme_table(readme, table)
+        updated = fetch.update_readme_table(updated, table)
+        self.assertEqual(updated.count(table), 1)
+        self.assertEqual(updated.count("<!-- BEGIN REPOS -->"), 1)
+        self.assertEqual(updated.count("<!-- END REPOS -->"), 1)
+        self.assertNotIn("old table", updated)
+
+    def test_build_rows_no_language_no_issues(self):
+        rows = fetch.build_repo_rows(
+            ["owner/a"],
+            {"owner/a": {"language": None, "stars": 0}},
+            {},
+            {},
+        )
+        self.assertEqual(rows[0]["language"], "-")
+        self.assertEqual(rows[0]["count"], 0)
+        self.assertEqual(rows[0]["stars"], 0)
+        self.assertEqual(rows[0]["pr_count"], 0)
+
+    def test_render_table_no_language_no_issues(self):
+        rows = fetch.build_repo_rows(
+            ["owner/a"],
+            {"owner/a": {"language": None, "stars": 0}},
+            {},
+            {},
+        )
+        table = fetch.render_repo_table(rows)
+        self.assertIn(
+            "| [owner/a](https://github.com/owner/a) | - | 0 | "
+            "[0](https://github.com/owner/a/issues?q=",
+            table,
+        )
+        self.assertIn("| 0 |", table)
+
+    def test_render_table_no_rows_is_header_only(self):
+        table = fetch.render_repo_table([])
+        self.assertEqual(
+            table,
+            "| Repository | Language | Stars | Open issues | Open linked PRs |\n"
+            "| --- | --- | ---: | ---: | ---: |",
+        )
+
+    def test_table_pipeline_end_to_end(self):
+        readme = "# Title\n\n<!-- BEGIN REPOS -->\n<!-- END REPOS -->\n"
+        rows = fetch.build_repo_rows(
+            ["owner/a", "owner/b"],
+            {"owner/a": {"language": "Python", "stars": 5}},
+            {"owner/a": 3},
+            {"owner/a": 1},
+        )
+        updated = fetch.update_readme_table(readme, fetch.render_repo_table(rows))
+        self.assertIn("| [owner/a](https://github.com/owner/a) | Python | 5 |", updated)
+        self.assertIn("| [owner/b](https://github.com/owner/b) | - | 0 |", updated)
+        self.assertLess(
+            updated.index("[owner/a]"), updated.index("[owner/b]")
+        )
 class TestRepoHealthCheck(unittest.TestCase):
     def test_archived_and_renamed_repo(self):
         fake_meta = {
