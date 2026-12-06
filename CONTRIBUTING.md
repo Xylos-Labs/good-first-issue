@@ -26,6 +26,7 @@ wanted` labels are unused do not belong here.
 
 - `gfi/fetch.py` is stdlib-only Python 3.10+ - please keep it that way.
 - Add or update tests in `tests/` for any behaviour change.
+- Add an entry under `[Unreleased]` in `CHANGELOG.md` for any user-visible change.
 - Run `python -m unittest discover -s tests -v` before opening a pull
   request.
 - Do not use em dashes or en dashes anywhere - use a hyphen `-` instead.
