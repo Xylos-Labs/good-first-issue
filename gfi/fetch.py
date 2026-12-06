@@ -390,6 +390,47 @@ def render_repo_table(rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
+UNKNOWN_LANGUAGE = "Unknown"
+
+
+def build_by_language(rows: list[dict]) -> dict[str, dict[str, int]]:
+    """Group repo and open-issue counts by primary language.
+
+    Rows are the same rows rendered in the README table, so the counts
+    here always match the table. Repos without a known language (shown
+    as "-" in the table) are grouped under "Unknown". Languages are
+    ordered by issue count descending, then name ascending.
+    """
+    grouped: dict[str, dict[str, int]] = {}
+    for row in rows:
+        language = row["language"]
+        if language == "-":
+            language = UNKNOWN_LANGUAGE
+        entry = grouped.setdefault(language, {"repos": 0, "issues": 0})
+        entry["repos"] += 1
+        entry["issues"] += row["count"]
+    return dict(
+        sorted(grouped.items(), key=lambda item: (-item[1]["issues"], item[0]))
+    )
+
+
+def format_last_refreshed(generated_at: str) -> str:
+    """Format a generated_at timestamp as a README "Last refreshed" line.
+
+    generated_at is the ISO 8601 UTC timestamp stored in data/issues.json
+    (for example "2026-12-04T03:25:00.123456Z"). The line shows the same
+    moment in UTC to minute precision, for example
+    "Last refreshed: 2026-12-04 03:25 UTC". An unparseable value is shown
+    as-is rather than failing the refresh.
+    """
+    try:
+        moment = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+        stamp = moment.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except (ValueError, TypeError, AttributeError):
+        stamp = generated_at
+    return f"Last refreshed: {stamp}"
+
+
 REPO_ROW_RE = re.compile(r"^\| \[([^\]]+)\]\(https://github\.com/[^)]+\)")
 
 
@@ -455,47 +496,6 @@ def load_json_payload(path: Path) -> dict:
     except (OSError, json.JSONDecodeError):
         return {}
     return data if isinstance(data, dict) else {}
-
-
-UNKNOWN_LANGUAGE = "Unknown"
-
-
-def build_by_language(rows: list[dict]) -> dict[str, dict[str, int]]:
-    """Group repo and open-issue counts by primary language.
-
-    Rows are the same rows rendered in the README table, so the counts
-    here always match the table. Repos without a known language (shown
-    as "-" in the table) are grouped under "Unknown". Languages are
-    ordered by issue count descending, then name ascending.
-    """
-    grouped: dict[str, dict[str, int]] = {}
-    for row in rows:
-        language = row["language"]
-        if language == "-":
-            language = UNKNOWN_LANGUAGE
-        entry = grouped.setdefault(language, {"repos": 0, "issues": 0})
-        entry["repos"] += 1
-        entry["issues"] += row["count"]
-    return dict(
-        sorted(grouped.items(), key=lambda item: (-item[1]["issues"], item[0]))
-    )
-
-
-def format_last_refreshed(generated_at: str) -> str:
-    """Format a generated_at timestamp as a README "Last refreshed" line.
-
-    generated_at is the ISO 8601 UTC timestamp stored in data/issues.json
-    (for example "2026-12-04T03:25:00.123456Z"). The line shows the same
-    moment in UTC to minute precision, for example
-    "Last refreshed: 2026-12-04 03:25 UTC". An unparseable value is shown
-    as-is rather than failing the refresh.
-    """
-    try:
-        moment = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
-        stamp = moment.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    except (ValueError, TypeError, AttributeError):
-        stamp = generated_at
-    return f"Last refreshed: {stamp}"
 
 
 def update_readme_table(readme_text: str, table: str, generated_at: str | None = None) -> str:
@@ -663,9 +663,9 @@ def main(argv: list[str] | None = None) -> int:
         "repo_failure_reasons": payload_reasons,
         "issue_count": len(all_issues),
         "issues": all_issues,
-        "repo_notes": payload_notes,
         "by_language": build_by_language(rows),
-        
+        "repo_notes": payload_notes,
+    }
     if not args.dry_run:
         ISSUES_FILE.parent.mkdir(parents=True, exist_ok=True)
         ISSUES_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -684,7 +684,6 @@ def main(argv: list[str] | None = None) -> int:
                 rows = build_repo_rows(refreshed_ok, meta, counts, pr_counts)
                 new_text = update_readme_rows(old_text, rows, repos)
             else:
-                rows = build_repo_rows(repos, meta, counts, pr_counts)
                 table = render_repo_table(rows)
                 new_text = update_readme_table(old_text, table, payload["generated_at"])
             if new_text != old_text:
