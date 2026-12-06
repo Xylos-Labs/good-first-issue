@@ -74,6 +74,28 @@ tracked-issue search on GitHub. The raw data behind the table lives in
 `data/issues.json` (issues, with a `linked_prs` field per issue) and
 `data/pull_requests.json` (open pull requests linked to tracked issues).
 
+## Issues by language
+
+One row per language, with the number of tracked repos and the number of
+open tracked issues in that language. Totals match the repos table above.
+
+<!-- BEGIN LANGUAGES -->
+
+| Language | Repos | Open issues |
+| --- | ---: | ---: |
+| Python | 13 | 353 |
+| TypeScript | 6 | 233 |
+| Go | 2 | 200 |
+| Java | 1 | 52 |
+| JavaScript | 5 | 43 |
+| C++ | 1 | 11 |
+| Rust | 3 | 3 |
+| - | 1 | 1 |
+| Kotlin | 1 | 0 |
+| Ruby | 1 | 0 |
+
+<!-- END LANGUAGES -->
+
 ## Adding a new project
 
 You are welcome to add a new project to Good First Issue, and we encourage all projects - old and new, big and small.
@@ -116,7 +138,8 @@ metadata, open issues for each tracked label, and open pull requests), writes
 `data/issues.json` and `data/pull_requests.json`, and rewrites the table in
 this README between the `<!-- BEGIN REPOS -->` and `<!-- END REPOS -->`
 markers. An issue carrying both labels is listed once, with both labels
-recorded in its `matched_labels` field.
+recorded in its `matched_labels` field. The per-language breakdown is built
+from the same repo rows as the table, so its totals always match the table.
 
 ```sh
 # Refresh the data (needs no token for the default repo list,
