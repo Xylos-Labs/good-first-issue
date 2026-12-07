@@ -8,23 +8,45 @@ between the markers:
     <!-- BEGIN REPOS -->
     <!-- END REPOS -->
 
+data/issues.json also carries a "by_language" grouping with per-language
+repo and open issue counts, built from the same rows as the README table,
+so the counts always match the table.
+A "Last refreshed: ..." line in UTC, matching the generated_at timestamp in
+data/issues.json, is written under the table on every run.
+It also refreshes the "Issues by language" breakdown in README.md between
+the markers:
+
+    <!-- BEGIN LANGUAGES -->
+    <!-- END LANGUAGES -->
+
 Tracked issue labels: "good first issue" and "help wanted". An issue carrying
 both labels is listed once, with both labels recorded in "matched_labels".
 
 Linked PRs: for each repo the open pull requests (up to 30) are fetched, and
 a PR is linked to a tracked issue when the PR title or body mentions the
 issue number as "#<number>" (for example "Fixes #123" or "closes #45").
+With a token, GitHub's manually linked issues are also included.
 Links are recorded per issue ("linked_prs") and in data/pull_requests.json.
 
 Usage:
     python -m gfi.fetch
+    python -m gfi.fetch --repo microsoft/vscode
+    python -m gfi.fetch --repo microsoft/vscode --repo facebook/react
+
+With --repo, only the named repo(s) are fetched. Their entries in
+data/issues.json and data/pull_requests.json are replaced and their rows
+in the README table are updated; every other repo's entries are left
+exactly as they were. A named repo must be listed in
+data/repositories.txt, otherwise the run fails with a clear error.
+A repo whose refresh fails keeps its previous entries.
 
 Environment:
     GITHUB_TOKEN - optional personal access token. When set, requests are
         authenticated (5,000 requests/hour). Without a token the API allows
         only 60 requests/hour from the caller's IP. One run makes 4 requests
         per repo (metadata, one issues call per label, one pull-request call),
-        so the default 14-repo list needs about 56 requests unauthenticated.
+        plus one GraphQL request for manual links when authenticated and the
+        repo has both tracked issues and open PRs.
 
 Notes:
     - The list-issues endpoint returns pull requests too; those are filtered
@@ -37,6 +59,7 @@ Notes:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -54,6 +77,8 @@ PER_PAGE = 100
 PR_PER_PAGE = 30
 TABLE_BEGIN = "<!-- BEGIN REPOS -->"
 TABLE_END = "<!-- END REPOS -->"
+LANG_BEGIN = "<!-- BEGIN LANGUAGES -->"
+LANG_END = "<!-- END LANGUAGES -->"
 ISSUE_REF_RE = re.compile(r"#(\d+)\b")
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -128,7 +153,9 @@ def normalize_issue(
 
 
 def fetch_repo_issues(
-    repo: str, token: str | None
+    repo: str,
+    token: str | None,
+    notes_out: list[str] | None = None,
 ) -> tuple[list[dict], str | None, int, str]:
     """Fetch open tracked-label issues for one repo, deduplicated by number.
 
@@ -141,14 +168,24 @@ def fetch_repo_issues(
     try:
         meta = api_get(f"{API_BASE}/repos/{repo}", token)
     except urllib.error.HTTPError as exc:
-        return [], None, 0, f"HTTP {exc.code} on repo metadata"
+        return [], None, 0, (
+            f"{repo} returned 404 - the repo may have been renamed or deleted"
+            if exc.code == 404 else f"HTTP {exc.code} on repo metadata"
+        )
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return [], None, 0, f"network error on repo metadata: {exc}"
     if not isinstance(meta, dict):
         return [], None, 0, "unexpected repo metadata shape"
     language = meta.get("language")
     stars = meta.get("stargazers_count", 0) or 0
-
+    notes: list[str] = []
+    if meta.get("archived") is True:
+        notes.append("archived")
+    full_name = meta.get("full_name")
+    if isinstance(full_name, str) and full_name and full_name != repo:
+        notes.append(f"renamed to {full_name}")
+    if notes_out is not None:
+        notes_out.extend(notes)
     by_number: dict[int, dict] = {}
     errors: list[str] = []
     for label in LABELS:
@@ -222,16 +259,63 @@ def fetch_repo_prs(repo: str, token: str | None) -> tuple[list[dict], dict[int, 
     for raw in items:
         if not isinstance(raw, dict):
             continue
+        author = raw.get("user") or {}
+        if author.get("type") == "Bot" or author.get("login", "").endswith("[bot]"):
+            continue
         prs.append(normalize_pr(raw, repo))
         if raw.get("number") is not None:
             bodies[raw["number"]] = raw.get("body") or ""
     return prs, bodies, ""
 
 
+def fetch_manual_pr_links(repo: str, prs: list[dict], token: str) -> dict[int, set[int]]:
+    """Fetch manually linked issues for this repo's open PRs in one request."""
+    owner, name = repo.split("/", 1)
+    numbers = [pr["pr_number"] for pr in prs if isinstance(pr["pr_number"], int)]
+    if not numbers:
+        return {}
+    # GitHub allows at most 10 manual issue links per PR.
+    selections = "\n".join(
+        f"pr{n}: pullRequest(number: {n}) {{"
+        " closingIssuesReferences(first: 10, userLinkedOnly: true)"
+        " { nodes { number repository { nameWithOwner } } } }"
+        for n in numbers
+    )
+    query = (
+        "query($owner: String!, $name: String!) {"
+        f" repository(owner: $owner, name: $name) {{ {selections} }} }}"
+    )
+    payload = {"query": query, "variables": {"owner": owner, "name": name}}
+    request = urllib.request.Request(
+        f"{API_BASE}/graphql",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={**build_headers(token), "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        result = json.load(response)
+    repository = (result.get("data") or {}).get("repository")
+    if result.get("errors") or not repository:
+        raise ValueError("GitHub did not return manual PR links")
+
+    links: dict[int, set[int]] = {}
+    for number in numbers:
+        pr = repository.get(f"pr{number}") or {}
+        connection = pr.get("closingIssuesReferences") or {}
+        links[number] = {
+            node["number"]
+            for node in connection.get("nodes") or []
+            if node and node["repository"]["nameWithOwner"].casefold() == repo.casefold()
+        }
+    return links
+
+
 def link_prs_to_issues(
-    issues: list[dict], prs: list[dict], raw_pr_bodies: dict[int, str]
+    issues: list[dict],
+    prs: list[dict],
+    raw_pr_bodies: dict[int, str],
+    manual_links: dict[int, set[int]] | None = None,
 ) -> list[dict]:
-    """Link PRs to tracked issues by #<number> mentions in title or body.
+    """Link PRs by GitHub manual links and #<number> mentions in title or body.
 
     Only links to issues present in the tracked list for the same repo.
     Returns the PRs that link to at least one tracked issue, with
@@ -240,12 +324,14 @@ def link_prs_to_issues(
     tracked = {issue["number"] for issue in issues}
     by_number = {issue["number"]: issue for issue in issues}
     linked: list[dict] = []
+    manual_links = manual_links or {}
     for pr in prs:
-        text = pr["pr_title"] + "\n" + raw_pr_bodies.get(pr["pr_number"], "")
-        refs = [n for n in extract_issue_refs(text) if n in tracked]
+        number = pr["pr_number"]
+        text = pr["pr_title"] + "\n" + raw_pr_bodies.get(number, "")
+        refs = tracked.intersection(set(extract_issue_refs(text)) | manual_links.get(number, set()))
         if not refs:
             continue
-        pr["linked_issue_numbers"] = sorted(set(refs))
+        pr["linked_issue_numbers"] = sorted(refs)
         linked.append(pr)
         for number in pr["linked_issue_numbers"]:
             by_number[number]["linked_prs"].append(pr["pr_number"])
@@ -273,7 +359,12 @@ def build_repo_rows(
     counts: dict[str, int],
     pr_counts: dict[str, int],
 ) -> list[dict]:
-    """Build one README table row per tracked repo, in repositories.txt order."""
+    """Build one README table row per tracked repo, sorted by open-issue count.
+
+    Rows are sorted by open-issue count, highest first. The sort is stable,
+    so repos with the same count keep their repositories.txt order. The
+    input list is not modified; only the display order changes.
+    """
     rows: list[dict] = []
     for repo in repos:
         info = meta.get(repo, {})
@@ -287,7 +378,16 @@ def build_repo_rows(
                 "url": tracked_issues_url(repo),
             }
         )
-    return rows
+    return sorted(rows, key=lambda row: row["count"], reverse=True)
+
+
+def render_repo_row(row: dict) -> str:
+    """Render one tracked-repo Markdown table row."""
+    return (
+        f"| [{row['repo']}](https://github.com/{row['repo']}) "
+        f"| {row['language']} | {row['stars']} "
+        f"| [{row['count']}]({row['url']}) | {row['pr_count']} |"
+    )
 
 
 def render_repo_table(rows: list[dict]) -> str:
@@ -297,19 +397,60 @@ def render_repo_table(rows: list[dict]) -> str:
         "| --- | --- | ---: | ---: | ---: |",
     ]
     for row in rows:
-        lines.append(
-            f"| [{row['repo']}](https://github.com/{row['repo']}) "
-            f"| {row['language']} | {row['stars']} "
-            f"| [{row['count']}]({row['url']}) | {row['pr_count']} |"
-        )
+        lines.append(render_repo_row(row))
     return "\n".join(lines)
 
 
-def update_readme_table(readme_text: str, table: str) -> str:
-    """Replace the content between the REPOS markers with the new table.
+UNKNOWN_LANGUAGE = "Unknown"
 
-    Returns the updated text. If the markers are missing, the text is
-    returned unchanged.
+
+def build_by_language(rows: list[dict]) -> dict[str, dict[str, int]]:
+    """Group repo and open-issue counts by primary language.
+
+    Rows are the same rows rendered in the README table, so the counts
+    here always match the table. Repos without a known language (shown
+    as "-" in the table) are grouped under "Unknown". Languages are
+    ordered by issue count descending, then name ascending.
+    """
+    grouped: dict[str, dict[str, int]] = {}
+    for row in rows:
+        language = row["language"]
+        if language == "-":
+            language = UNKNOWN_LANGUAGE
+        entry = grouped.setdefault(language, {"repos": 0, "issues": 0})
+        entry["repos"] += 1
+        entry["issues"] += row["count"]
+    return dict(
+        sorted(grouped.items(), key=lambda item: (-item[1]["issues"], item[0]))
+    )
+
+
+def format_last_refreshed(generated_at: str) -> str:
+    """Format a generated_at timestamp as a README "Last refreshed" line.
+
+    generated_at is the ISO 8601 UTC timestamp stored in data/issues.json
+    (for example "2026-12-04T03:25:00.123456Z"). The line shows the same
+    moment in UTC to minute precision, for example
+    "Last refreshed: 2026-12-04 03:25 UTC". An unparseable value is shown
+    as-is rather than failing the refresh.
+    """
+    try:
+        moment = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+        stamp = moment.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except (ValueError, TypeError, AttributeError):
+        stamp = generated_at
+    return f"Last refreshed: {stamp}"
+
+
+REPO_ROW_RE = re.compile(r"^\| \[([^\]]+)\]\(https://github\.com/[^)]+\)")
+
+
+def update_readme_rows(readme_text: str, rows: list[dict], repos: list[str]) -> str:
+    """Replace only the given repos' rows in the README table.
+
+    Rows for every other repo are left untouched. A row for a refreshed
+    repo that is missing from the table is inserted in repositories.txt
+    order. Returns the text unchanged when the markers are missing.
     """
     begin = readme_text.find(TABLE_BEGIN)
     end = readme_text.find(TABLE_END)
@@ -317,10 +458,140 @@ def update_readme_table(readme_text: str, table: str) -> str:
         return readme_text
     head = readme_text[: begin + len(TABLE_BEGIN)]
     tail = readme_text[end:]
-    return f"{head}\n\n{table}\n\n{tail}"
+    lines = readme_text[begin + len(TABLE_BEGIN) : end].split("\n")
+    new_lines = {row["repo"]: render_repo_row(row) for row in rows}
+    replaced: set[str] = set()
+    out: list[str] = []
+    for line in lines:
+        match = REPO_ROW_RE.match(line)
+        if match and match.group(1) in new_lines:
+            out.append(new_lines[match.group(1)])
+            replaced.add(match.group(1))
+        else:
+            out.append(line)
+    for repo in new_lines:
+        if repo in replaced:
+            continue
+        line = new_lines[repo]
+        index = repos.index(repo)
+        insert_at: int | None = None
+        for previous in reversed(repos[:index]):
+            for i, existing in enumerate(out):
+                match = REPO_ROW_RE.match(existing)
+                if match and match.group(1) == previous:
+                    insert_at = i + 1
+                    break
+            if insert_at is not None:
+                break
+        if insert_at is None:
+            for following in repos[index + 1 :]:
+                for i, existing in enumerate(out):
+                    match = REPO_ROW_RE.match(existing)
+                    if match and match.group(1) == following:
+                        insert_at = i
+                        break
+                if insert_at is not None:
+                    break
+        if insert_at is None:
+            insert_at = len(out)
+            while insert_at > 0 and out[insert_at - 1].strip() == "":
+                insert_at -= 1
+        out.insert(insert_at, line)
+    return head + "\n".join(out) + tail
+
+
+def load_json_payload(path: Path) -> dict:
+    """Load a previously written JSON data file, or {} if missing/invalid."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+def build_language_rows(repo_rows: list[dict]) -> list[dict]:
+    """Aggregate repo rows into one row per language.
+
+    Each row has the language, the number of tracked repos in that language
+    and the number of open issues in that language. Repos with no language
+    already show as "-" in the repo rows, so they group under one "-" row.
+    Rows are sorted by open issues descending, then repos descending, then
+    language ascending, so the order is deterministic. Totals match the
+    repos table exactly because both are built from the same repo rows.
+    """
+    totals: dict[str, dict] = {}
+    for row in repo_rows:
+        language = row["language"]
+        entry = totals.setdefault(language, {"language": language, "repos": 0, "issues": 0})
+        entry["repos"] += 1
+        entry["issues"] += row["count"]
+    return sorted(
+        totals.values(),
+        key=lambda item: (-item["issues"], -item["repos"], item["language"]),
+    )
+
+
+def render_language_table(rows: list[dict]) -> str:
+    """Render the per-language breakdown Markdown table."""
+    lines = [
+        "| Language | Repos | Open issues |",
+        "| --- | ---: | ---: |",
+    ]
+    for row in rows:
+        lines.append(f"| {row['language']} | {row['repos']} | {row['issues']} |")
+    return "\n".join(lines)
+
+
+def update_readme_section(
+    readme_text: str, content: str, begin_marker: str, end_marker: str
+) -> str:
+    """Replace the content between two markers with new content.
+
+    Returns the updated text. If the markers are missing, the text is
+    returned unchanged.
+    """
+    begin = readme_text.find(begin_marker)
+    end = readme_text.find(end_marker)
+    if begin == -1 or end == -1 or end < begin:
+        return readme_text
+    head = readme_text[: begin + len(begin_marker)]
+    tail = readme_text[end:]
+    return f"{head}\n\n{content}\n\n{tail}"
+
+
+def update_readme_table(readme_text: str, table: str, generated_at: str | None = None) -> str:
+    """Replace the content between the REPOS markers with the new table.
+
+    When generated_at is given, a "Last refreshed: ..." line matching that
+    timestamp is written under the table, inside the markers, so every
+    refresh updates it. Returns the updated text. If the markers are
+    missing, the text is returned unchanged.
+    """
+    content = table
+    if generated_at is not None:
+        content = f"{table}\n\n{format_last_refreshed(generated_at)}"
+    return update_readme_section(readme_text, content, TABLE_BEGIN, TABLE_END)
+
+
+def update_readme_language_table(readme_text: str, table: str) -> str:
+    """Replace the content between the LANGUAGES markers with the new table.
+
+    Returns the updated text. If the markers are missing, the text is
+    returned unchanged.
+    """
+    return update_readme_section(readme_text, table, LANG_BEGIN, LANG_END)
 
 
 def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="Fetch and summarize without writing files")
+    parser.add_argument(
+        "--repo",
+        action="append",
+        nargs="+",
+        metavar="OWNER/REPO",
+        default=[],
+        help="Fetch only this repo (repeatable); must be listed in data/repositories.txt",
+    )
+    args = parser.parse_args(argv)
     try:
         repos = parse_repo_list(REPOS_FILE.read_text(encoding="utf-8"))
     except ValueError as exc:
@@ -329,6 +600,21 @@ def main(argv: list[str] | None = None) -> int:
     if not repos:
         print(f"No repos found in {REPOS_FILE}", file=sys.stderr)
         return 1
+    requested = [name for group in args.repo for name in group]
+    selected: list[str] | None = None
+    if requested:
+        selected = []
+        for name in requested:
+            match = next((r for r in repos if r.casefold() == name.casefold()), None)
+            if match is None:
+                print(
+                    f"Error: unknown repo {name!r} - not listed in {REPOS_FILE}",
+                    file=sys.stderr,
+                )
+                return 2
+            if match not in selected:
+                selected.append(match)
+    repos_to_fetch = selected if selected is not None else repos
     token = os.environ.get("GITHUB_TOKEN") or None
     if token is None:
         print("No GITHUB_TOKEN set, using unauthenticated requests (60/hour limit).")
@@ -336,14 +622,22 @@ def main(argv: list[str] | None = None) -> int:
     all_issues: list[dict] = []
     all_prs: list[dict] = []
     failed: list[str] = []
+    failure_reasons: dict[str, str] = {}
     meta: dict[str, dict] = {}
     counts: dict[str, int] = {}
     pr_counts: dict[str, int] = {}
-    for repo in repos:
-        issues, language, stars, error = fetch_repo_issues(repo, token)
+    repo_notes: dict[str, list[str]] = {}
+    for repo in repos_to_fetch:
+        repo_note_list: list[str] = []
+        issues, language, stars, error = fetch_repo_issues(
+            repo,
+            token,
+            notes_out=repo_note_list,
+        )
         if error and not issues:
             print(f"Warning: skipping {repo}: {error}", file=sys.stderr)
             failed.append(repo)
+            failure_reasons[repo] = error
             counts[repo] = 0
             pr_counts[repo] = 0
             continue
@@ -351,13 +645,26 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Warning: {repo} partially fetched: {error}", file=sys.stderr)
         meta[repo] = {"language": language, "stars": stars}
         counts[repo] = len(issues)
+        for note in repo_note_list:
+            if note == "archived":
+                print(f"Warning: {repo} is archived", file=sys.stderr)
+            elif note.startswith("renamed to "):
+                print(f"Warning: {repo} was {note}", file=sys.stderr)
+        if repo_note_list:
+            repo_notes[repo] = repo_note_list
 
         prs, bodies, pr_error = fetch_repo_prs(repo, token)
         if pr_error:
             print(f"Warning: {repo} PRs not fetched: {pr_error}", file=sys.stderr)
             prs = []
             bodies = {}
-        linked = link_prs_to_issues(issues, prs, bodies)
+        manual_links = {}
+        if token and issues and prs:
+            try:
+                manual_links = fetch_manual_pr_links(repo, prs, token)
+            except (OSError, ValueError) as exc:
+                print(f"Warning: {repo} manual PR links not fetched: {exc}", file=sys.stderr)
+        linked = link_prs_to_issues(issues, prs, bodies, manual_links)
         pr_counts[repo] = len(linked)
         all_issues.extend(issues)
         all_prs.extend(linked)
@@ -365,43 +672,115 @@ def main(argv: list[str] | None = None) -> int:
         if token is None:
             time.sleep(1)
 
+    # Single-repo mode: replace only the refreshed repos' entries in the
+    # existing data files, keeping every other repo exactly as it was. A
+    # refreshed repo whose fetch failed keeps its previous entries.
+    payload_failed = failed
+    payload_reasons = failure_reasons
+    payload_notes = repo_notes
+    refreshed_ok: list[str] = []
+    if selected is not None and not args.dry_run:
+        refreshed_ok = [repo for repo in selected if repo not in failed]
+        refreshed_set = set(refreshed_ok)
+        old_issues_payload = load_json_payload(ISSUES_FILE)
+        old_prs_payload = load_json_payload(PRS_FILE)
+        old_issues = old_issues_payload.get("issues", [])
+        old_prs = old_prs_payload.get("pull_requests", [])
+        merged_issues = [
+            issue
+            for issue in old_issues
+            if isinstance(issue, dict) and issue.get("repo") not in refreshed_set
+        ]
+        merged_issues.extend(all_issues)
+        merged_prs = [
+            pr
+            for pr in old_prs
+            if isinstance(pr, dict) and pr.get("repo") not in refreshed_set
+        ]
+        merged_prs.extend(all_prs)
+        all_issues = merged_issues
+        all_prs = merged_prs
+        payload_failed = [
+            repo for repo in old_issues_payload.get("repos_failed", []) if repo not in refreshed_set
+        ] + [repo for repo in failed if repo not in old_issues_payload.get("repos_failed", [])]
+        payload_reasons = {
+            key: value
+            for key, value in old_issues_payload.get("repo_failure_reasons", {}).items()
+            if key not in refreshed_set
+        }
+        payload_reasons.update(failure_reasons)
+        payload_notes = {
+            key: value
+            for key, value in old_issues_payload.get("repo_notes", {}).items()
+            if key not in refreshed_set
+        }
+        payload_notes.update(repo_notes)
+
     all_issues = sort_issues_newest_first(all_issues)
     all_prs = sorted(all_prs, key=lambda p: (p["repo"], p["pr_number"]))
+    # Built once here so the README table and the by_language grouping
+    # always come from the same rows and can never disagree.
+    rows = build_repo_rows(repos, meta, counts, pr_counts)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "labels_tracked": LABELS,
         "repos_tracked": len(repos),
-        "repos_failed": failed,
+        "repos_failed": payload_failed,
+        "repo_failure_reasons": payload_reasons,
         "issue_count": len(all_issues),
         "issues": all_issues,
+        "by_language": build_by_language(rows),
+        "repo_notes": payload_notes,
     }
-    ISSUES_FILE.parent.mkdir(parents=True, exist_ok=True)
-    ISSUES_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    if not args.dry_run:
+        ISSUES_FILE.parent.mkdir(parents=True, exist_ok=True)
+        ISSUES_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
-    pr_payload = {
-        "generated_at": payload["generated_at"],
-        "repos_tracked": len(repos),
-        "pr_count": len(all_prs),
-        "pull_requests": all_prs,
-    }
-    PRS_FILE.write_text(json.dumps(pr_payload, indent=2) + "\n", encoding="utf-8")
+        pr_payload = {
+            "generated_at": payload["generated_at"],
+            "repos_tracked": len(repos),
+            "pr_count": len(all_prs),
+            "pull_requests": all_prs,
+        }
+        PRS_FILE.write_text(json.dumps(pr_payload, indent=2) + "\n", encoding="utf-8")
 
-    rows = build_repo_rows(repos, meta, counts, pr_counts)
-    table = render_repo_table(rows)
-    if README_FILE.exists():
-        old_text = README_FILE.read_text(encoding="utf-8")
-        new_text = update_readme_table(old_text, table)
-        if new_text != old_text:
-            README_FILE.write_text(new_text, encoding="utf-8")
-            print("Updated the tracked-repos table in README.md")
-        else:
-            print("README.md markers not found, table not updated", file=sys.stderr)
+        if README_FILE.exists():
+            old_text = README_FILE.read_text(encoding="utf-8")
+            if selected is not None:
+                rows = build_repo_rows(refreshed_ok, meta, counts, pr_counts)
+                new_text = update_readme_rows(old_text, rows, repos)
+            else:
+                table = render_repo_table(rows)
+                new_text = update_readme_table(old_text, table, payload["generated_at"])
+        table = render_repo_table(rows)
+        language_table = render_language_table(build_language_rows(rows))
+        if README_FILE.exists():
+            old_text = README_FILE.read_text(encoding="utf-8")
+            repos_text = update_readme_rows(old_text, rows, repos) if selected is not None else update_readme_table(old_text, table, payload["generated_at"])
+            if repos_text == old_text:
+                print(
+                    "README.md repos markers not found, repos table not updated",
+                    file=sys.stderr,
+                )
+            new_text =repos_text if selected is not None else  update_readme_language_table(repos_text, language_table)
+            if selected is None and new_text == repos_text:
+                print(
+                    "README.md language markers not found, "
+                    "language table not updated",
+                    file=sys.stderr,
+                )
+            if new_text != old_text:
+                README_FILE.write_text(new_text, encoding="utf-8")
+                print("Updated the tables in README.md")
 
     print(
         f"Fetched {len(all_issues)} issues and {len(all_prs)} linked PRs "
-        f"from {len(repos) - len(failed)}/{len(repos)} repos."
+        f"from {len(repos_to_fetch) - len(failed)}/{len(repos_to_fetch)} repos."
     )
-    print(f"Wrote {ISSUES_FILE} and {PRS_FILE}")
+    if args.dry_run:
+        print("Dry run: no files written.")
+    else:
+        print(f"Wrote {ISSUES_FILE} and {PRS_FILE}")
     return 0
 
 
