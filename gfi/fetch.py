@@ -68,7 +68,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 API_BASE = "https://api.github.com"
@@ -152,10 +152,13 @@ def fetch_repo_issues(
     repo: str,
     token: str | None,
     notes_out: list[str] | None = None,
+    *,
+    metadata_out: dict | None = None,
 ) -> tuple[list[dict], str | None, int, str]:
     """Fetch open tracked-label issues for one repo, deduplicated by number.
 
     Returns (issues, language, stars, error). error is "" on success.
+    When supplied, metadata_out also receives the push timestamp.
     An issue matching both labels is returned once, with both labels in
     "matched_labels". If the metadata call fails, the whole repo is skipped;
     if one label call fails, the other label's issues are still kept and the
@@ -174,6 +177,8 @@ def fetch_repo_issues(
         return [], None, 0, "unexpected repo metadata shape"
     language = meta.get("language")
     stars = meta.get("stargazers_count", 0) or 0
+    if metadata_out is not None:
+        metadata_out["pushed_at"] = meta.get("pushed_at")
     notes: list[str] = []
     if meta.get("archived") is True:
         notes.append("archived")
@@ -349,6 +354,16 @@ def tracked_issues_url(repo: str) -> str:
     return f"https://github.com/{repo}/issues?q=" + urllib.parse.quote(query, safe="")
 
 
+def format_push_date(pushed_at: object) -> str:
+    """Return the calendar date from a GitHub push timestamp, if available."""
+    if isinstance(pushed_at, str):
+        try:
+            return date.fromisoformat(pushed_at[:10]).isoformat()
+        except ValueError:
+            pass
+    return "-"
+
+
 def build_repo_rows(
     repos: list[str],
     meta: dict[str, dict],
@@ -371,6 +386,7 @@ def build_repo_rows(
                 "count": counts.get(repo, 0),
                 "stars": info.get("stars", 0),
                 "pr_count": pr_counts.get(repo, 0),
+                "last_updated": format_push_date(info.get("pushed_at")),
                 "url": tracked_issues_url(repo),
             }
         )
@@ -382,15 +398,15 @@ def render_repo_row(row: dict) -> str:
     return (
         f"| [{row['repo']}](https://github.com/{row['repo']}) "
         f"| {row['language']} | {row['stars']} "
-        f"| [{row['count']}]({row['url']}) | {row['pr_count']} |"
+        f"| [{row['count']}]({row['url']}) | {row['pr_count']} | {row.get('last_updated', '-')} |"
     )
 
 
 def render_repo_table(rows: list[dict]) -> str:
     """Render the tracked-repos Markdown table."""
     lines = [
-        "| Repository | Language | Stars | Open issues | Open linked PRs |",
-        "| --- | --- | ---: | ---: | ---: |",
+        "| Repository | Language | Stars | Open issues | Open linked PRs | Last updated |",
+        "| --- | --- | ---: | ---: | ---: | --- |",
     ]
     for row in rows:
         lines.append(render_repo_row(row))
@@ -621,10 +637,12 @@ def main(argv: list[str] | None = None) -> int:
     repo_notes: dict[str, list[str]] = {}
     for repo in repos_to_fetch:
         repo_note_list: list[str] = []
+        repo_metadata: dict = {}
         issues, language, stars, error = fetch_repo_issues(
             repo,
             token,
             notes_out=repo_note_list,
+            metadata_out=repo_metadata,
         )
         if error and not issues:
             print(f"Warning: skipping {repo}: {error}", file=sys.stderr)
@@ -635,7 +653,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if error:
             print(f"Warning: {repo} partially fetched: {error}", file=sys.stderr)
-        meta[repo] = {"language": language, "stars": stars}
+        meta[repo] = {**repo_metadata, "language": language, "stars": stars}
         counts[repo] = len(issues)
         for note in repo_note_list:
             if note == "archived":

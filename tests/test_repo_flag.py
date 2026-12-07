@@ -127,7 +127,7 @@ class RepoFlagTests(unittest.TestCase):
         )
 
     def _fake_fetchers(self, issues_map, prs_map=None):
-        def fake_issues(repo, token, notes_out=None):
+        def fake_issues(repo, token, notes_out=None, metadata_out=None):
             return issues_map[repo]
 
         def fake_prs(repo, token):
@@ -198,7 +198,7 @@ class RepoFlagTests(unittest.TestCase):
             patch.object(
                 fetch,
                 "fetch_repo_issues",
-                side_effect=lambda repo, token, notes_out=None: issues_map[repo],
+                side_effect=lambda repo, token, notes_out=None, metadata_out=None: issues_map[repo],
             ) as mock_issues,
             patch.object(fetch, "fetch_repo_prs", return_value=([], {}, "")),
             contextlib.redirect_stdout(io.StringIO()),
@@ -229,7 +229,7 @@ class RepoFlagTests(unittest.TestCase):
             patch.object(
                 fetch,
                 "fetch_repo_issues",
-                side_effect=lambda repo, token, notes_out=None: issues_map[repo],
+                side_effect=lambda repo, token, notes_out=None, metadata_out=None: issues_map[repo],
             ) as mock_issues,
             patch.object(fetch, "fetch_repo_prs", return_value=([], {}, "")),
             contextlib.redirect_stdout(io.StringIO()),
