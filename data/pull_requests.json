@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-07T07:17:09.298975Z",
+  "generated_at": "2026-12-08T07:01:49.044241Z",
   "repos_tracked": 34,
-  "pr_count": 84,
+  "pr_count": 69,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -70,28 +70,6 @@
       ]
     },
     {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 183,
-      "pr_title": "feat: add config show and config set commands (#173)",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/183",
-      "author": "viditjain25",
-      "state": "open",
-      "linked_issue_numbers": [
-        173
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 184,
-      "pr_title": "feat: add workspace remove command (#176)",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/184",
-      "author": "viditjain25",
-      "state": "open",
-      "linked_issue_numbers": [
-        176
-      ]
-    },
-    {
       "repo": "Xylos-Labs/xylos-llm-apps",
       "pr_number": 35,
       "pr_title": "feat: add summary length control to text-summarizer",
@@ -100,17 +78,6 @@
       "state": "open",
       "linked_issue_numbers": [
         29
-      ]
-    },
-    {
-      "repo": "aden-hive/hive",
-      "pr_number": 7359,
-      "pr_title": "[Feature] Route raw exceptions in GraphExecutor to existing retry logic",
-      "pr_url": "https://github.com/aden-hive/hive/pull/7359",
-      "author": "bhusareMayur",
-      "state": "open",
-      "linked_issue_numbers": [
-        5105
       ]
     },
     {
@@ -147,25 +114,14 @@
       ]
     },
     {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71577,
-      "pr_title": "feat(client): download solution as zip file containing properly separated files",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71577",
-      "author": "skullboy-david",
+      "repo": "arc53/DocsGPT",
+      "pr_number": 3442,
+      "pr_title": "fix(catalog): mark Cloudflare MCP preset as writable",
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3442",
+      "author": "NginxL",
       "state": "open",
       "linked_issue_numbers": [
-        65887
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71601,
-      "pr_title": "fix(client): improve certification table layout",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71601",
-      "author": "wigsdev",
-      "state": "open",
-      "linked_issue_numbers": [
-        71399
+        2910
       ]
     },
     {
@@ -235,6 +191,17 @@
       ]
     },
     {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71892,
+      "pr_title": "fix(a11y): restore lecture editor accessibility",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71892",
+      "author": "Sembauke",
+      "state": "open",
+      "linked_issue_numbers": [
+        68957
+      ]
+    },
+    {
       "repo": "keephq/keep",
       "pr_number": 6883,
       "pr_title": "feat(workflows): add success/failure/cancelled/always status check functions (#1717)",
@@ -258,28 +225,6 @@
     },
     {
       "repo": "kestra-io/kestra",
-      "pr_number": 23516,
-      "pr_title": "fix(core): fail namespace uploads when source files are missing",
-      "pr_url": "https://github.com/kestra-io/kestra/pull/23516",
-      "author": "Chanuth412-pixel",
-      "state": "open",
-      "linked_issue_numbers": [
-        23245
-      ]
-    },
-    {
-      "repo": "kestra-io/kestra",
-      "pr_number": 23522,
-      "pr_title": "updating Request.java example yaml file",
-      "pr_url": "https://github.com/kestra-io/kestra/pull/23522",
-      "author": "Triyaambak",
-      "state": "open",
-      "linked_issue_numbers": [
-        22724
-      ]
-    },
-    {
-      "repo": "kestra-io/kestra",
       "pr_number": 23524,
       "pr_title": "fix: improve error messages for namespace, script, and missing inputs",
       "pr_url": "https://github.com/kestra-io/kestra/pull/23524",
@@ -287,50 +232,6 @@
       "state": "open",
       "linked_issue_numbers": [
         23450
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 144678,
-      "pr_title": "core: migrate PV spec.volumeMode immutability to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/144678",
-      "author": "YO-WHATS-UP2",
-      "state": "open",
-      "linked_issue_numbers": [
-        136785
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 144686,
-      "pr_title": "tainteviction: add regression test for reschedule after completion",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/144686",
-      "author": "stmuddada",
-      "state": "open",
-      "linked_issue_numbers": [
-        107543
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 144697,
-      "pr_title": "Add resourceclaims/driver permission to built-in DRA roles",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/144697",
-      "author": "aeagisenginesec",
-      "state": "open",
-      "linked_issue_numbers": [
-        138149
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35038,
-      "pr_title": "theme: add new Arcade Classic theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35038",
-      "author": "attilayener",
-      "state": "open",
-      "linked_issue_numbers": [
-        35013
       ]
     },
     {
@@ -346,57 +247,13 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35082,
-      "pr_title": "content: add new cultural etiquette tip",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35082",
-      "author": "pranavprasad25",
+      "pr_number": 35061,
+      "pr_title": "content: add new anime quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35061",
+      "author": "NginxL",
       "state": "open",
       "linked_issue_numbers": [
-        35080
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35084,
-      "pr_title": "theme: add new Night Market theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35084",
-      "author": "pranavprasad25",
-      "state": "open",
-      "linked_issue_numbers": [
-        35083
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35086,
-      "pr_title": "content: add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35086",
-      "author": "Ryuto-dev",
-      "state": "open",
-      "linked_issue_numbers": [
-        35085
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35088,
-      "pr_title": "theme: add new Anime Pop theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35088",
-      "author": "Ryuto-dev",
-      "state": "open",
-      "linked_issue_numbers": [
-        35068
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35109,
-      "pr_title": "content: add new japanese idiom",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35109",
-      "author": "Kasakir-AI",
-      "state": "open",
-      "linked_issue_numbers": [
-        35106
+        35046
       ]
     },
     {
@@ -423,28 +280,6 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35115,
-      "pr_title": "theme: add new Kumo Sky theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35115",
-      "author": "bracodev",
-      "state": "open",
-      "linked_issue_numbers": [
-        35114
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35119,
-      "pr_title": "Add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35119",
-      "author": "dharshini-senthikumar",
-      "state": "open",
-      "linked_issue_numbers": [
-        35116
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
       "pr_number": 35124,
       "pr_title": "content: add new learner mistake  Closes #35113",
       "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35124",
@@ -456,355 +291,101 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35125,
-      "pr_title": "content: add new japanese false friend  Closes #35108",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35125",
-      "author": "victorvlr",
+      "pr_number": 35181,
+      "pr_title": "content: add new japanese idiom",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35181",
+      "author": "matz2009",
       "state": "open",
       "linked_issue_numbers": [
-        35108
+        35176
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35127,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35127",
-      "author": "victorvlr",
+      "pr_number": 35187,
+      "pr_title": "content(proverbs): add Japanese proverb",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35187",
+      "author": "Emon095",
       "state": "open",
       "linked_issue_numbers": [
-        35126
+        35186
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35132,
-      "pr_title": "Add etiquette for escalator usage",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35132",
-      "author": "Arjun2066",
+      "pr_number": 35189,
+      "pr_title": "Closes #35188",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35189",
+      "author": "alihammad-exe",
       "state": "open",
       "linked_issue_numbers": [
-        35131
+        35188
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35134,
-      "pr_title": "content: add new regional dialect entry",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35134",
-      "author": "Ryuto-dev",
+      "pr_number": 35193,
+      "pr_title": "feat(community): add Japanese idiom \u53e3\u304c\u5805\u3044",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35193",
+      "author": "breachato",
       "state": "open",
       "linked_issue_numbers": [
-        35107
+        35192
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35137,
+      "pr_number": 35194,
       "pr_title": "content: add new video game quote",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35137",
-      "author": "Ryuto-dev",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35194",
+      "author": "breachato",
       "state": "open",
       "linked_issue_numbers": [
-        35128
+        35191
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35138,
-      "pr_title": "content: add new example sentence",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35138",
-      "author": "Ryuto-dev",
+      "pr_number": 35196,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35196",
+      "author": "breachato",
       "state": "open",
       "linked_issue_numbers": [
-        35133
+        35185
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35139,
+      "pr_number": 35197,
       "pr_title": "content: add new regional dialect entry",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35139",
-      "author": "Ryuto-dev",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35197",
+      "author": "Furox-Art",
       "state": "open",
       "linked_issue_numbers": [
-        35107,
-        35129
+        35195
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35140,
-      "pr_title": "content: add new japanese false friend",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35140",
-      "author": "Ryuto-dev",
+      "pr_number": 35205,
+      "pr_title": "content: add new japan fact Closes #35204",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35205",
+      "author": "victorvlr",
       "state": "open",
       "linked_issue_numbers": [
-        35130
+        35204
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35141,
-      "pr_title": "content: add new trivia question",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35141",
-      "author": "Ryuto-dev",
+      "pr_number": 35211,
+      "pr_title": "feat(theme): add Firefly Field theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35211",
+      "author": "agrheanna-cmd",
       "state": "open",
       "linked_issue_numbers": [
-        35123
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35142,
-      "pr_title": "content: add new japanese proverb",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35142",
-      "author": "Ryuto-dev",
-      "state": "open",
-      "linked_issue_numbers": [
-        35118
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35143,
-      "pr_title": "content: add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35143",
-      "author": "ayushsahus2007-commits",
-      "state": "open",
-      "linked_issue_numbers": [
-        35136
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35145,
-      "pr_title": "theme: add new Poppy Udon theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35145",
-      "author": "Roshithapendela",
-      "state": "open",
-      "linked_issue_numbers": [
-        35135
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35148,
-      "pr_title": "content: add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35148",
-      "author": "MSedgeMC",
-      "state": "open",
-      "linked_issue_numbers": [
-        35100
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 637,
-      "pr_title": "Port PATH001 to C# \u2014 File.* sinks with user-controlled paths (fixes #563)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/637",
-      "author": "shiastatus125",
-      "state": "open",
-      "linked_issue_numbers": [
-        563
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 639,
-      "pr_title": "Python taint now respects function scope (fixes #389)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/639",
-      "author": "alexanderpascher00",
-      "state": "open",
-      "linked_issue_numbers": [
-        389
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 646,
-      "pr_title": "Port TIMEOUT001 to PHP: curl_init / file_get_contents without timeout (fixes #304)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/646",
-      "author": "jhiggi3",
-      "state": "open",
-      "linked_issue_numbers": [
-        304
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 649,
-      "pr_title": "DESER001: flag torch.load/joblib.load and numpy.load with allow_pickle=True (fixes #479)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/649",
-      "author": "gabrialhooks2",
-      "state": "open",
-      "linked_issue_numbers": [
-        479
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 653,
-      "pr_title": "LOG001: port to C# \u2014 ILogger / Serilog calls writing secrets to logs (fixes #590)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/653",
-      "author": "alivianeil",
-      "state": "open",
-      "linked_issue_numbers": [
-        590
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 662,
-      "pr_title": "feat(TIMEOUT001): port to C# \u2014 HttpClient created without Timeout (#593)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/662",
-      "author": "iambatuw",
-      "state": "open",
-      "linked_issue_numbers": [
-        593
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 666,
-      "pr_title": "feat(JWT002): resolve a variable secret and flag a weak env fallback",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/666",
-      "author": "kalongol",
-      "state": "open",
-      "linked_issue_numbers": [
-        488
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 667,
-      "pr_title": "feat(csrf): port CSRF001 to C# (ASP.NET Core) (#468)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/667",
-      "author": "gabbriallajhonny",
-      "state": "open",
-      "linked_issue_numbers": [
-        468
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 669,
-      "pr_title": "feat(XPATH001): port to C# \u2014 SelectSingleNode / XPathNavigator with user input (#568)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/669",
-      "author": "iambatuw",
-      "state": "open",
-      "linked_issue_numbers": [
-        568
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 670,
-      "pr_title": "feat(XXE001): port to C# \u2014 XmlDocument / XmlReader without DTD hardening (#565)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/670",
-      "author": "iambatuw",
-      "state": "open",
-      "linked_issue_numbers": [
-        565
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 671,
-      "pr_title": "feat(JWT002): port to C# \u2014 TokenValidationParameters with alg none / validation disabled (#472)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/671",
-      "author": "iambatuw",
-      "state": "open",
-      "linked_issue_numbers": [
-        472
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 677,
-      "pr_title": "[DISP001] Port to Python \u2014 getattr/setattr with a user-controlled attribute name (fixes #359)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/677",
-      "author": "zgule3",
-      "state": "open",
-      "linked_issue_numbers": [
-        359
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 678,
-      "pr_title": "DISP001 ported to Python (fixes #359)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/678",
-      "author": "caliphajaleeb",
-      "state": "open",
-      "linked_issue_numbers": [
-        359
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 679,
-      "pr_title": "Port DISP001 to Python \u2014 getattr / setattr with user-controlled attribute name",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/679",
-      "author": "aleenaharbers4",
-      "state": "open",
-      "linked_issue_numbers": [
-        359
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 680,
-      "pr_title": "DISP001 ported to Python \u2014 getattr / setattr with user-controlled attribute name (fixes #359)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/680",
-      "author": "naaanajaa",
-      "state": "open",
-      "linked_issue_numbers": [
-        359
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 681,
-      "pr_title": "DISP001: port to Python \u2014 getattr()/setattr() on user-controlled attribute names (fixes #359)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/681",
-      "author": "razamiss00",
-      "state": "open",
-      "linked_issue_numbers": [
-        359
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 682,
-      "pr_title": "Add RAND006/RAND007: weak randomness for tokens/secrets in C# and Rust",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/682",
-      "author": "bafarwazeer2",
-      "state": "open",
-      "linked_issue_numbers": [
-        483
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 683,
-      "pr_title": "fix: multi-line sink calls are no longer silently missed (fixes #574)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/683",
-      "author": "tw39349",
-      "state": "open",
-      "linked_issue_numbers": [
-        574
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 684,
-      "pr_title": "DESER005: new rule for Rust unsafe deserialization (fixes #480)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/684",
-      "author": "anikaakiyani",
-      "state": "open",
-      "linked_issue_numbers": [
-        480
+        35203
       ]
     },
     {
@@ -832,17 +413,6 @@
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 738,
-      "pr_title": "feat(rules): add CMD008 for Ruby open(\"|...\") pipe command execution",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/738",
-      "author": "vuloc080611",
-      "state": "open",
-      "linked_issue_numbers": [
-        721
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
       "pr_number": 742,
       "pr_title": "fix(cache): treat replayed cache entries as untrusted input",
       "pr_url": "https://github.com/loophalt/loophalt/pull/742",
@@ -854,13 +424,269 @@
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 743,
-      "pr_title": "feat(CRY007): port to Rust \u2014 bcrypt::hash with cost below 10 (#699)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/743",
+      "pr_number": 745,
+      "pr_title": "[Rule]: port DISP001 to Python \u2014 getattr / setattr with user-controlled attribute name",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/745",
+      "author": "neila31",
+      "state": "open",
+      "linked_issue_numbers": [
+        359
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 747,
+      "pr_title": "Port CMP001 to C# \u2014 == comparison of secrets (fixes #693)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/747",
+      "author": "aleenaharbers4",
+      "state": "open",
+      "linked_issue_numbers": [
+        693
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 748,
+      "pr_title": "Fix #724/#725: concatenated string literals no longer silence CMD002/CMD004/PATH001/SSRF001; quoted vars stay safe in concatenations",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/748",
+      "author": "adminusaattorneys",
+      "state": "open",
+      "linked_issue_numbers": [
+        724,
+        725
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 749,
+      "pr_title": "SEC007 ported to Ruby \u2014 credentials in URL query strings (fixes #719)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/749",
+      "author": "naaanajaa",
+      "state": "open",
+      "linked_issue_numbers": [
+        719
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 750,
+      "pr_title": "CRY003: port to Rust \u2014 des / rc4 crate ciphers (fixes #696)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/750",
+      "author": "collagearizona3",
+      "state": "open",
+      "linked_issue_numbers": [
+        696
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 751,
+      "pr_title": "[Rule]: port CMP001 to Rust \u2014 == comparison of secrets (fixes #694)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/751",
+      "author": "zgule3",
+      "state": "open",
+      "linked_issue_numbers": [
+        694
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 752,
+      "pr_title": "SEC007: port to Ruby \u2014 credentials in URL query strings via Net::HTTP / HTTParty / RestClient / Faraday (fixes #719)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/752",
+      "author": "razamiss00",
+      "state": "open",
+      "linked_issue_numbers": [
+        719
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 756,
+      "pr_title": "[Rule]: port SEC007 to Go \u2014 credentials in URL query strings (fixes #717)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/756",
+      "author": "tw39349",
+      "state": "open",
+      "linked_issue_numbers": [
+        717
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 757,
+      "pr_title": "SES001: flag session_id() with user-controlled input (fixes #720)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/757",
+      "author": "deliamartin1",
+      "state": "open",
+      "linked_issue_numbers": [
+        720
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 758,
+      "pr_title": "Port REDOS002 to C# \u2014 new Regex() built from user input (fixes #708)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/758",
+      "author": "EJacob8",
+      "state": "open",
+      "linked_issue_numbers": [
+        708
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 759,
+      "pr_title": "Port REDOS002 to C# (fixes #708)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/759",
+      "author": "brooklynstebler3",
+      "state": "open",
+      "linked_issue_numbers": [
+        708
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 761,
+      "pr_title": "feat(PLG001): flag Go plugins loaded from a user-controlled path",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/761",
+      "author": "alxtikhonov",
+      "state": "open",
+      "linked_issue_numbers": [
+        722
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 762,
+      "pr_title": "Port XPATH001 to Go \u2014 antchfx xmlquery/xpath expressions built from user input (fixes #715)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/762",
+      "author": "shiastatus125",
+      "state": "open",
+      "linked_issue_numbers": [
+        715
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 765,
+      "pr_title": "Port EVAL001 to C# \u2014 CSharpScript.EvaluateAsync / Create on dynamic input (fixes #700)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/765",
+      "author": "alijan1412572",
+      "state": "open",
+      "linked_issue_numbers": [
+        700
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 766,
+      "pr_title": "Port MASS001 to PHP (Fixes #713)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/766",
+      "author": "cathrineannyline2",
+      "state": "open",
+      "linked_issue_numbers": [
+        713
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 767,
+      "pr_title": "[Rule] Port SSTI001 to C# \u2014 RazorLight / Scriban / RazorEngine template injection (fixes #705)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/767",
+      "author": "abbasali014311",
+      "state": "open",
+      "linked_issue_numbers": [
+        705
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 791,
+      "pr_title": "LOG002: port log-injection rule to Rust (log::/tracing:: macros)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/791",
+      "author": "gabbriallajhonny",
+      "state": "open",
+      "linked_issue_numbers": [
+        704
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 792,
+      "pr_title": "SEC007: port credential-in-URL-query check to PHP (curl_init / file_get_contents / fopen)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/792",
+      "author": "gabbriallajhonny",
+      "state": "open",
+      "linked_issue_numbers": [
+        718
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 794,
+      "pr_title": "Fix TLS002 missing SecurityProtocolType.Tls10 in C# (fixes #771)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/794",
+      "author": "jhiggi3",
+      "state": "open",
+      "linked_issue_numbers": [
+        771
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 798,
+      "pr_title": "docs: add missing _sqli_cs to CONTRIBUTING SQL-injection helper list (fixes #790)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/798",
+      "author": "lthompson26",
+      "state": "open",
+      "linked_issue_numbers": [
+        790
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 799,
+      "pr_title": "HTML report: escape raw control characters like JUnit does (fixes #772)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/799",
+      "author": "alivianeil",
+      "state": "open",
+      "linked_issue_numbers": [
+        772
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 802,
+      "pr_title": "feat(CLEAR001): port to C# \u2014 FtpWebRequest sends credentials in cleartext (#785)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/802",
       "author": "razihaid786",
       "state": "open",
       "linked_issue_numbers": [
-        699
+        784,
+        785
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 803,
+      "pr_title": "feat(SSH001): port to Rust \u2014 ssh2 handshake without host-key verification (#784)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/803",
+      "author": "razihaid786",
+      "state": "open",
+      "linked_issue_numbers": [
+        784,
+        785
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 804,
+      "pr_title": "fix(html): escape control characters in finding snippets, as JUnit already does",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/804",
+      "author": "Daronely",
+      "state": "open",
+      "linked_issue_numbers": [
+        772
       ]
     },
     {
@@ -927,6 +753,17 @@
       "state": "open",
       "linked_issue_numbers": [
         3527
+      ]
+    },
+    {
+      "repo": "sandstorm-io/sandstorm",
+      "pr_number": 3821,
+      "pr_title": "fix(admin): disable org-only settings without membership",
+      "pr_url": "https://github.com/sandstorm-org/sandstorm/pull/3821",
+      "author": "NginxL",
+      "state": "open",
+      "linked_issue_numbers": [
+        3608
       ]
     }
   ]
