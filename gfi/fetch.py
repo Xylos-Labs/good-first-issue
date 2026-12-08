@@ -71,6 +71,8 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+VERBOSE = False
+
 API_BASE = "https://api.github.com"
 LABELS = ["good first issue", "help wanted"]
 PER_PAGE = 100
@@ -119,8 +121,15 @@ def build_headers(token: str | None) -> dict[str, str]:
 def api_get(url: str, token: str | None) -> object:
     """GET a GitHub API URL and return the decoded JSON body."""
     request = urllib.request.Request(url, headers=build_headers(token))
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if VERBOSE:
+                print(f"GET {url} status={response.status}", file=sys.stderr)
+            return json.loads(response.read().decode("utf-8"))
+    except Exception as exc:
+        if VERBOSE:
+            print(f"GET {url} failed: {exc}", file=sys.stderr)
+        raise
 
 
 def normalize_issue(
@@ -593,7 +602,9 @@ def update_readme_language_table(readme_text: str, table: str) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    global VERBOSE
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verbose", action="store_true", help="Log API requests to stderr")
     parser.add_argument("--dry-run", action="store_true", help="Fetch and summarize without writing files")
     parser.add_argument(
         "--repo",
@@ -604,6 +615,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Fetch only this repo (repeatable); must be listed in data/repositories.txt",
     )
     args = parser.parse_args(argv)
+    VERBOSE = args.verbose
     repos = parse_repo_list(REPOS_FILE.read_text(encoding="utf-8"))
     if not repos:
         print(f"No repos found in {REPOS_FILE}", file=sys.stderr)
