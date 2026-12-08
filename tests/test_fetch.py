@@ -276,9 +276,26 @@ class TestRepoTable(unittest.TestCase):
             }
         ]
         table = fetch.render_repo_table(rows)
-        self.assertIn("| Repository | Language | Stars | Open issues | Open linked PRs |", table)
+        self.assertIn("| Repository | Language | Stars | Open issues | Open linked PRs | Last updated |", table)
         self.assertIn("[owner/a](https://github.com/owner/a)", table)
         self.assertIn("| Python | 10 | [2](https://github.com/owner/a/issues?q=x) | 1 |", table)
+
+    def test_last_updated_uses_existing_metadata_and_handles_missing_dates(self):
+        repos = ["owner/a", "owner/b"]
+        meta = {}
+        with patch.object(fetch, "api_get", side_effect=[
+            {"language": "Python", "pushed_at": "2026-12-04T10:30:00Z"}, [], [],
+            {"language": "Go", "pushed_at": None}, [], [],
+        ]) as api:
+            for repo in repos:
+                meta[repo] = {}
+                fetch.fetch_repo_issues(repo, None, metadata_out=meta[repo])
+        self.assertEqual(api.call_count, 6)
+
+        lines = fetch.render_repo_table(fetch.build_repo_rows(repos, meta, {}, {})).splitlines()
+        self.assertTrue(lines[0].endswith("| Last updated |"))
+        self.assertTrue(lines[2].endswith("| 2026-12-04 |"))
+        self.assertTrue(lines[3].endswith("| - |"))
 
     def test_render_table_keeps_sorted_order(self):
         rows = [
@@ -554,8 +571,8 @@ class TestLastRefreshed(unittest.TestCase):
         table = fetch.render_repo_table([])
         self.assertEqual(
             table,
-            "| Repository | Language | Stars | Open issues | Open linked PRs |\n"
-            "| --- | --- | ---: | ---: | ---: |",
+            "| Repository | Language | Stars | Open issues | Open linked PRs | Last updated |\n"
+            "| --- | --- | ---: | ---: | ---: | --- |",
         )
 
     def test_table_pipeline_end_to_end(self):
