@@ -206,29 +206,34 @@ def fetch_repo_issues(
             f"{API_BASE}/repos/{repo}/issues"
             f"?state=open&labels={encoded}&per_page={PER_PAGE}"
         )
-        try:
-            items = api_get(url, token)
-        except urllib.error.HTTPError as exc:
-            errors.append(f"HTTP {exc.code} on issues labelled {label!r}")
-            continue
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            errors.append(f"network error on issues labelled {label!r}: {exc}")
-            continue
-        if not isinstance(items, list):
-            errors.append(f"unexpected issues shape for label {label!r}")
-            continue
-        for raw in items:
-            if not isinstance(raw, dict):
-                continue
-            number = raw.get("number")
-            if number in by_number:
-                existing = by_number[number]
-                if label not in existing["matched_labels"]:
-                    existing["matched_labels"].append(label)
-                continue
-            issue = normalize_issue(raw, repo, language, stars, [label])
-            if issue is not None:
-                by_number[number] = issue
+        page = 1
+        while True:
+            try:
+                items = api_get(f"{url}&page={page}", token)
+            except urllib.error.HTTPError as exc:
+                errors.append(f"HTTP {exc.code} on issues labelled {label!r}, page {page}")
+                break
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                errors.append(f"network error on issues labelled {label!r}: {exc}")
+                break
+            if not isinstance(items, list):
+                errors.append(f"unexpected issues shape for label {label!r}")
+                break
+            for raw in items:
+                if not isinstance(raw, dict):
+                    continue
+                number = raw.get("number")
+                if number in by_number:
+                    existing = by_number[number]
+                    if label not in existing["matched_labels"]:
+                        existing["matched_labels"].append(label)
+                    continue
+                issue = normalize_issue(raw, repo, language, stars, [label])
+                if issue is not None:
+                    by_number[number] = issue
+            if len(items) < PER_PAGE:
+                break
+            page += 1
     return list(by_number.values()), language, stars, "; ".join(errors)
 
 
