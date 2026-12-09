@@ -119,8 +119,19 @@ def build_headers(token: str | None) -> dict[str, str]:
 def api_get(url: str, token: str | None) -> object:
     """GET a GitHub API URL and return the decoded JSON body."""
     request = urllib.request.Request(url, headers=build_headers(token))
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (403, 429) or attempt == 3:
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                delay = max(0.0, float(retry_after)) if retry_after else 5 * 2**attempt
+            except ValueError:
+                delay = 5 * 2**attempt
+            time.sleep(delay)
 
 
 def normalize_issue(
