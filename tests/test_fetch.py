@@ -45,9 +45,19 @@ class TestParseRepoList(unittest.TestCase):
         text = "owner/a\nowner/b\n"
         self.assertEqual(fetch.parse_repo_list(text), ["owner/a", "owner/b"])
 
-    def test_ignores_blank_comment_and_bad_lines(self):
-        text = "\n# a comment\nowner/a\nnot-a-repo\n  owner/b  \n"
+    def test_ignores_blank_and_comment_lines(self):
+        text = "\n# a comment\nowner/a\n  owner/b  \n"
         self.assertEqual(fetch.parse_repo_list(text), ["owner/a", "owner/b"])
+
+    def test_invalid_entries_are_all_named(self):
+        text = "owner/a\nnot a repo\ngithub.com/owner/b\nowner\n"
+        with self.assertRaises(ValueError) as ctx:
+            fetch.parse_repo_list(text)
+        message = str(ctx.exception)
+        self.assertIn("Invalid entries in data/repositories.txt", message)
+        self.assertIn("'not a repo'", message)
+        self.assertIn("'github.com/owner/b'", message)
+        self.assertIn("'owner'", message)
 
     def test_deduplicates(self):
         text = "owner/a\nowner/a\nowner/b\n"
