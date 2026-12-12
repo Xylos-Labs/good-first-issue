@@ -92,17 +92,32 @@ def parse_repo_list(text: str) -> list[str]:
     """Parse a repositories.txt body into a list of "owner/repo" strings.
 
     Blank lines and lines starting with "#" are ignored. Duplicates are
-    removed, keeping the first occurrence. Entries without a "/" are skipped.
+    removed, keeping the first occurrence. Any other line that is not
+    exactly "owner/repo" (no spaces, no URL) is collected and reported
+    in one ValueError naming every bad line.
     """
     repos: list[str] = []
+    invalid: list[str] = []
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        if "/" not in line:
+        owner, sep, repo = line.partition("/")
+        if (
+            not sep
+            or not owner
+            or not repo
+            or "/" in repo
+            or any(ch.isspace() for ch in line)
+            or "://" in line
+        ):
+            invalid.append(line)
             continue
         if line not in repos:
             repos.append(line)
+    if invalid:
+        listed = ", ".join(repr(entry) for entry in invalid)
+        raise ValueError(f"Invalid entries in data/repositories.txt: {listed}")
     return repos
 
 
@@ -615,7 +630,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Fetch only this repo (repeatable); must be listed in data/repositories.txt",
     )
     args = parser.parse_args(argv)
-    repos = parse_repo_list(REPOS_FILE.read_text(encoding="utf-8"))
+    try:
+        repos = parse_repo_list(REPOS_FILE.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
     if not repos:
         print(f"No repos found in {REPOS_FILE}", file=sys.stderr)
         return 1
