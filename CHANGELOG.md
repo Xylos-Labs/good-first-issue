@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Invalid `data/repositories.txt` entries now fail the fetch with one
+  clear error naming every bad line, instead of being silently skipped.
+
 ### Added
 
 - A Last updated column in the README repo table, using the most recent push date.
