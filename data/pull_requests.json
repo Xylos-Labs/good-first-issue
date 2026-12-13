@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T07:13:45.797645Z",
+  "generated_at": "2026-12-13T07:46:03.529607Z",
   "repos_tracked": 34,
-  "pr_count": 71,
+  "pr_count": 79,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -181,6 +181,28 @@
     },
     {
       "repo": "arc53/DocsGPT",
+      "pr_number": 3370,
+      "pr_title": "feat(connectors): add Fireflies MCP connector preset",
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3370",
+      "author": "krisnaparahita",
+      "state": "open",
+      "linked_issue_numbers": [
+        2936
+      ]
+    },
+    {
+      "repo": "arc53/DocsGPT",
+      "pr_number": 3374,
+      "pr_title": "feat(connectors): add Fireflies MCP connector preset (#2936)",
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3374",
+      "author": "jeffdrizzy",
+      "state": "open",
+      "linked_issue_numbers": [
+        2936
+      ]
+    },
+    {
+      "repo": "arc53/DocsGPT",
       "pr_number": 3380,
       "pr_title": "feat: add Todoist MCP connector preset",
       "pr_url": "https://github.com/arc53/DocsGPT/pull/3380",
@@ -199,61 +221,6 @@
       "state": "open",
       "linked_issue_numbers": [
         2910
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71843,
-      "pr_title": "test(e2e): add failing test for screen reader caret past 500 chars",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71843",
-      "author": "rizwan-rizu",
-      "state": "open",
-      "linked_issue_numbers": [
-        70025
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71845,
-      "pr_title": "fix(client): announce quiz score to screen reader users",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71845",
-      "author": "NikolaKrtinic",
-      "state": "open",
-      "linked_issue_numbers": [
-        70497
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71848,
-      "pr_title": "fix(a11y): announce quiz scores after submission",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71848",
-      "author": "yashagarwal6",
-      "state": "open",
-      "linked_issue_numbers": [
-        70497
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71850,
-      "pr_title": "fix(client): invoke error action creators in settings sagas",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71850",
-      "author": "Jivhesh",
-      "state": "open",
-      "linked_issue_numbers": [
-        71585
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71892,
-      "pr_title": "fix(a11y): restore lecture editor accessibility",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71892",
-      "author": "Sembauke",
-      "state": "open",
-      "linked_issue_numbers": [
-        68957
       ]
     },
     {
@@ -313,17 +280,6 @@
     },
     {
       "repo": "keephq/keep",
-      "pr_number": 6883,
-      "pr_title": "feat(workflows): add success/failure/cancelled/always status check functions (#1717)",
-      "pr_url": "https://github.com/keephq/keep/pull/6883",
-      "author": "mananbharti",
-      "state": "open",
-      "linked_issue_numbers": [
-        1717
-      ]
-    },
-    {
-      "repo": "keephq/keep",
       "pr_number": 6999,
       "pr_title": "feat(providers): add Mezmo (LogDNA) webhook provider",
       "pr_url": "https://github.com/keephq/keep/pull/6999",
@@ -345,14 +301,14 @@
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35391,
-      "pr_title": "Add hanabi-festival theme to community themes",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35391",
-      "author": "Balamurali-ai",
+      "repo": "kestra-io/kestra",
+      "pr_number": 23732,
+      "pr_title": "fix(core): keep the draft flag when a flow cannot be deserialized",
+      "pr_url": "https://github.com/kestra-io/kestra/pull/23732",
+      "author": "lorenzozanee",
       "state": "open",
       "linked_issue_numbers": [
-        35216
+        23427
       ]
     },
     {
@@ -423,190 +379,157 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 950,
-      "pr_title": "Port DOS001 to Rust (fixes #921)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/950",
-      "author": "brooklynstebler3",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35417,
+      "pr_title": "theme: add new Inkstone theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35417",
+      "author": "trihatmojo",
       "state": "open",
       "linked_issue_numbers": [
-        921
+        35416
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 952,
-      "pr_title": "feat(SES001): port to Ruby \u2014 session fixation on login without reset_session",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/952",
-      "author": "gabbriallajhonny",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35418,
+      "pr_title": "Add new theme 'inkstone' to community themes",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35418",
+      "author": "samriddhi34",
       "state": "open",
       "linked_issue_numbers": [
-        926
+        35416
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 953,
-      "pr_title": "feat(TMO001): port to Rust \u2014 axum::serve with no timeout layer",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/953",
-      "author": "gabbriallajhonny",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35419,
+      "pr_title": "theme: add new Inkstone theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35419",
+      "author": "TheDucky-2",
       "state": "open",
       "linked_issue_numbers": [
-        922
+        35416
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 959,
-      "pr_title": "feat(DOS001): port to Ruby \u2014 unbounded request.body.read and request.raw_post (#919)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/959",
-      "author": "Sanjai-Gopal",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35421,
+      "pr_title": "Content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35421",
+      "author": "TheDucky-2",
       "state": "open",
       "linked_issue_numbers": [
-        919
+        35420
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 963,
-      "pr_title": "feat(CRLF001): port to Rust \u2014 actix insert_header and axum HeaderValue::from_str (#834)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/963",
-      "author": "Sanjai-Gopal",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35427,
+      "pr_title": "content: add new regional dialect entry",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35427",
+      "author": "Nakul9565",
       "state": "open",
       "linked_issue_numbers": [
-        834
+        35426
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 982,
-      "pr_title": "Detect broad Kubernetes capability grants",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/982",
-      "author": "abhinavrastogi2627",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35428,
+      "pr_title": "content: Added new Video Game Quote 863",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35428",
+      "author": "Vanshaj16",
       "state": "open",
       "linked_issue_numbers": [
-        977
+        35425
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 983,
-      "pr_title": "feat(DOCK006): flag Dockerfile downloads with TLS verification disabled (#979)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/983",
-      "author": "Sanjai-Gopal",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35433,
+      "pr_title": "content: add new japanese false friend",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35433",
+      "author": "Cat441",
       "state": "open",
       "linked_issue_numbers": [
-        979
+        35429
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 984,
-      "pr_title": "feat(DOCK007): flag Dockerfile RUN chmod 777/0777/666/0666 (#980)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/984",
-      "author": "Sanjai-Gopal",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35434,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35434",
+      "author": "Cat441",
       "state": "open",
       "linked_issue_numbers": [
-        980
+        35403
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 986,
-      "pr_title": "[Rule]: port SES001 to JS \u2014 login sets req.session.userId without req.session.regenerate() (session fixation)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/986",
-      "author": "neila31",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35437,
+      "pr_title": "content: add new example sentence",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35437",
+      "author": "theocodes811",
       "state": "open",
       "linked_issue_numbers": [
-        964
+        35436
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 987,
-      "pr_title": "Port ASSERT001 to JavaScript \u2014 console.assert() guarding auth (Fixes #969)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/987",
-      "author": "nh249642",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35440,
+      "pr_title": "theme: add new Harbor Fog theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35440",
+      "author": "rohitbandi9-create",
       "state": "open",
       "linked_issue_numbers": [
-        969
+        35439
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 988,
-      "pr_title": "feat(CSRF002): flag Django views decorated with @csrf_exempt",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/988",
-      "author": "alxtikhonov",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35445,
+      "pr_title": "add new trivia question",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35445",
+      "author": "kkrishu",
       "state": "open",
       "linked_issue_numbers": [
-        971
+        35444
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 989,
-      "pr_title": "Add rule TF007: flag Lambda function URLs with no authentication (fixes #975)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/989",
-      "author": "adminusaattorneys",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35448,
+      "pr_title": "content: add new grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35448",
+      "author": "Microgromia",
       "state": "open",
       "linked_issue_numbers": [
-        975
+        35447
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 990,
-      "pr_title": "[PATH003] Port to Go \u2014 predictable temp path written without O_EXCL (fixes #965)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/990",
-      "author": "zgule3",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35463,
+      "pr_title": "theme: add new Shibuya Haze theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35463",
+      "author": "Aaryanvyas",
       "state": "open",
       "linked_issue_numbers": [
-        965
+        35457
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 991,
-      "pr_title": "CSRF002: port to C# \u2014 [IgnoreAntiforgeryToken] disables antiforgery validation (fixes #972)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/991",
-      "author": "razamiss00",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35465,
+      "pr_title": "content: add Japanese grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35465",
+      "author": "Prajyot-2006",
       "state": "open",
       "linked_issue_numbers": [
-        972
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 992,
-      "pr_title": "[Rule]: port PATH003 to PHP \u2014 sys_get_temp_dir() path built from uniqid()/rand() then written (fixes #966)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/992",
-      "author": "naaanajaa",
-      "state": "open",
-      "linked_issue_numbers": [
-        966
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 993,
-      "pr_title": "Add TF006: flag EKS cluster with a public API endpoint (fixes #974)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/993",
-      "author": "anikaakiyani",
-      "state": "open",
-      "linked_issue_numbers": [
-        974
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 994,
-      "pr_title": "Port PATH003 to Ruby \u2014 predictable temp path written without File::EXCL (Fixes #967)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/994",
-      "author": "gabrielbrooks0",
-      "state": "open",
-      "linked_issue_numbers": [
-        967
+        35461
       ]
     },
     {
@@ -618,17 +541,6 @@
       "state": "open",
       "linked_issue_numbers": [
         965
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 996,
-      "pr_title": "PATH003: port to Rust \u2014 predictable temp path written without atomic creation (fixes #968)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/996",
-      "author": "collagearizona3",
-      "state": "open",
-      "linked_issue_numbers": [
-        968
       ]
     },
     {
@@ -688,13 +600,189 @@
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1003,
-      "pr_title": "Port COOKIE001 to Go \u2014 http.Cookie / http.SetCookie without HttpOnly (#77)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1003",
-      "author": "maryamhassan0078",
+      "pr_number": 1025,
+      "pr_title": "feat(rules): add TF010 rule for Terraform KMS keys with rotation",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1025",
+      "author": "flaviomartil",
       "state": "open",
       "linked_issue_numbers": [
-        77
+        1014
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1026,
+      "pr_title": "feat(rules): add KUB009 rule for Kubernetes",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1026",
+      "author": "flaviomartil",
+      "state": "open",
+      "linked_issue_numbers": [
+        1018
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1027,
+      "pr_title": "feat(rules): add KUB011 rule for Kubernetes hostPort bindings",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1027",
+      "author": "flaviomartil",
+      "state": "open",
+      "linked_issue_numbers": [
+        1020
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1028,
+      "pr_title": "feat(rules): add DOCK008 rule for Dockerfile installs disabling TLS",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1028",
+      "author": "flaviomartil",
+      "state": "open",
+      "linked_issue_numbers": [
+        1021
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1029,
+      "pr_title": "feat(rules): port PATH003 predictable temp path rule to C#",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1029",
+      "author": "flaviomartil",
+      "state": "open",
+      "linked_issue_numbers": [
+        1009
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1030,
+      "pr_title": "feat(rules): port CSRF002 csurf ignoreMethods rule to JavaScript",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1030",
+      "author": "flaviomartil",
+      "state": "open",
+      "linked_issue_numbers": [
+        1011
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1031,
+      "pr_title": "feat(rules): add TF009 rule for Terraform IMDSv1 http_tokens = optional",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1031",
+      "author": "flaviomartil",
+      "state": "open",
+      "linked_issue_numbers": [
+        1013
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1032,
+      "pr_title": "feat(rules): add KUB010 rule for Kubernetes readOnlyRootFilesystem",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1032",
+      "author": "flaviomartil",
+      "state": "open",
+      "linked_issue_numbers": [
+        1019
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1033,
+      "pr_title": "feat(rules): detect disabled Kestrel timeouts in C#",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1033",
+      "author": "iambatuw",
+      "state": "open",
+      "linked_issue_numbers": [
+        1012
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1034,
+      "pr_title": "fix(TLS002): flag SecurityProtocolType.Tls10",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1034",
+      "author": "alxtikhonov",
+      "state": "open",
+      "linked_issue_numbers": [
+        771
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1035,
+      "pr_title": "Add KUB008 \u2014 Kubernetes hostPath volume mounts the node filesystem (Fixes #1017)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1035",
+      "author": "nh249642",
+      "state": "open",
+      "linked_issue_numbers": [
+        1017
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1036,
+      "pr_title": "feat: port SES001 to Go \u2014 gorilla/sessions login without session-ID rotation (#1010)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1036",
+      "author": "taniajackline1",
+      "state": "open",
+      "linked_issue_numbers": [
+        1010
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1037,
+      "pr_title": "fix(dock001): flag explicit final USER root or 0 (#1022)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1037",
+      "author": "etolip",
+      "state": "open",
+      "linked_issue_numbers": [
+        1022
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1039,
+      "pr_title": "Port SES001 to Ruby \u2014 Rails login without reset_session (fixes #926)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1039",
+      "author": "adminusaattorneys",
+      "state": "open",
+      "linked_issue_numbers": [
+        926
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1040,
+      "pr_title": "[Bug]: DOCK001 fires on explicit USER root (fixes #1022)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1040",
+      "author": "aleenaharbers4",
+      "state": "open",
+      "linked_issue_numbers": [
+        1022
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1044,
+      "pr_title": "DESER001: flag torch.load/joblib.load and numpy.load with allow_pickle=True (fixes #479)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1044",
+      "author": "gabrialhooks2",
+      "state": "open",
+      "linked_issue_numbers": [
+        479
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1045,
+      "pr_title": "[Rule]: new GQL001 \u2014 GraphQL queries built from user input (JS/Python) (fixes #308)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1045",
+      "author": "yoursraza",
+      "state": "open",
+      "linked_issue_numbers": [
+        308
       ]
     },
     {
