@@ -31,11 +31,11 @@ requests that mention a tracked issue number (for example "Fixes #123").
 
 | Repository | Language | Stars | Open issues | Open linked PRs | Last updated |
 | --- | --- | ---: | ---: | ---: | --- |
-| [aden-hive/hive](https://github.com/aden-hive/hive) | Python | 11219 | [195](https://github.com/aden-hive/hive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 3 | 2026-12-11 |
-| [microsoft/vscode](https://github.com/microsoft/vscode) | TypeScript | 195547 | [113](https://github.com/microsoft/vscode/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-13 |
-| [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | Go | 128888 | [100](https://github.com/kubernetes/kubernetes/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-10 |
-| [golang/go](https://github.com/golang/go) | Go | 139467 | [100](https://github.com/golang/go/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-12 |
-| [lingdojo/kana-dojo](https://github.com/lingdojo/kana-dojo) | TypeScript | 3986 | [100](https://github.com/lingdojo/kana-dojo/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 20 | 2026-12-13 |
+| [golang/go](https://github.com/golang/go) | Go | 139467 | [740](https://github.com/golang/go/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 2 | 2026-12-12 |
+| [microsoft/vscode](https://github.com/microsoft/vscode) | TypeScript | 195550 | [424](https://github.com/microsoft/vscode/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-13 |
+| [aden-hive/hive](https://github.com/aden-hive/hive) | Python | 11219 | [314](https://github.com/aden-hive/hive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 3 | 2026-12-11 |
+| [lingdojo/kana-dojo](https://github.com/lingdojo/kana-dojo) | TypeScript | 3986 | [287](https://github.com/lingdojo/kana-dojo/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 24 | 2026-12-13 |
+| [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | Go | 128888 | [144](https://github.com/kubernetes/kubernetes/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-10 |
 | [loophalt/loophalt](https://github.com/loophalt/loophalt) | Python | 53 | [91](https://github.com/loophalt/loophalt/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 23 | 2026-12-13 |
 | [kestra-io/kestra](https://github.com/kestra-io/kestra) | Java | 30496 | [56](https://github.com/kestra-io/kestra/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 2 | 2026-12-12 |
 | [Xylos-Labs/xylos-llm-apps](https://github.com/Xylos-Labs/xylos-llm-apps) | Python | 0 | [23](https://github.com/Xylos-Labs/xylos-llm-apps/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 1 | 2026-12-04 |
@@ -44,7 +44,7 @@ requests that mention a tracked issue number (for example "Fixes #123").
 | [nodejs/node](https://github.com/nodejs/node) | JavaScript | 123655 | [12](https://github.com/nodejs/node/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-13 |
 | [keephq/keep](https://github.com/keephq/keep) | Python | 12608 | [12](https://github.com/keephq/keep/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 1 | 2026-12-05 |
 | [vercel/next.js](https://github.com/vercel/next.js) | JavaScript | 144011 | [11](https://github.com/vercel/next.js/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-13 |
-| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | TypeScript | 460213 | [11](https://github.com/freeCodeCamp/freeCodeCamp/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 5 | 2026-12-13 |
+| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | TypeScript | 460214 | [11](https://github.com/freeCodeCamp/freeCodeCamp/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 5 | 2026-12-13 |
 | [arc53/DocsGPT](https://github.com/arc53/DocsGPT) | Python | 18411 | [9](https://github.com/arc53/DocsGPT/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 4 | 2026-12-12 |
 | [JeelGajera/jspdf-md-renderer](https://github.com/JeelGajera/jspdf-md-renderer) | TypeScript | 24 | [7](https://github.com/JeelGajera/jspdf-md-renderer/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 5 | 2026-11-02 |
 | [aregtech/areg-sdk](https://github.com/aregtech/areg-sdk) | C++ | 369 | [6](https://github.com/aregtech/areg-sdk/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-13 |
@@ -57,7 +57,7 @@ requests that mention a tracked issue number (for example "Fixes #123").
 | [facebook/react](https://github.com/facebook/react) | JavaScript | 252566 | [1](https://github.com/facebook/react/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-12 |
 | [firstcontributions/first-contributions](https://github.com/firstcontributions/first-contributions) | - | 57165 | [1](https://github.com/firstcontributions/first-contributions/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-03 |
 | [python/cpython](https://github.com/python/cpython) | Python | 77935 | [0](https://github.com/python/cpython/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-13 |
-| [rust-lang/rust](https://github.com/rust-lang/rust) | Rust | 122580 | [0](https://github.com/rust-lang/rust/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-13 |
+| [rust-lang/rust](https://github.com/rust-lang/rust) | Rust | 122582 | [0](https://github.com/rust-lang/rust/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-13 |
 | [supabase/supabase-py](https://github.com/supabase/supabase-py) | Python | 2646 | [0](https://github.com/supabase/supabase-py/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-11 |
 | [eym-the-dev/applocktv](https://github.com/eym-the-dev/applocktv) | Kotlin | 4 | [0](https://github.com/eym-the-dev/applocktv/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-10-16 |
 | [ironbook-labs/ironbook](https://github.com/ironbook-labs/ironbook) | TypeScript | 0 | [0](https://github.com/ironbook-labs/ironbook/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-11-20 |
@@ -66,7 +66,7 @@ requests that mention a tracked issue number (for example "Fixes #123").
 | [petertzy/markdown-reader](https://github.com/petertzy/markdown-reader) | Python | 48 | [0](https://github.com/petertzy/markdown-reader/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-11-24 |
 | [foobara/foobara](https://github.com/foobara/foobara) | Ruby | 39 | [0](https://github.com/foobara/foobara/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-11 |
 
-Last refreshed: 2026-12-13 07:46 UTC
+Last refreshed: 2026-12-13 08:11 UTC
 
 <!-- END REPOS -->
 
@@ -90,9 +90,9 @@ open tracked issues in that language. Totals match the repos table above.
 
 | Language | Repos | Open issues |
 | --- | ---: | ---: |
-| Python | 13 | 365 |
-| TypeScript | 6 | 231 |
-| Go | 2 | 200 |
+| Go | 2 | 884 |
+| TypeScript | 6 | 729 |
+| Python | 13 | 484 |
 | Java | 1 | 56 |
 | JavaScript | 5 | 44 |
 | C++ | 1 | 6 |

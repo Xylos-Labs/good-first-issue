@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-13T07:46:03.529607Z",
+  "generated_at": "2026-12-13T08:11:05.803124Z",
   "repos_tracked": 34,
-  "pr_count": 79,
+  "pr_count": 85,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -279,6 +279,28 @@
       ]
     },
     {
+      "repo": "golang/go",
+      "pr_number": 83984,
+      "pr_title": "cmd/go: diagnose packages in lexically-impossible vendored modules",
+      "pr_url": "https://github.com/golang/go/pull/83984",
+      "author": "piovani",
+      "state": "open",
+      "linked_issue_numbers": [
+        45649
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 83985,
+      "pr_title": "cmd/go: explain checksum database lookup failures",
+      "pr_url": "https://github.com/golang/go/pull/83985",
+      "author": "piovani",
+      "state": "open",
+      "linked_issue_numbers": [
+        51174
+      ]
+    },
+    {
       "repo": "keephq/keep",
       "pr_number": 6999,
       "pr_title": "feat(providers): add Mezmo (LogDNA) webhook provider",
@@ -309,6 +331,17 @@
       "state": "open",
       "linked_issue_numbers": [
         23427
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35391,
+      "pr_title": "Add hanabi-festival theme to community themes",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35391",
+      "author": "Balamurali-ai",
+      "state": "open",
+      "linked_issue_numbers": [
+        35216
       ]
     },
     {
@@ -501,6 +534,17 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
+      "pr_number": 35446,
+      "pr_title": "Add japan fact 1242",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35446",
+      "author": "epangar",
+      "state": "open",
+      "linked_issue_numbers": [
+        35169
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
       "pr_number": 35448,
       "pr_title": "content: add new grammar point",
       "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35448",
@@ -530,6 +574,28 @@
       "state": "open",
       "linked_issue_numbers": [
         35461
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35468,
+      "pr_title": "content: add new japanese false friend",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35468",
+      "author": "NOTE46",
+      "state": "open",
+      "linked_issue_numbers": [
+        35466
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35469,
+      "pr_title": "content: add new regional dialect entry",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35469",
+      "author": "NOTE46",
+      "state": "open",
+      "linked_issue_numbers": [
+        35464
       ]
     },
     {
