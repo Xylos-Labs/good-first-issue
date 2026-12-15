@@ -254,6 +254,19 @@ def normalize_pr(raw: dict, repo: str) -> dict:
     }
 
 
+def drop_stale_prs(prs: list[dict]) -> list[dict]:
+    """Keep only PRs that are still open.
+
+    A PR recorded by an earlier refresh can since have closed or merged;
+    it must not stay in data/pull_requests.json or count in the README.
+    Records without a state are kept, matching normalize_pr's default.
+    """
+    return [
+        pr for pr in prs
+        if isinstance(pr, dict) and pr.get("state", "open") == "open"
+    ]
+
+
 def extract_issue_refs(text: str) -> list[int]:
     """Find issue numbers mentioned as #<number> in a title or body."""
     return [int(match) for match in ISSUE_REF_RE.findall(text or "")]
@@ -279,6 +292,8 @@ def fetch_repo_prs(repo: str, token: str | None) -> tuple[list[dict], dict[int, 
     bodies: dict[int, str] = {}
     for raw in items:
         if not isinstance(raw, dict):
+            continue
+        if raw.get("state", "open") != "open":
             continue
         author = raw.get("user") or {}
         if author.get("type") == "Bot" or author.get("login", "").endswith("[bot]"):
@@ -726,11 +741,11 @@ def main(argv: list[str] | None = None) -> int:
             if isinstance(issue, dict) and issue.get("repo") not in refreshed_set
         ]
         merged_issues.extend(all_issues)
-        merged_prs = [
+        merged_prs = drop_stale_prs([
             pr
             for pr in old_prs
             if isinstance(pr, dict) and pr.get("repo") not in refreshed_set
-        ]
+        ])
         merged_prs.extend(all_prs)
         all_issues = merged_issues
         all_prs = merged_prs
