@@ -94,17 +94,21 @@ def parse_repo_list(text: str) -> list[str]:
     """Parse a repositories.txt body into a list of "owner/repo" strings.
 
     Blank lines and lines starting with "#" are ignored. Duplicates are
-    removed, keeping the first occurrence. Entries without a "/" are skipped.
+    removed, keeping the first occurrence. Invalid entries raise ValueError.
     """
     repos: list[str] = []
+    invalid: list[str] = []
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        if "/" not in line:
+        if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", line) or line.split("/")[1] in {".", ".."}:
+            invalid.append(line)
             continue
         if line not in repos:
             repos.append(line)
+    if invalid:
+        raise ValueError("Invalid repository entries: " + ", ".join(repr(line) for line in invalid))
     return repos
 
 
@@ -121,15 +125,24 @@ def build_headers(token: str | None) -> dict[str, str]:
 def api_get(url: str, token: str | None) -> object:
     """GET a GitHub API URL and return the decoded JSON body."""
     request = urllib.request.Request(url, headers=build_headers(token))
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                if VERBOSE:
+                    print(f"GET {url} status={response.status}", file=sys.stderr)
+                return json.loads(response.read().decode("utf-8"))
+        except Exception as exc:
             if VERBOSE:
-                print(f"GET {url} status={response.status}", file=sys.stderr)
-            return json.loads(response.read().decode("utf-8"))
-    except Exception as exc:
-        if VERBOSE:
-            print(f"GET {url} failed: {exc}", file=sys.stderr)
-        raise
+                print(f"GET {url} failed: {exc}", file=sys.stderr)
+            if not isinstance(exc, urllib.error.HTTPError) or exc.code not in (403, 429) or attempt == 3:
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                delay = max(0.0, float(retry_after)) if retry_after else 5 * 2**attempt
+            except ValueError:
+                delay = 5 * 2**attempt
+            time.sleep(delay)
+
 
 
 def normalize_issue(
@@ -204,29 +217,34 @@ def fetch_repo_issues(
             f"{API_BASE}/repos/{repo}/issues"
             f"?state=open&labels={encoded}&per_page={PER_PAGE}"
         )
-        try:
-            items = api_get(url, token)
-        except urllib.error.HTTPError as exc:
-            errors.append(f"HTTP {exc.code} on issues labelled {label!r}")
-            continue
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            errors.append(f"network error on issues labelled {label!r}: {exc}")
-            continue
-        if not isinstance(items, list):
-            errors.append(f"unexpected issues shape for label {label!r}")
-            continue
-        for raw in items:
-            if not isinstance(raw, dict):
-                continue
-            number = raw.get("number")
-            if number in by_number:
-                existing = by_number[number]
-                if label not in existing["matched_labels"]:
-                    existing["matched_labels"].append(label)
-                continue
-            issue = normalize_issue(raw, repo, language, stars, [label])
-            if issue is not None:
-                by_number[number] = issue
+        page = 1
+        while True:
+            try:
+                items = api_get(f"{url}&page={page}", token)
+            except urllib.error.HTTPError as exc:
+                errors.append(f"HTTP {exc.code} on issues labelled {label!r}, page {page}")
+                break
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                errors.append(f"network error on issues labelled {label!r}: {exc}")
+                break
+            if not isinstance(items, list):
+                errors.append(f"unexpected issues shape for label {label!r}")
+                break
+            for raw in items:
+                if not isinstance(raw, dict):
+                    continue
+                number = raw.get("number")
+                if number in by_number:
+                    existing = by_number[number]
+                    if label not in existing["matched_labels"]:
+                        existing["matched_labels"].append(label)
+                    continue
+                issue = normalize_issue(raw, repo, language, stars, [label])
+                if issue is not None:
+                    by_number[number] = issue
+            if len(items) < PER_PAGE:
+                break
+            page += 1
     return list(by_number.values()), language, stars, "; ".join(errors)
 
 
@@ -241,6 +259,19 @@ def normalize_pr(raw: dict, repo: str) -> dict:
         "state": raw.get("state", "open"),
         "linked_issue_numbers": [],
     }
+
+
+def drop_stale_prs(prs: list[dict]) -> list[dict]:
+    """Keep only PRs that are still open.
+
+    A PR recorded by an earlier refresh can since have closed or merged;
+    it must not stay in data/pull_requests.json or count in the README.
+    Records without a state are kept, matching normalize_pr's default.
+    """
+    return [
+        pr for pr in prs
+        if isinstance(pr, dict) and pr.get("state", "open") == "open"
+    ]
 
 
 def extract_issue_refs(text: str) -> list[int]:
@@ -268,6 +299,8 @@ def fetch_repo_prs(repo: str, token: str | None) -> tuple[list[dict], dict[int, 
     bodies: dict[int, str] = {}
     for raw in items:
         if not isinstance(raw, dict):
+            continue
+        if raw.get("state", "open") != "open":
             continue
         author = raw.get("user") or {}
         if author.get("type") == "Bot" or author.get("login", "").endswith("[bot]"):
@@ -616,7 +649,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     VERBOSE = args.verbose
-    repos = parse_repo_list(REPOS_FILE.read_text(encoding="utf-8"))
+    try:
+        repos = parse_repo_list(REPOS_FILE.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        print(f"Invalid entries in {REPOS_FILE}: {exc}", file=sys.stderr)
+        return 1
+
     if not repos:
         print(f"No repos found in {REPOS_FILE}", file=sys.stderr)
         return 1
@@ -714,11 +752,11 @@ def main(argv: list[str] | None = None) -> int:
             if isinstance(issue, dict) and issue.get("repo") not in refreshed_set
         ]
         merged_issues.extend(all_issues)
-        merged_prs = [
+        merged_prs = drop_stale_prs([
             pr
             for pr in old_prs
             if isinstance(pr, dict) and pr.get("repo") not in refreshed_set
-        ]
+        ])
         merged_prs.extend(all_prs)
         all_issues = merged_issues
         all_prs = merged_prs

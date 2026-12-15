@@ -45,8 +45,8 @@ class TestParseRepoList(unittest.TestCase):
         text = "owner/a\nowner/b\n"
         self.assertEqual(fetch.parse_repo_list(text), ["owner/a", "owner/b"])
 
-    def test_ignores_blank_comment_and_bad_lines(self):
-        text = "\n# a comment\nowner/a\nnot-a-repo\n  owner/b  \n"
+    def test_ignores_blank_and_comment_lines(self):
+        text = "\n# a comment\nowner/a\n  owner/b  \n"
         self.assertEqual(fetch.parse_repo_list(text), ["owner/a", "owner/b"])
 
     def test_deduplicates(self):
