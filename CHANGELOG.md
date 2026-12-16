@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Add opt-in verbose API request logging, including rate-limit retry attempts.
+
 ### Fixed
 
 - Closed or merged pull requests are dropped from `data/pull_requests.json`
