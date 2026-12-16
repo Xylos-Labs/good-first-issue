@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T04:35:06.049660Z",
+  "generated_at": "2026-12-16T06:40:45.018914Z",
   "repos_tracked": 35,
-  "pr_count": 81,
+  "pr_count": 82,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -291,28 +291,6 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35499,
-      "pr_title": "content: add new common mistake",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35499",
-      "author": "mosiahjames-ui",
-      "state": "open",
-      "linked_issue_numbers": [
-        35470
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35512,
-      "pr_title": "content: add new example sentence",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35512",
-      "author": "Nakul9565",
-      "state": "open",
-      "linked_issue_numbers": [
-        35511
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
       "pr_number": 35515,
       "pr_title": "Add etiquette tips for visiting with gifts",
       "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35515",
@@ -554,6 +532,50 @@
       ]
     },
     {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35603,
+      "pr_title": "content(japan-facts): add natsukashii fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35603",
+      "author": "amankumarmehta2009-byte",
+      "state": "open",
+      "linked_issue_numbers": [
+        35379
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35604,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35604",
+      "author": "rahulvignesh05",
+      "state": "open",
+      "linked_issue_numbers": [
+        35601
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35605,
+      "pr_title": "content: add new trivia question",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35605",
+      "author": "arpitpatel460606",
+      "state": "open",
+      "linked_issue_numbers": [
+        35602
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1045,
+      "pr_title": "[Rule]: new GQL001 \u2014 GraphQL queries built from user input (JS/Python) (fixes #308)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1045",
+      "author": "yoursraza",
+      "state": "open",
+      "linked_issue_numbers": [
+        308
+      ]
+    },
+    {
       "repo": "loophalt/loophalt",
       "pr_number": 1050,
       "pr_title": "[Rule]: new rule KUB012 \u2014 Kubernetes procMount: Unmasked (fixes #1048)",
@@ -585,17 +607,6 @@
       "state": "open",
       "linked_issue_numbers": [
         972
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1058,
-      "pr_title": "TMO001: port to Rust \u2014 axum::serve with no timeout layer (fixes #922)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1058",
-      "author": "alivianeil",
-      "state": "open",
-      "linked_issue_numbers": [
-        922
       ]
     },
     {
@@ -812,17 +823,6 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1122,
-      "pr_title": "feat(JWT001): port to Ruby \u2014 JWT.decode with a nil key or verify=false",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1122",
-      "author": "alxtikhonov",
-      "state": "open",
-      "linked_issue_numbers": [
-        211
-      ]
-    },
-    {
       "repo": "mlco2/codecarbon",
       "pr_number": 1461,
       "pr_title": "docs: update dashboard screenshot",
@@ -897,6 +897,17 @@
       "state": "open",
       "linked_issue_numbers": [
         3608
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 19,
+      "pr_title": "docs: add event-time-only vs dual-clock comparison table",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/19",
+      "author": "Kadafimuamar",
+      "state": "open",
+      "linked_issue_numbers": [
+        9
       ]
     }
   ]
