@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T06:40:45.018914Z",
+  "generated_at": "2026-12-17T06:41:41.400387Z",
   "repos_tracked": 35,
-  "pr_count": 82,
+  "pr_count": 75,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -125,6 +125,17 @@
       ]
     },
     {
+      "repo": "Xylos-Labs/xylos-llm-apps",
+      "pr_number": 37,
+      "pr_title": "fix: add an Ollama model pull helper when the model is missing",
+      "pr_url": "https://github.com/Xylos-Labs/xylos-llm-apps/pull/37",
+      "author": "Mr-Neutr0n",
+      "state": "open",
+      "linked_issue_numbers": [
+        30
+      ]
+    },
+    {
       "repo": "aden-hive/hive",
       "pr_number": 7397,
       "pr_title": "docs(readme): fix hive open CLI mismatch in quickstart",
@@ -203,6 +214,17 @@
     },
     {
       "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71892,
+      "pr_title": "fix(a11y): restore lecture editor accessibility",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71892",
+      "author": "Sembauke",
+      "state": "open",
+      "linked_issue_numbers": [
+        68957
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
       "pr_number": 71923,
       "pr_title": "fix(client): expose daily challenge details to screen readers and check response.ok",
       "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71923",
@@ -268,6 +290,61 @@
       ]
     },
     {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 72047,
+      "pr_title": "fix(client): improve daily challenge calendar accessibility",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72047",
+      "author": "adamouelb-tech",
+      "state": "open",
+      "linked_issue_numbers": [
+        71819
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84124,
+      "pr_title": "runtime/pprof: document custom profile lifecycle",
+      "pr_url": "https://github.com/golang/go/pull/84124",
+      "author": "iglm",
+      "state": "open",
+      "linked_issue_numbers": [
+        23144
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84125,
+      "pr_title": "net: document PacketConn behavior for oversized buffers",
+      "pr_url": "https://github.com/golang/go/pull/84125",
+      "author": "iglm",
+      "state": "open",
+      "linked_issue_numbers": [
+        18056
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84126,
+      "pr_title": "crypto/ed25519: warn against pre-hashing in Sign documentation",
+      "pr_url": "https://github.com/golang/go/pull/84126",
+      "author": "iglm",
+      "state": "open",
+      "linked_issue_numbers": [
+        36761
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84127,
+      "pr_title": "os/exec: add example distinguishing ExitError from Error",
+      "pr_url": "https://github.com/golang/go/pull/84127",
+      "author": "iglm",
+      "state": "open",
+      "linked_issue_numbers": [
+        35874
+      ]
+    },
+    {
       "repo": "keephq/keep",
       "pr_number": 6999,
       "pr_title": "feat(providers): add Mezmo (LogDNA) webhook provider",
@@ -280,311 +357,233 @@
     },
     {
       "repo": "kubernetes/kubernetes",
-      "pr_number": 144962,
-      "pr_title": "client-go: read in-cluster service account files from C: on Windows",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/144962",
-      "author": "T0prakss",
+      "pr_number": 145038,
+      "pr_title": "Add API convention and verifier for selector nil/empty semantics",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145038",
+      "author": "dywongcloud",
       "state": "open",
       "linked_issue_numbers": [
-        104443
+        25836
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35515,
-      "pr_title": "Add etiquette tips for visiting with gifts",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35515",
+      "pr_number": 35399,
+      "pr_title": "content: add new japanese idiom",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35399",
+      "author": "kgaries-hue",
+      "state": "open",
+      "linked_issue_numbers": [
+        35398
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35414,
+      "pr_title": "feat: adding brazilian portuguese translation for KanaDojo",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35414",
+      "author": "FelipeGSocolowski",
+      "state": "open",
+      "linked_issue_numbers": [
+        35408
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35437,
+      "pr_title": "content: add new example sentence",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35437",
+      "author": "theocodes811",
+      "state": "open",
+      "linked_issue_numbers": [
+        35436
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35445,
+      "pr_title": "add new trivia question",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35445",
+      "author": "kkrishu",
+      "state": "open",
+      "linked_issue_numbers": [
+        35444
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35446,
+      "pr_title": "Add japan fact 1242",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35446",
+      "author": "epangar",
+      "state": "open",
+      "linked_issue_numbers": [
+        35169
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35463,
+      "pr_title": "theme: add new Shibuya Haze theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35463",
+      "author": "Aaryanvyas",
+      "state": "open",
+      "linked_issue_numbers": [
+        35457
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35465,
+      "pr_title": "content: add Japanese grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35465",
+      "author": "Prajyot-2006",
+      "state": "open",
+      "linked_issue_numbers": [
+        35461
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35469,
+      "pr_title": "content: add new regional dialect entry",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35469",
       "author": "NOTE46",
       "state": "open",
       "linked_issue_numbers": [
-        35510
+        35464
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35516,
-      "pr_title": "theme: add new Lavender Fields theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35516",
-      "author": "orazal12",
+      "pr_number": 35471,
+      "pr_title": "Add new Trivia Question",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35471",
+      "author": "KhanhKhuat1504",
       "state": "open",
       "linked_issue_numbers": [
-        35501
+        35460
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35518,
-      "pr_title": "Add new theme 'jpop-energy' and 'bamboo-forest'",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35518",
-      "author": "NOTE46",
-      "state": "open",
-      "linked_issue_numbers": [
-        35517
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35526,
-      "pr_title": "Add japanese idiom 235",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35526",
-      "author": "ankit2008-aky",
-      "state": "open",
-      "linked_issue_numbers": [
-        35523
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35529,
-      "pr_title": "content: add Japanese false friend pair",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35529",
-      "author": "ruthraguru248",
-      "state": "open",
-      "linked_issue_numbers": [
-        35527
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35532,
-      "pr_title": "content: add new wallpaper url #5",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35532",
-      "author": "Vranda0895",
-      "state": "open",
-      "linked_issue_numbers": [
-        35476
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35535,
-      "pr_title": "Add fact about 'dogeza' practice in Japan",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35535",
-      "author": "NOTE46",
-      "state": "open",
-      "linked_issue_numbers": [
-        35531
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35547,
-      "pr_title": "content: add new trivia question",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35547",
-      "author": "gurucharan982007",
-      "state": "open",
-      "linked_issue_numbers": [
-        35545
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35554,
-      "pr_title": "content: add new cultural etiquette tip",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35554",
-      "author": "Sanjubhati1010",
-      "state": "open",
-      "linked_issue_numbers": [
-        35551
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35557,
-      "pr_title": "content: add new japanese proverb",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35557",
-      "author": "thirukumaran-svg",
-      "state": "open",
-      "linked_issue_numbers": [
-        35556
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35562,
-      "pr_title": "content: add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35562",
+      "pr_number": 35472,
+      "pr_title": "fix(kana): show di and du alongside D-row readings",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35472",
       "author": "pranavprasad25",
       "state": "open",
       "linked_issue_numbers": [
-        35519
+        24285
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35566,
-      "pr_title": "content: add new regional dialect entry",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35566",
-      "author": "Qamar-Israr",
-      "state": "open",
-      "linked_issue_numbers": [
-        35560
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35567,
-      "pr_title": "content: add new cultural etiquette tip",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35567",
-      "author": "Qamar-Israr",
-      "state": "open",
-      "linked_issue_numbers": [
-        35565
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35571,
-      "pr_title": "Add fact about decorative watermelon shapes in Japan",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35571",
-      "author": "Yassa-Maher",
-      "state": "open",
-      "linked_issue_numbers": [
-        35570
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35574,
-      "pr_title": "content: add new japanese idiom",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35574",
-      "author": "mmohamedmmamdouh6",
-      "state": "open",
-      "linked_issue_numbers": [
-        35572
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35579,
-      "pr_title": "content: remove duplicate \u30da\u30c3\u30c8\u30dc\u30c8\u30eb false friend entry",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35579",
-      "author": "haitsoumen007",
-      "state": "open",
-      "linked_issue_numbers": [
-        35576
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35586,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35586",
-      "author": "Infinite1024Void",
-      "state": "open",
-      "linked_issue_numbers": [
-        35585
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35587,
+      "pr_number": 35627,
       "pr_title": "content: add new trivia question",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35587",
-      "author": "Infinite1024Void",
-      "state": "open",
-      "linked_issue_numbers": [
-        35584
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35588,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35588",
-      "author": "shamvoke",
-      "state": "open",
-      "linked_issue_numbers": [
-        35585
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35594,
-      "pr_title": "content: add new regional dialect entry  (#35592)",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35594",
-      "author": "Shafirasal",
-      "state": "open",
-      "linked_issue_numbers": [
-        35592
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35596,
-      "pr_title": "content: add new cultural etiquette tip (#35595)",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35596",
-      "author": "Shafirasal",
-      "state": "open",
-      "linked_issue_numbers": [
-        35595
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35598,
-      "pr_title": "content: add new common mistake (#35597)",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35598",
-      "author": "Shafirasal",
-      "state": "open",
-      "linked_issue_numbers": [
-        35597
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35603,
-      "pr_title": "content(japan-facts): add natsukashii fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35603",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35627",
       "author": "amankumarmehta2009-byte",
       "state": "open",
       "linked_issue_numbers": [
-        35379
+        35482
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 35604,
-      "pr_title": "content: add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35604",
-      "author": "rahulvignesh05",
-      "state": "open",
-      "linked_issue_numbers": [
-        35601
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35605,
+      "pr_number": 35628,
       "pr_title": "content: add new trivia question",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35605",
-      "author": "arpitpatel460606",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35628",
+      "author": "glitchoff",
       "state": "open",
       "linked_issue_numbers": [
-        35602
+        35622
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1045,
-      "pr_title": "[Rule]: new GQL001 \u2014 GraphQL queries built from user input (JS/Python) (fixes #308)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1045",
-      "author": "yoursraza",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35633,
+      "pr_title": "Add etiquette guidance for pre-meal situation",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35633",
+      "author": "ro8ue",
       "state": "open",
       "linked_issue_numbers": [
-        308
+        35631
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1050,
-      "pr_title": "[Rule]: new rule KUB012 \u2014 Kubernetes procMount: Unmasked (fixes #1048)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1050",
-      "author": "aleenaharbers4",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35637,
+      "pr_title": "content: add new grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35637",
+      "author": "mmohamedmmamdouh6",
       "state": "open",
       "linked_issue_numbers": [
-        1010,
-        1017
+        35623
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35638,
+      "pr_title": "content: add new grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35638",
+      "author": "mmohamedmmamdouh6",
+      "state": "open",
+      "linked_issue_numbers": [
+        35623
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35655,
+      "pr_title": "content: add new grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35655",
+      "author": "Harshithkv07",
+      "state": "open",
+      "linked_issue_numbers": [
+        35650
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35658,
+      "pr_title": "content(anime-quotes): add quote wording 64",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35658",
+      "author": "amankumarmehta2009-byte",
+      "state": "open",
+      "linked_issue_numbers": [
+        35449
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35660,
+      "pr_title": "content: add new grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35660",
+      "author": "Sanjubhati1010",
+      "state": "open",
+      "linked_issue_numbers": [
+        35650
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35661,
+      "pr_title": "content: add new japanese idiom",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35661",
+      "author": "Sanjubhati1010",
+      "state": "open",
+      "linked_issue_numbers": [
+        35659
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35662,
+      "pr_title": "[Issue #35648] Add new japanese proverb",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35662",
+      "author": "aothoi",
+      "state": "open",
+      "linked_issue_numbers": [
+        35648
       ]
     },
     {
@@ -600,17 +599,6 @@
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1056,
-      "pr_title": "feat(rules): port CSRF002 to C# (#972)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1056",
-      "author": "Sanjai-Gopal",
-      "state": "open",
-      "linked_issue_numbers": [
-        972
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
       "pr_number": 1086,
       "pr_title": "[Rules] Add DOCK009-012 Dockerfile security rules (#1070-#1073)",
       "pr_url": "https://github.com/loophalt/loophalt/pull/1086",
@@ -619,7 +607,6 @@
       "linked_issue_numbers": [
         1070,
         1071,
-        1072,
         1073
       ]
     },
@@ -637,189 +624,134 @@
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1091,
-      "pr_title": "feat: new rule KUB015 \u2014 Kubernetes windowsOptions hostProcess: true (#1061)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1091",
-      "author": "taniajackline1",
+      "pr_number": 1156,
+      "pr_title": "DOCK003: flag secret-named ARG with no default \u2014 build-arg secret leaks via image history (fixes #1134)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1156",
+      "author": "EJacob8",
       "state": "open",
       "linked_issue_numbers": [
-        1061
+        1134
       ]
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1092,
-      "pr_title": "Add rule TF013: flag CloudTrail trails with enable_logging = false (fixes #1063)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1092",
-      "author": "adminusaattorneys",
+      "pr_number": 1159,
+      "pr_title": "PROXY002: Django USE_X_FORWARDED_HOST / SECURE_PROXY_SSL_HEADER forwarded-header trust (fixes #1141)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1159",
+      "author": "alexanderpascher00",
       "state": "open",
       "linked_issue_numbers": [
-        1063
+        1141
       ]
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1093,
-      "pr_title": "[KUB013] Flag shareProcessNamespace: true sharing the pod PID namespace (fixes #1059)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1093",
-      "author": "zgule3",
+      "pr_number": 1190,
+      "pr_title": "Add: TF025: detect privileged_mode = true in aws_codebuild_project",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1190",
+      "author": "thelimacosta",
       "state": "open",
       "linked_issue_numbers": [
-        1059
+        1164
       ]
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1094,
-      "pr_title": "Add KUB014 \u2014 Kubernetes appArmorProfile type: Unconfined (fixes #1060)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1094",
-      "author": "kiranhassan1472",
+      "pr_number": 1191,
+      "pr_title": "Port WS001 to Ruby (fixes #1185)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1191",
+      "author": "jhiggi3",
       "state": "open",
       "linked_issue_numbers": [
-        1060
+        1185
       ]
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1095,
-      "pr_title": "[Rule]: new rule WS001 \u2014 Go gorilla/websocket CheckOrigin returning true (fixes #1080)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1095",
-      "author": "naaanajaa",
+      "pr_number": 1192,
+      "pr_title": "HOST001: flag Django ALLOWED_HOSTS wildcard (fixes #1183)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1192",
+      "author": "Kadafimuamar",
       "state": "open",
       "linked_issue_numbers": [
-        1080
+        1183
       ]
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1096,
-      "pr_title": "TF014: flag security-group egress open to 0.0.0.0/0 on all protocols (fixes #1064)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1096",
-      "author": "collagearizona3",
+      "pr_number": 1193,
+      "pr_title": "fix(COOKIE001): detect literal False in Django secure cookie settings (#1188)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1193",
+      "author": "hunkyukang",
       "state": "open",
       "linked_issue_numbers": [
-        1064
+        1188
       ]
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1097,
-      "pr_title": "Add TF019 \u2014 Azure storage account allows public blob access (Fixes #1069)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1097",
-      "author": "aladdinbhor3",
+      "pr_number": 1194,
+      "pr_title": "[Rule]: new TF026 \u2014 OpenSearch/Elasticsearch encrypt_at_rest enabled = false (fixes #1165)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1194",
+      "author": "yoursraza",
       "state": "open",
       "linked_issue_numbers": [
-        1069
+        1165
       ]
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1098,
-      "pr_title": "[Rule]: new rule TF016 \u2014 Terraform DynamoDB server-side encryption disabled (fixes #1066)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1098",
-      "author": "tw39349",
+      "pr_number": 1195,
+      "pr_title": "GHA003: flag permissions: write-all in GitHub Actions workflows (fixes #1180)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1195",
+      "author": "alivianeil",
       "state": "open",
       "linked_issue_numbers": [
-        1066
+        1180
       ]
     },
     {
       "repo": "loophalt/loophalt",
-      "pr_number": 1099,
-      "pr_title": "Add TF017: ElastiCache encryption disabled (Fixes #1067)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1099",
-      "author": "gabrielbrooks0",
-      "state": "open",
-      "linked_issue_numbers": [
-        1067
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1100,
-      "pr_title": "KUB013: flag shareProcessNamespace: true (fixes #1059)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1100",
-      "author": "caliphajaleeb",
-      "state": "open",
-      "linked_issue_numbers": [
-        1059
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1101,
-      "pr_title": "Add GQL001: flag GraphQL introspection/graphiql enabled in server config (fixes #1081)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1101",
-      "author": "anikaakiyani",
-      "state": "open",
-      "linked_issue_numbers": [
-        1081
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1102,
-      "pr_title": "Add TF018 \u2014 Terraform GCP firewall open to 0.0.0.0/0 (fixes #1068)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1102",
-      "author": "brooklynstebler3",
-      "state": "open",
-      "linked_issue_numbers": [
-        1068
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1103,
-      "pr_title": "[Rule]: new rule TF015 \u2014 Terraform IAM policy with Resource = \"*\" (fixes #1065)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1103",
-      "author": "darlenestevenson1",
-      "state": "open",
-      "linked_issue_numbers": [
-        1065
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1106,
-      "pr_title": "Port SES001 to Rust \u2014 session login without cycle_id()/renew() (fixes #1076)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1106",
-      "author": "shiastatus125",
-      "state": "open",
-      "linked_issue_numbers": [
-        1076
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1110,
-      "pr_title": "New rules GHA001/GHA002: scan GitHub Actions workflows (fixes #931)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1110",
-      "author": "laynehedda6",
-      "state": "open",
-      "linked_issue_numbers": [
-        931
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1117,
-      "pr_title": "feat: DOCK011 \u2014 Dockerfile cleartext http:// fetch (#1072)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1117",
-      "author": "taniajackline1",
-      "state": "open",
-      "linked_issue_numbers": [
-        1072
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1121,
-      "pr_title": "DOCK006: flag Dockerfile downloads with TLS verification disabled (fixes #979)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1121",
+      "pr_number": 1196,
+      "pr_title": "DOCK009: flag Dockerfile RUN chmod setuid/setgid (u+s/4755) (fixes #1070)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1196",
       "author": "gabrialhooks2",
       "state": "open",
       "linked_issue_numbers": [
-        979
+        1070
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1197,
+      "pr_title": "TF028: GCS bucket with uniform bucket-level access disabled (fixes #1167)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1197",
+      "author": "razihaid786",
+      "state": "open",
+      "linked_issue_numbers": [
+        1167
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1198,
+      "pr_title": "DOCK014: Dockerfile ADD of a remote URL with no checksum verification (fixes #1177)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1198",
+      "author": "razihaid786",
+      "state": "open",
+      "linked_issue_numbers": [
+        1177
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1200,
+      "pr_title": "feat: add TF031 \u2014 ECR scan-on-push disabled (fixes #1170)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1200",
+      "author": "lthompson26",
+      "state": "open",
+      "linked_issue_numbers": [
+        1170
       ]
     },
     {
@@ -897,17 +829,6 @@
       "state": "open",
       "linked_issue_numbers": [
         3608
-      ]
-    },
-    {
-      "repo": "umeshtharukaofficial/knownAt",
-      "pr_number": 19,
-      "pr_title": "docs: add event-time-only vs dual-clock comparison table",
-      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/19",
-      "author": "Kadafimuamar",
-      "state": "open",
-      "linked_issue_numbers": [
-        9
       ]
     }
   ]
