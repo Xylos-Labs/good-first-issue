@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T06:41:41.400387Z",
+  "generated_at": "2026-12-18T06:39:51.189224Z",
   "repos_tracked": 35,
-  "pr_count": 75,
+  "pr_count": 91,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -214,17 +214,6 @@
     },
     {
       "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71892,
-      "pr_title": "fix(a11y): restore lecture editor accessibility",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71892",
-      "author": "Sembauke",
-      "state": "open",
-      "linked_issue_numbers": [
-        68957
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
       "pr_number": 71923,
       "pr_title": "fix(client): expose daily challenge details to screen readers and check response.ok",
       "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71923",
@@ -345,6 +334,17 @@
       ]
     },
     {
+      "repo": "golang/go",
+      "pr_number": 84138,
+      "pr_title": "go/ast: keep trailing comments inside their enclosing declaration",
+      "pr_url": "https://github.com/golang/go/pull/84138",
+      "author": "Thanatos9404",
+      "state": "open",
+      "linked_issue_numbers": [
+        22371
+      ]
+    },
+    {
       "repo": "keephq/keep",
       "pr_number": 6999,
       "pr_title": "feat(providers): add Mezmo (LogDNA) webhook provider",
@@ -353,83 +353,6 @@
       "state": "open",
       "linked_issue_numbers": [
         1838
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145038,
-      "pr_title": "Add API convention and verifier for selector nil/empty semantics",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145038",
-      "author": "dywongcloud",
-      "state": "open",
-      "linked_issue_numbers": [
-        25836
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35399,
-      "pr_title": "content: add new japanese idiom",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35399",
-      "author": "kgaries-hue",
-      "state": "open",
-      "linked_issue_numbers": [
-        35398
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35414,
-      "pr_title": "feat: adding brazilian portuguese translation for KanaDojo",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35414",
-      "author": "FelipeGSocolowski",
-      "state": "open",
-      "linked_issue_numbers": [
-        35408
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35437,
-      "pr_title": "content: add new example sentence",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35437",
-      "author": "theocodes811",
-      "state": "open",
-      "linked_issue_numbers": [
-        35436
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35445,
-      "pr_title": "add new trivia question",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35445",
-      "author": "kkrishu",
-      "state": "open",
-      "linked_issue_numbers": [
-        35444
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35446,
-      "pr_title": "Add japan fact 1242",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35446",
-      "author": "epangar",
-      "state": "open",
-      "linked_issue_numbers": [
-        35169
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35463,
-      "pr_title": "theme: add new Shibuya Haze theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35463",
-      "author": "Aaryanvyas",
-      "state": "open",
-      "linked_issue_numbers": [
-        35457
       ]
     },
     {
@@ -587,83 +510,47 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1051,
-      "pr_title": "feat: port SEC007 to Rust \u2014 credentials in URL query strings (#780)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1051",
-      "author": "taniajackline1",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35715,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35715",
+      "author": "Harshithkv07",
       "state": "open",
       "linked_issue_numbers": [
-        780
+        35713
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1086,
-      "pr_title": "[Rules] Add DOCK009-012 Dockerfile security rules (#1070-#1073)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1086",
-      "author": "AhmadBilalDSA",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35716,
+      "pr_title": "content: add new trivia question",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35716",
+      "author": "Harshithkv07",
       "state": "open",
       "linked_issue_numbers": [
-        1070,
-        1071,
-        1073
+        35689
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1087,
-      "pr_title": "[Rules] Add TMO001 PHP + PROXY001 Express proxy (#1077, #1082)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1087",
-      "author": "AhmadBilalDSA",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35722,
+      "pr_title": "content: add new japanese proverb",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35722",
+      "author": "Sanjubhati1010",
       "state": "open",
       "linked_issue_numbers": [
-        1077,
-        1082
+        35717
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1156,
-      "pr_title": "DOCK003: flag secret-named ARG with no default \u2014 build-arg secret leaks via image history (fixes #1134)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1156",
-      "author": "EJacob8",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35723,
+      "pr_title": "Add japanese haiku",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35723",
+      "author": "Sanjubhati1010",
       "state": "open",
       "linked_issue_numbers": [
-        1134
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1159,
-      "pr_title": "PROXY002: Django USE_X_FORWARDED_HOST / SECURE_PROXY_SSL_HEADER forwarded-header trust (fixes #1141)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1159",
-      "author": "alexanderpascher00",
-      "state": "open",
-      "linked_issue_numbers": [
-        1141
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1190,
-      "pr_title": "Add: TF025: detect privileged_mode = true in aws_codebuild_project",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1190",
-      "author": "thelimacosta",
-      "state": "open",
-      "linked_issue_numbers": [
-        1164
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1191,
-      "pr_title": "Port WS001 to Ruby (fixes #1185)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1191",
-      "author": "jhiggi3",
-      "state": "open",
-      "linked_issue_numbers": [
-        1185
+        35720
       ]
     },
     {
@@ -675,17 +562,6 @@
       "state": "open",
       "linked_issue_numbers": [
         1183
-      ]
-    },
-    {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1193,
-      "pr_title": "fix(COOKIE001): detect literal False in Django secure cookie settings (#1188)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1193",
-      "author": "hunkyukang",
-      "state": "open",
-      "linked_issue_numbers": [
-        1188
       ]
     },
     {
@@ -752,6 +628,206 @@
       "state": "open",
       "linked_issue_numbers": [
         1170
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1202,
+      "pr_title": "feat(rules): add GHA004 for branch-pinned GitHub Actions uses",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1202",
+      "author": "techkayacodes",
+      "state": "open",
+      "linked_issue_numbers": [
+        1181
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1203,
+      "pr_title": "New rule KUB023: Kubernetes unsafe sysctls (fixes #1175)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1203",
+      "author": "aleenaharbers4",
+      "state": "open",
+      "linked_issue_numbers": [
+        1175
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1204,
+      "pr_title": "Add NEXT001 \u2014 Next.js remotePatterns wildcard hostname turns image optimizer into an open proxy (Fixes #1187)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1204",
+      "author": "nh249642",
+      "state": "open",
+      "linked_issue_numbers": [
+        1187
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1205,
+      "pr_title": "Add rule TF027: flag Azure storage accounts allowing cleartext HTTP (fixes #1166)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1205",
+      "author": "adminusaattorneys",
+      "state": "open",
+      "linked_issue_numbers": [
+        1166
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1206,
+      "pr_title": "TF029: flag Cloud SQL instances that do not require SSL (fixes #1168)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1206",
+      "author": "caliphajaleeb",
+      "state": "open",
+      "linked_issue_numbers": [
+        1168
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1207,
+      "pr_title": "[Rule]: new rule TF027 \u2014 Terraform azurerm_storage_account with https_traffic_only_enabled = false",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1207",
+      "author": "neila31",
+      "state": "open",
+      "linked_issue_numbers": [
+        1166
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1208,
+      "pr_title": "#1169: Add TF030 \u2014 flag MSK cluster with client_broker = \"PLAINTEXT\"",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1208",
+      "author": "zgule3",
+      "state": "open",
+      "linked_issue_numbers": [
+        1169
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1209,
+      "pr_title": "Add TF032: flag GKE master_authorized_networks open to 0.0.0.0/0 (fixes #1171)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1209",
+      "author": "kiranhassan1472",
+      "state": "open",
+      "linked_issue_numbers": [
+        1171
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1211,
+      "pr_title": "GQL003: flag C# HotChocolate AllowIntrospection() in production code (fixes #1189)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1211",
+      "author": "collagearizona3",
+      "state": "open",
+      "linked_issue_numbers": [
+        1168,
+        1171,
+        1189
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1212,
+      "pr_title": "feat: SSRF002 \u2014 Next.js images.remotePatterns wildcard hostname (#1187)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1212",
+      "author": "taniajackline1",
+      "state": "open",
+      "linked_issue_numbers": [
+        1187
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1213,
+      "pr_title": "New rule KUB024: Kubernetes Ingress ssl-redirect annotation \"false\" serves the app over plain HTTP (fixes #1176)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1213",
+      "author": "naaanajaa",
+      "state": "open",
+      "linked_issue_numbers": [
+        1176
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1214,
+      "pr_title": "Add KUB022 \u2014 Kubernetes container stdin: true + tty: true (Fixes #1174)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1214",
+      "author": "aladdinbhor3",
+      "state": "open",
+      "linked_issue_numbers": [
+        1174
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1215,
+      "pr_title": "Add DOCK016 \u2014 Dockerfile COPY/ADD of secret files (.env, private keys, credentials.json) (Fixes #1179)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1215",
+      "author": "cathrineannyline2",
+      "state": "open",
+      "linked_issue_numbers": [
+        1179
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1216,
+      "pr_title": "[Rule]: new rule GHA005 \u2014 GitHub Actions run: step pipes a remote script into a shell (curl | bash) (fixes #1182)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1216",
+      "author": "tw39349",
+      "state": "open",
+      "linked_issue_numbers": [
+        1182
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1217,
+      "pr_title": "Add XSS009: flag ASP.NET [ValidateInput(false)] disabling request validation",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1217",
+      "author": "bafarwazeer2",
+      "state": "open",
+      "linked_issue_numbers": [
+        1186
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1218,
+      "pr_title": "Add DOCK015 \u2014 Dockerfile package installs with signature verification disabled (fixes #1178)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1218",
+      "author": "hybridBangali",
+      "state": "open",
+      "linked_issue_numbers": [
+        1178
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1219,
+      "pr_title": "Add KUB021: RBAC Role/ClusterRole wildcard verbs/resources/apiGroups (Fixes #1172)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1219",
+      "author": "gabrielbrooks0",
+      "state": "open",
+      "linked_issue_numbers": [
+        1172
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1220,
+      "pr_title": "Add: -> DOCK009 <- rule to detect setuid/setgid chmod permissions in Dockerfiles",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1220",
+      "author": "thelimacosta",
+      "state": "open",
+      "linked_issue_numbers": [
+        1070
       ]
     },
     {
@@ -829,6 +905,105 @@
       "state": "open",
       "linked_issue_numbers": [
         3608
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 89,
+      "pr_title": "Add pit_min/pit_max examples to README quick start",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/89",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        76
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 90,
+      "pr_title": "Python: add pit_recency edge-case tests (empty events, all future)",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/90",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        78
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 91,
+      "pr_title": "R: add tests for pit_distinct with NA values",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/91",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        79
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 92,
+      "pr_title": "Docs: comparison table - knownAt vs featuretools cutoff_time",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/92",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        80
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 93,
+      "pr_title": "Add example: safety_lag in the quick start",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/93",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        82
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 94,
+      "pr_title": "R: document pit_explain output fields in man page",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/94",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        83
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 95,
+      "pr_title": "Python: README example for DuckDB backend",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/95",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        84
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 96,
+      "pr_title": "Add CONTRIBUTING section: how to run Python tests locally",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/96",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        85
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 97,
+      "pr_title": "Add a Python example for backfilled lab results",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/97",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        64
       ]
     }
   ]
