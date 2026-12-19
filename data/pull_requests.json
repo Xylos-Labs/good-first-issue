@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-18T06:39:51.189224Z",
+  "generated_at": "2026-12-19T06:32:28.117496Z",
   "repos_tracked": 35,
-  "pr_count": 91,
+  "pr_count": 97,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -170,17 +170,6 @@
     },
     {
       "repo": "arc53/DocsGPT",
-      "pr_number": 3370,
-      "pr_title": "feat(connectors): add Fireflies MCP connector preset",
-      "pr_url": "https://github.com/arc53/DocsGPT/pull/3370",
-      "author": "krisnaparahita",
-      "state": "open",
-      "linked_issue_numbers": [
-        2936
-      ]
-    },
-    {
-      "repo": "arc53/DocsGPT",
       "pr_number": 3374,
       "pr_title": "feat(connectors): add Fireflies MCP connector preset (#2936)",
       "pr_url": "https://github.com/arc53/DocsGPT/pull/3374",
@@ -210,6 +199,61 @@
       "state": "open",
       "linked_issue_numbers": [
         2910
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71843,
+      "pr_title": "test(e2e): add failing test for screen reader caret past 500 chars",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71843",
+      "author": "rizwan-rizu",
+      "state": "open",
+      "linked_issue_numbers": [
+        70025
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71845,
+      "pr_title": "fix(client): announce quiz score to screen reader users",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71845",
+      "author": "NikolaKrtinic",
+      "state": "open",
+      "linked_issue_numbers": [
+        70497
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71848,
+      "pr_title": "fix(a11y): announce quiz scores after submission",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71848",
+      "author": "yashagarwal6",
+      "state": "open",
+      "linked_issue_numbers": [
+        70497
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71850,
+      "pr_title": "fix(client): invoke error action creators in settings sagas",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71850",
+      "author": "Jivhesh",
+      "state": "open",
+      "linked_issue_numbers": [
+        71585
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71892,
+      "pr_title": "fix(a11y): restore lecture editor accessibility",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71892",
+      "author": "Sembauke",
+      "state": "open",
+      "linked_issue_numbers": [
+        68957
       ]
     },
     {
@@ -290,6 +334,17 @@
       ]
     },
     {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 72083,
+      "pr_title": "fix(client): load challenge demos without the project preview sandbox",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72083",
+      "author": "glitchoff",
+      "state": "open",
+      "linked_issue_numbers": [
+        70200
+      ]
+    },
+    {
       "repo": "golang/go",
       "pr_number": 84124,
       "pr_title": "runtime/pprof: document custom profile lifecycle",
@@ -345,6 +400,61 @@
       ]
     },
     {
+      "repo": "golang/go",
+      "pr_number": 84203,
+      "pr_title": "sync: add example for Map",
+      "pr_url": "https://github.com/golang/go/pull/84203",
+      "author": "iglm",
+      "state": "open",
+      "linked_issue_numbers": [
+        20973
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84204,
+      "pr_title": "sync: document dropping unusually large Pool items",
+      "pr_url": "https://github.com/golang/go/pull/84204",
+      "author": "iglm",
+      "state": "open",
+      "linked_issue_numbers": [
+        23199
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84205,
+      "pr_title": "net: document that address lookups return at least one address on success",
+      "pr_url": "https://github.com/golang/go/pull/84205",
+      "author": "iglm",
+      "state": "open",
+      "linked_issue_numbers": [
+        43506
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84206,
+      "pr_title": "net: clarify ListenConfig context lifetime",
+      "pr_url": "https://github.com/golang/go/pull/84206",
+      "author": "iglm",
+      "state": "open",
+      "linked_issue_numbers": [
+        28120
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84207,
+      "pr_title": "io/fs: clarify that defined FileMode bit values are public API",
+      "pr_url": "https://github.com/golang/go/pull/84207",
+      "author": "iglm",
+      "state": "open",
+      "linked_issue_numbers": [
+        25422
+      ]
+    },
+    {
       "repo": "keephq/keep",
       "pr_number": 6999,
       "pr_title": "feat(providers): add Mezmo (LogDNA) webhook provider",
@@ -353,105 +463,6 @@
       "state": "open",
       "linked_issue_numbers": [
         1838
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35465,
-      "pr_title": "content: add Japanese grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35465",
-      "author": "Prajyot-2006",
-      "state": "open",
-      "linked_issue_numbers": [
-        35461
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35469,
-      "pr_title": "content: add new regional dialect entry",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35469",
-      "author": "NOTE46",
-      "state": "open",
-      "linked_issue_numbers": [
-        35464
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35471,
-      "pr_title": "Add new Trivia Question",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35471",
-      "author": "KhanhKhuat1504",
-      "state": "open",
-      "linked_issue_numbers": [
-        35460
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35472,
-      "pr_title": "fix(kana): show di and du alongside D-row readings",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35472",
-      "author": "pranavprasad25",
-      "state": "open",
-      "linked_issue_numbers": [
-        24285
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35627,
-      "pr_title": "content: add new trivia question",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35627",
-      "author": "amankumarmehta2009-byte",
-      "state": "open",
-      "linked_issue_numbers": [
-        35482
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35628,
-      "pr_title": "content: add new trivia question",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35628",
-      "author": "glitchoff",
-      "state": "open",
-      "linked_issue_numbers": [
-        35622
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35633,
-      "pr_title": "Add etiquette guidance for pre-meal situation",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35633",
-      "author": "ro8ue",
-      "state": "open",
-      "linked_issue_numbers": [
-        35631
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35637,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35637",
-      "author": "mmohamedmmamdouh6",
-      "state": "open",
-      "linked_issue_numbers": [
-        35623
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35638,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35638",
-      "author": "mmohamedmmamdouh6",
-      "state": "open",
-      "linked_issue_numbers": [
-        35623
       ]
     },
     {
@@ -554,14 +565,124 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1192,
-      "pr_title": "HOST001: flag Django ALLOWED_HOSTS wildcard (fixes #1183)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1192",
-      "author": "Kadafimuamar",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35742,
+      "pr_title": "content: add new cultural etiquette tip",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35742",
+      "author": "mohitchauhan1324325",
       "state": "open",
       "linked_issue_numbers": [
-        1183
+        35740
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35750,
+      "pr_title": "content: add new wallpaper url #2",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35750",
+      "author": "starDust1703",
+      "state": "open",
+      "linked_issue_numbers": [
+        35748
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35758,
+      "pr_title": "Add new fact about 'dogeza' to japan-facts.json",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35758",
+      "author": "NOTE46",
+      "state": "open",
+      "linked_issue_numbers": [
+        35531
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35761,
+      "pr_title": "content: add new trivia question",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35761",
+      "author": "glitchoff",
+      "state": "open",
+      "linked_issue_numbers": [
+        35759
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35762,
+      "pr_title": "content: add new anime quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35762",
+      "author": "glitchoff",
+      "state": "open",
+      "linked_issue_numbers": [
+        35728
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35763,
+      "pr_title": "content: add new japanese proverb",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35763",
+      "author": "MeHalogen",
+      "state": "open",
+      "linked_issue_numbers": [
+        35756
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35764,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35764",
+      "author": "MeHalogen",
+      "state": "open",
+      "linked_issue_numbers": [
+        35754
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35765,
+      "pr_title": "content: add new common mistake",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35765",
+      "author": "MeHalogen",
+      "state": "open",
+      "linked_issue_numbers": [
+        35746
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35785,
+      "pr_title": "feat: filter out distractors with shared meanings in TilesMode game",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35785",
+      "author": "Irwnda",
+      "state": "open",
+      "linked_issue_numbers": [
+        35743
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35796,
+      "pr_title": "Add quote from Steins;Gate to anime-quotes.json",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35796",
+      "author": "pratyushdk007",
+      "state": "open",
+      "linked_issue_numbers": [
+        35792
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35799,
+      "pr_title": "Add idiom 35797",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35799",
+      "author": "Sanjubhati1010",
+      "state": "open",
+      "linked_issue_numbers": [
+        35797
       ]
     },
     {
@@ -831,6 +952,28 @@
       ]
     },
     {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1229,
+      "pr_title": "[Rule]: new rule DOCK010 \u2014 Dockerfile EXPOSEs sensitive admin ports (2375 Docker daemon, 22 SSH, 3389 RDP)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1229",
+      "author": "neila31",
+      "state": "open",
+      "linked_issue_numbers": [
+        1071
+      ]
+    },
+    {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1230,
+      "pr_title": "feat: new rule DOCK010 \u2014 Dockerfile EXPOSEs sensitive admin port 2375/22/3389 (#1071)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1230",
+      "author": "taniajackline1",
+      "state": "open",
+      "linked_issue_numbers": [
+        1071
+      ]
+    },
+    {
       "repo": "mlco2/codecarbon",
       "pr_number": 1461,
       "pr_title": "docs: update dashboard screenshot",
@@ -908,102 +1051,25 @@
       ]
     },
     {
-      "repo": "umeshtharukaofficial/knownAt",
-      "pr_number": 89,
-      "pr_title": "Add pit_min/pit_max examples to README quick start",
-      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/89",
-      "author": "laozhej",
+      "repo": "vercel/next.js",
+      "pr_number": 103613,
+      "pr_title": "fix(types): apply AppType generic to component props, not pageProps",
+      "pr_url": "https://github.com/vercel/next.js/pull/103613",
+      "author": "LeonxLJX",
       "state": "open",
       "linked_issue_numbers": [
-        76
+        42846
       ]
     },
     {
-      "repo": "umeshtharukaofficial/knownAt",
-      "pr_number": 90,
-      "pr_title": "Python: add pit_recency edge-case tests (empty events, all future)",
-      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/90",
-      "author": "laozhej",
+      "repo": "vercel/next.js",
+      "pr_number": 103614,
+      "pr_title": "fix(eslint-plugin-next): recognize custom pageExtensions in no-html-link-for-pages",
+      "pr_url": "https://github.com/vercel/next.js/pull/103614",
+      "author": "LeonxLJX",
       "state": "open",
       "linked_issue_numbers": [
-        78
-      ]
-    },
-    {
-      "repo": "umeshtharukaofficial/knownAt",
-      "pr_number": 91,
-      "pr_title": "R: add tests for pit_distinct with NA values",
-      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/91",
-      "author": "laozhej",
-      "state": "open",
-      "linked_issue_numbers": [
-        79
-      ]
-    },
-    {
-      "repo": "umeshtharukaofficial/knownAt",
-      "pr_number": 92,
-      "pr_title": "Docs: comparison table - knownAt vs featuretools cutoff_time",
-      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/92",
-      "author": "laozhej",
-      "state": "open",
-      "linked_issue_numbers": [
-        80
-      ]
-    },
-    {
-      "repo": "umeshtharukaofficial/knownAt",
-      "pr_number": 93,
-      "pr_title": "Add example: safety_lag in the quick start",
-      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/93",
-      "author": "laozhej",
-      "state": "open",
-      "linked_issue_numbers": [
-        82
-      ]
-    },
-    {
-      "repo": "umeshtharukaofficial/knownAt",
-      "pr_number": 94,
-      "pr_title": "R: document pit_explain output fields in man page",
-      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/94",
-      "author": "laozhej",
-      "state": "open",
-      "linked_issue_numbers": [
-        83
-      ]
-    },
-    {
-      "repo": "umeshtharukaofficial/knownAt",
-      "pr_number": 95,
-      "pr_title": "Python: README example for DuckDB backend",
-      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/95",
-      "author": "laozhej",
-      "state": "open",
-      "linked_issue_numbers": [
-        84
-      ]
-    },
-    {
-      "repo": "umeshtharukaofficial/knownAt",
-      "pr_number": 96,
-      "pr_title": "Add CONTRIBUTING section: how to run Python tests locally",
-      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/96",
-      "author": "laozhej",
-      "state": "open",
-      "linked_issue_numbers": [
-        85
-      ]
-    },
-    {
-      "repo": "umeshtharukaofficial/knownAt",
-      "pr_number": 97,
-      "pr_title": "Add a Python example for backfilled lab results",
-      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/97",
-      "author": "laozhej",
-      "state": "open",
-      "linked_issue_numbers": [
-        64
+        53473
       ]
     }
   ]
