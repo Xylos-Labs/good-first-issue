@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-19T06:32:28.117496Z",
+  "generated_at": "2026-12-20T06:35:59.811612Z",
   "repos_tracked": 35,
-  "pr_count": 97,
+  "pr_count": 105,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -59,6 +59,28 @@
       ]
     },
     {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 285,
+      "pr_title": "docs(security): clarify release and network policy",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/285",
+      "author": "Apeksha9389",
+      "state": "open",
+      "linked_issue_numbers": [
+        272
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 286,
+      "pr_title": "fix(cli): stop autonomous step on review rejection",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/286",
+      "author": "sadSanta-07",
+      "state": "open",
+      "linked_issue_numbers": [
+        181
+      ]
+    },
+    {
       "repo": "Xylos-Labs/agent-memory-mini",
       "pr_number": 90,
       "pr_title": "feat(cli): add a readable table format for list",
@@ -93,13 +115,79 @@
     },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 194,
-      "pr_title": "Add doctor --fix to auto-fix safe store problems (#159)",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/194",
-      "author": "chenxiaokeng666-prog",
+      "pr_number": 266,
+      "pr_title": "feat(cli): report doctor diagnostics and repairs as JSON",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/266",
+      "author": "loaff123",
       "state": "open",
       "linked_issue_numbers": [
-        159
+        255
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 267,
+      "pr_title": "feat(list): add --tags-any for OR tag filtering",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/267",
+      "author": "y-67-l",
+      "state": "open",
+      "linked_issue_numbers": [
+        251
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 268,
+      "pr_title": "feat(import): import notes from a Markdown export",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/268",
+      "author": "y-67-l",
+      "state": "open",
+      "linked_issue_numbers": [
+        253
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 269,
+      "pr_title": "feat(sessions): add sessions rename",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/269",
+      "author": "y-67-l",
+      "state": "open",
+      "linked_issue_numbers": [
+        254
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 270,
+      "pr_title": "feat(backup): add --keep N rotation",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/270",
+      "author": "y-67-l",
+      "state": "open",
+      "linked_issue_numbers": [
+        256
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 271,
+      "pr_title": "fix(cli): identify config set errors and warn about missing store directories",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/271",
+      "author": "loaff123",
+      "state": "open",
+      "linked_issue_numbers": [
+        258
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 39,
+      "pr_title": "feat(cost): export filtered cost records as CSV",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/39",
+      "author": "RamiNoodle733",
+      "state": "open",
+      "linked_issue_numbers": [
+        2
       ]
     },
     {
@@ -166,39 +254,6 @@
       "state": "open",
       "linked_issue_numbers": [
         2573
-      ]
-    },
-    {
-      "repo": "arc53/DocsGPT",
-      "pr_number": 3374,
-      "pr_title": "feat(connectors): add Fireflies MCP connector preset (#2936)",
-      "pr_url": "https://github.com/arc53/DocsGPT/pull/3374",
-      "author": "jeffdrizzy",
-      "state": "open",
-      "linked_issue_numbers": [
-        2936
-      ]
-    },
-    {
-      "repo": "arc53/DocsGPT",
-      "pr_number": 3380,
-      "pr_title": "feat: add Todoist MCP connector preset",
-      "pr_url": "https://github.com/arc53/DocsGPT/pull/3380",
-      "author": "sameer727",
-      "state": "open",
-      "linked_issue_numbers": [
-        2903
-      ]
-    },
-    {
-      "repo": "arc53/DocsGPT",
-      "pr_number": 3442,
-      "pr_title": "fix(catalog): mark Cloudflare MCP preset as writable",
-      "pr_url": "https://github.com/arc53/DocsGPT/pull/3442",
-      "author": "NginxL",
-      "state": "open",
-      "linked_issue_numbers": [
-        2910
       ]
     },
     {
@@ -314,7 +369,7 @@
     {
       "repo": "freeCodeCamp/freeCodeCamp",
       "pr_number": 72014,
-      "pr_title": "fix: add Pass on Microsoft C# Certficiation table",
+      "pr_title": "fix(client): add Pass on Microsoft C# Certficiation table",
       "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72014",
       "author": "JoshuaCaba",
       "state": "open",
@@ -342,61 +397,6 @@
       "state": "open",
       "linked_issue_numbers": [
         70200
-      ]
-    },
-    {
-      "repo": "golang/go",
-      "pr_number": 84124,
-      "pr_title": "runtime/pprof: document custom profile lifecycle",
-      "pr_url": "https://github.com/golang/go/pull/84124",
-      "author": "iglm",
-      "state": "open",
-      "linked_issue_numbers": [
-        23144
-      ]
-    },
-    {
-      "repo": "golang/go",
-      "pr_number": 84125,
-      "pr_title": "net: document PacketConn behavior for oversized buffers",
-      "pr_url": "https://github.com/golang/go/pull/84125",
-      "author": "iglm",
-      "state": "open",
-      "linked_issue_numbers": [
-        18056
-      ]
-    },
-    {
-      "repo": "golang/go",
-      "pr_number": 84126,
-      "pr_title": "crypto/ed25519: warn against pre-hashing in Sign documentation",
-      "pr_url": "https://github.com/golang/go/pull/84126",
-      "author": "iglm",
-      "state": "open",
-      "linked_issue_numbers": [
-        36761
-      ]
-    },
-    {
-      "repo": "golang/go",
-      "pr_number": 84127,
-      "pr_title": "os/exec: add example distinguishing ExitError from Error",
-      "pr_url": "https://github.com/golang/go/pull/84127",
-      "author": "iglm",
-      "state": "open",
-      "linked_issue_numbers": [
-        35874
-      ]
-    },
-    {
-      "repo": "golang/go",
-      "pr_number": 84138,
-      "pr_title": "go/ast: keep trailing comments inside their enclosing declaration",
-      "pr_url": "https://github.com/golang/go/pull/84138",
-      "author": "Thanatos9404",
-      "state": "open",
-      "linked_issue_numbers": [
-        22371
       ]
     },
     {
@@ -466,58 +466,47 @@
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35655,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35655",
-      "author": "Harshithkv07",
+      "repo": "kestra-io/kestra",
+      "pr_number": 24031,
+      "pr_title": "fix(flows): export published revisions by ids",
+      "pr_url": "https://github.com/kestra-io/kestra/pull/24031",
+      "author": "sanketpatel32",
       "state": "open",
       "linked_issue_numbers": [
-        35650
+        23944
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35658,
-      "pr_title": "content(anime-quotes): add quote wording 64",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35658",
-      "author": "amankumarmehta2009-byte",
+      "repo": "kestra-io/kestra",
+      "pr_number": 24032,
+      "pr_title": "fix(dashboards): format time series buckets in the configured timezone",
+      "pr_url": "https://github.com/kestra-io/kestra/pull/24032",
+      "author": "sanketpatel32",
       "state": "open",
       "linked_issue_numbers": [
-        35449
+        23787
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35660,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35660",
-      "author": "Sanjubhati1010",
+      "repo": "kestra-io/kestra",
+      "pr_number": 24033,
+      "pr_title": "fix(ux): show readable errors instead of regex, class names and missing spaces",
+      "pr_url": "https://github.com/kestra-io/kestra/pull/24033",
+      "author": "LeonxLJX",
       "state": "open",
       "linked_issue_numbers": [
-        35650
+        23450
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35661,
-      "pr_title": "content: add new japanese idiom",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35661",
-      "author": "Sanjubhati1010",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145185,
+      "pr_title": "Promote envelope encryption DEK cache metrics to BETA",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145185",
+      "author": "xiandan-erizo",
       "state": "open",
       "linked_issue_numbers": [
-        35659
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35662,
-      "pr_title": "[Issue #35648] Add new japanese proverb",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35662",
-      "author": "aothoi",
-      "state": "open",
-      "linked_issue_numbers": [
-        35648
+        136304
       ]
     },
     {
@@ -686,47 +675,47 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1194,
-      "pr_title": "[Rule]: new TF026 \u2014 OpenSearch/Elasticsearch encrypt_at_rest enabled = false (fixes #1165)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1194",
-      "author": "yoursraza",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35826,
+      "pr_title": "Add new quote from Pokemon series",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35826",
+      "author": "NOTE46",
       "state": "open",
       "linked_issue_numbers": [
-        1165
+        35824
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1195,
-      "pr_title": "GHA003: flag permissions: write-all in GitHub Actions workflows (fixes #1180)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1195",
-      "author": "alivianeil",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35827,
+      "pr_title": "Add new quote from JoJo's Bizarre Adventure",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35827",
+      "author": "NOTE46",
       "state": "open",
       "linked_issue_numbers": [
-        1180
+        35822
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1196,
-      "pr_title": "DOCK009: flag Dockerfile RUN chmod setuid/setgid (u+s/4755) (fixes #1070)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1196",
-      "author": "gabrialhooks2",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35829,
+      "pr_title": "content: add new cultural etiquette tip",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35829",
+      "author": "MeHalogen",
       "state": "open",
       "linked_issue_numbers": [
-        1070
+        35740
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1197,
-      "pr_title": "TF028: GCS bucket with uniform bucket-level access disabled (fixes #1167)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1197",
-      "author": "razihaid786",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 35841,
+      "pr_title": "content: add new trivia question",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35841",
+      "author": "Raghav-Code-dt",
       "state": "open",
       "linked_issue_numbers": [
-        1167
+        35724
       ]
     },
     {
@@ -1051,6 +1040,94 @@
       ]
     },
     {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 112,
+      "pr_title": "Document the knownat doctor command",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/112",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        105
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 113,
+      "pr_title": "Test pit_median with all missing values",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/113",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        104
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 114,
+      "pr_title": "Explain event time and known time in the FAQ",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/114",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        101
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 115,
+      "pr_title": "Add a runnable pit_recency reference example",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/115",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        100
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 116,
+      "pr_title": "Test CLI build window boundaries",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/116",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        99
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 117,
+      "pr_title": "Link the changelog from the README",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/117",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        103
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 118,
+      "pr_title": "Test recency with empty and missing event clocks",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/118",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        65
+      ]
+    },
+    {
+      "repo": "umeshtharukaofficial/knownAt",
+      "pr_number": 119,
+      "pr_title": "Compare event and known time with Feast retrieval",
+      "pr_url": "https://github.com/umeshtharukaofficial/knownAt/pull/119",
+      "author": "laozhej",
+      "state": "open",
+      "linked_issue_numbers": [
+        68
+      ]
+    },
+    {
       "repo": "vercel/next.js",
       "pr_number": 103613,
       "pr_title": "fix(types): apply AppType generic to component props, not pageProps",
@@ -1067,6 +1144,17 @@
       "pr_title": "fix(eslint-plugin-next): recognize custom pageExtensions in no-html-link-for-pages",
       "pr_url": "https://github.com/vercel/next.js/pull/103614",
       "author": "LeonxLJX",
+      "state": "open",
+      "linked_issue_numbers": [
+        53473
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "pr_number": 103651,
+      "pr_title": "Fix no-html-link-for-pages rule to respect custom pageExtensions",
+      "pr_url": "https://github.com/vercel/next.js/pull/103651",
+      "author": "ecryptoguru",
       "state": "open",
       "linked_issue_numbers": [
         53473

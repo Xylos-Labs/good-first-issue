@@ -31,43 +31,43 @@ requests that mention a tracked issue number (for example "Fixes #123").
 
 | Repository | Language | Stars | Open issues | Open linked PRs | Last updated |
 | --- | --- | ---: | ---: | ---: | --- |
-| [golang/go](https://github.com/golang/go) | Go | 138349 | [749](https://github.com/golang/go/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 10 | 2026-12-18 |
-| [microsoft/vscode](https://github.com/microsoft/vscode) | TypeScript | 194540 | [410](https://github.com/microsoft/vscode/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
-| [aden-hive/hive](https://github.com/aden-hive/hive) | Python | 11226 | [313](https://github.com/aden-hive/hive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 3 | 2026-12-11 |
-| [lingdojo/kana-dojo](https://github.com/lingdojo/kana-dojo) | TypeScript | 4018 | [183](https://github.com/lingdojo/kana-dojo/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 20 | 2026-12-19 |
-| [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | Go | 127807 | [141](https://github.com/kubernetes/kubernetes/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
-| [loophalt/loophalt](https://github.com/loophalt/loophalt) | Python | 73 | [41](https://github.com/loophalt/loophalt/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 26 | 2026-12-19 |
-| [kestra-io/kestra](https://github.com/kestra-io/kestra) | Java | 30549 | [37](https://github.com/kestra-io/kestra/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-18 |
+| [golang/go](https://github.com/golang/go) | Go | 138383 | [749](https://github.com/golang/go/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 5 | 2026-12-18 |
+| [microsoft/vscode](https://github.com/microsoft/vscode) | TypeScript | 194586 | [410](https://github.com/microsoft/vscode/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-20 |
+| [aden-hive/hive](https://github.com/aden-hive/hive) | Python | 11233 | [313](https://github.com/aden-hive/hive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 3 | 2026-12-11 |
+| [lingdojo/kana-dojo](https://github.com/lingdojo/kana-dojo) | TypeScript | 4024 | [184](https://github.com/lingdojo/kana-dojo/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 19 | 2026-12-20 |
+| [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | Go | 127834 | [141](https://github.com/kubernetes/kubernetes/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 1 | 2026-12-19 |
+| [loophalt/loophalt](https://github.com/loophalt/loophalt) | Python | 76 | [41](https://github.com/loophalt/loophalt/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 22 | 2026-12-20 |
+| [kestra-io/kestra](https://github.com/kestra-io/kestra) | Java | 30554 | [37](https://github.com/kestra-io/kestra/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 3 | 2026-12-19 |
 | [Xylos-Labs/xylos-llm-apps](https://github.com/Xylos-Labs/xylos-llm-apps) | Python | 0 | [23](https://github.com/Xylos-Labs/xylos-llm-apps/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 3 | 2026-12-04 |
-| [sandstorm-io/sandstorm](https://github.com/sandstorm-io/sandstorm) | JavaScript | 7102 | [15](https://github.com/sandstorm-io/sandstorm/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 6 | 2026-12-19 |
-| [Xylos-Labs/agent-memory-mini](https://github.com/Xylos-Labs/agent-memory-mini) | Python | 5 | [14](https://github.com/Xylos-Labs/agent-memory-mini/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 4 | 2026-12-16 |
-| [umeshtharukaofficial/knownAt](https://github.com/umeshtharukaofficial/knownAt) | R | 1 | [13](https://github.com/umeshtharukaofficial/knownAt/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
-| [Xylos-Labs/agent-ops-mini](https://github.com/Xylos-Labs/agent-ops-mini) | Python | 1 | [12](https://github.com/Xylos-Labs/agent-ops-mini/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-15 |
-| [nodejs/node](https://github.com/nodejs/node) | JavaScript | 122602 | [12](https://github.com/nodejs/node/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
+| [Xylos-Labs/agent-memory-mini](https://github.com/Xylos-Labs/agent-memory-mini) | Python | 5 | [15](https://github.com/Xylos-Labs/agent-memory-mini/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 9 | 2026-12-20 |
+| [sandstorm-io/sandstorm](https://github.com/sandstorm-io/sandstorm) | JavaScript | 7103 | [15](https://github.com/sandstorm-io/sandstorm/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 6 | 2026-12-19 |
+| [umeshtharukaofficial/knownAt](https://github.com/umeshtharukaofficial/knownAt) | R | 1 | [13](https://github.com/umeshtharukaofficial/knownAt/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 8 | 2026-12-19 |
+| [Xylos-Labs/agent-ops-mini](https://github.com/Xylos-Labs/agent-ops-mini) | Python | 1 | [12](https://github.com/Xylos-Labs/agent-ops-mini/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 1 | 2026-12-15 |
+| [nodejs/node](https://github.com/nodejs/node) | JavaScript | 122625 | [12](https://github.com/nodejs/node/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-20 |
 | [keephq/keep](https://github.com/keephq/keep) | Python | 12640 | [12](https://github.com/keephq/keep/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 1 | 2026-12-16 |
-| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | TypeScript | 460360 | [10](https://github.com/freeCodeCamp/freeCodeCamp/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 13 | 2026-12-19 |
-| [vercel/next.js](https://github.com/vercel/next.js) | JavaScript | 144059 | [9](https://github.com/vercel/next.js/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 2 | 2026-12-19 |
-| [arc53/DocsGPT](https://github.com/arc53/DocsGPT) | Python | 18421 | [9](https://github.com/arc53/DocsGPT/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 3 | 2026-12-18 |
+| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | TypeScript | 460403 | [10](https://github.com/freeCodeCamp/freeCodeCamp/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 13 | 2026-12-20 |
+| [vercel/next.js](https://github.com/vercel/next.js) | JavaScript | 144075 | [9](https://github.com/vercel/next.js/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 3 | 2026-12-20 |
+| [arc53/DocsGPT](https://github.com/arc53/DocsGPT) | Python | 18421 | [9](https://github.com/arc53/DocsGPT/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-20 |
 | [JeelGajera/jspdf-md-renderer](https://github.com/JeelGajera/jspdf-md-renderer) | TypeScript | 24 | [7](https://github.com/JeelGajera/jspdf-md-renderer/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 5 | 2026-11-02 |
-| [PicadoLabs/build-with-ai](https://github.com/PicadoLabs/build-with-ai) | JavaScript | 12 | [7](https://github.com/PicadoLabs/build-with-ai/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-14 |
-| [aregtech/areg-sdk](https://github.com/aregtech/areg-sdk) | C++ | 371 | [6](https://github.com/aregtech/areg-sdk/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-18 |
+| [PicadoLabs/build-with-ai](https://github.com/PicadoLabs/build-with-ai) | JavaScript | 13 | [7](https://github.com/PicadoLabs/build-with-ai/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 2 | 2026-12-14 |
+| [aregtech/areg-sdk](https://github.com/aregtech/areg-sdk) | C++ | 371 | [6](https://github.com/aregtech/areg-sdk/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
 | [mlco2/codecarbon](https://github.com/mlco2/codecarbon) | Python | 1966 | [6](https://github.com/mlco2/codecarbon/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 1 | 2026-12-16 |
 | [Xylos-Labs/dna-promoter-classifier](https://github.com/Xylos-Labs/dna-promoter-classifier) | Python | 1 | [5](https://github.com/Xylos-Labs/dna-promoter-classifier/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-05 |
-| [getsentry/sentry](https://github.com/getsentry/sentry) | Python | 46007 | [4](https://github.com/getsentry/sentry/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
-| [kstonekuan/tambourine-voice](https://github.com/kstonekuan/tambourine-voice) | Rust | 398 | [3](https://github.com/kstonekuan/tambourine-voice/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-07 |
-| [facebook/react](https://github.com/facebook/react) | JavaScript | 251501 | [1](https://github.com/facebook/react/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-18 |
-| [firstcontributions/first-contributions](https://github.com/firstcontributions/first-contributions) | - | 57209 | [1](https://github.com/firstcontributions/first-contributions/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-18 |
-| [python/cpython](https://github.com/python/cpython) | Python | 76848 | [0](https://github.com/python/cpython/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
-| [rust-lang/rust](https://github.com/rust-lang/rust) | Rust | 121735 | [0](https://github.com/rust-lang/rust/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
+| [getsentry/sentry](https://github.com/getsentry/sentry) | Python | 46009 | [4](https://github.com/getsentry/sentry/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
+| [kstonekuan/tambourine-voice](https://github.com/kstonekuan/tambourine-voice) | Rust | 399 | [3](https://github.com/kstonekuan/tambourine-voice/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-07 |
+| [facebook/react](https://github.com/facebook/react) | JavaScript | 251540 | [1](https://github.com/facebook/react/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
+| [firstcontributions/first-contributions](https://github.com/firstcontributions/first-contributions) | - | 57236 | [1](https://github.com/firstcontributions/first-contributions/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-20 |
+| [python/cpython](https://github.com/python/cpython) | Python | 76870 | [0](https://github.com/python/cpython/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-20 |
+| [rust-lang/rust](https://github.com/rust-lang/rust) | Rust | 121821 | [0](https://github.com/rust-lang/rust/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-20 |
 | [supabase/supabase-py](https://github.com/supabase/supabase-py) | Python | 2647 | [0](https://github.com/supabase/supabase-py/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-18 |
 | [eym-the-dev/applocktv](https://github.com/eym-the-dev/applocktv) | Kotlin | 4 | [0](https://github.com/eym-the-dev/applocktv/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-10-16 |
 | [ironbook-labs/ironbook](https://github.com/ironbook-labs/ironbook) | TypeScript | 0 | [0](https://github.com/ironbook-labs/ironbook/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-11-20 |
 | [arferreira/rapina](https://github.com/arferreira/rapina) | Rust | 0 | [0](https://github.com/arferreira/rapina/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-04 |
-| [giselles-ai/giselle](https://github.com/giselles-ai/giselle) | TypeScript | 564 | [0](https://github.com/giselles-ai/giselle/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-10 |
+| [giselles-ai/giselle](https://github.com/giselles-ai/giselle) | TypeScript | 565 | [0](https://github.com/giselles-ai/giselle/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-10 |
 | [petertzy/markdown-reader](https://github.com/petertzy/markdown-reader) | Python | 48 | [0](https://github.com/petertzy/markdown-reader/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-11-24 |
-| [foobara/foobara](https://github.com/foobara/foobara) | Ruby | 39 | [0](https://github.com/foobara/foobara/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-19 |
+| [foobara/foobara](https://github.com/foobara/foobara) | Ruby | 39 | [0](https://github.com/foobara/foobara/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20OR%20label%3A%22help%20wanted%22) | 0 | 2026-12-20 |
 
-Last refreshed: 2026-12-19 06:32 UTC
+Last refreshed: 2026-12-20 06:35 UTC
 
 <!-- END REPOS -->
 
@@ -92,8 +92,8 @@ open tracked issues in that language. Totals match the repos table above.
 | Language | Repos | Open issues |
 | --- | ---: | ---: |
 | Go | 2 | 890 |
-| TypeScript | 6 | 610 |
-| Python | 13 | 439 |
+| TypeScript | 6 | 611 |
+| Python | 13 | 440 |
 | JavaScript | 5 | 44 |
 | Java | 1 | 37 |
 | R | 1 | 13 |
