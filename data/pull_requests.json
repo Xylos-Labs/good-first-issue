@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T13:24:26.505800Z",
+  "generated_at": "2026-12-23T13:01:13.180261Z",
   "repos_tracked": 35,
-  "pr_count": 110,
+  "pr_count": 112,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -159,28 +159,6 @@
     },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 290,
-      "pr_title": "feat: add search --regex flag",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/290",
-      "author": "gravion-ux",
-      "state": "open",
-      "linked_issue_numbers": [
-        257
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 303,
-      "pr_title": "Import Notion database CSV exports with an explicit format",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/303",
-      "author": "VENKATESH7569",
-      "state": "open",
-      "linked_issue_numbers": [
-        298
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
       "pr_number": 304,
       "pr_title": "feat(cli): add list --format markdown table output",
       "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/304",
@@ -192,61 +170,6 @@
     },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 305,
-      "pr_title": "feat: add workspace rename command",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/305",
-      "author": "gravion-ux",
-      "state": "open",
-      "linked_issue_numbers": [
-        259
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 306,
-      "pr_title": "feat(tui): edit the selected note in place with e",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/306",
-      "author": "gravion-ux",
-      "state": "open",
-      "linked_issue_numbers": [
-        261
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 308,
-      "pr_title": "feat(cli): add --json option to tags command",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/308",
-      "author": "anjalisrgi",
-      "state": "open",
-      "linked_issue_numbers": [
-        295
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 309,
-      "pr_title": "feat(backup): add --verify to check archive integrity without restoring",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/309",
-      "author": "gravion-ux",
-      "state": "open",
-      "linked_issue_numbers": [
-        300
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 310,
-      "pr_title": "feat(mcp): support semantic ranking in the recall tool",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/310",
-      "author": "Pybsama",
-      "state": "open",
-      "linked_issue_numbers": [
-        279
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
       "pr_number": 311,
       "pr_title": "feat(cli): add recall --explain ranking breakdown",
       "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/311",
@@ -254,6 +177,17 @@
       "state": "open",
       "linked_issue_numbers": [
         299
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 339,
+      "pr_title": "Export ranked recall matches as CSV",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/339",
+      "author": "VENKATESH7569",
+      "state": "open",
+      "linked_issue_numbers": [
+        321
       ]
     },
     {
@@ -353,6 +287,39 @@
       "state": "open",
       "linked_issue_numbers": [
         2909
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71845,
+      "pr_title": "fix(client): announce quiz score to screen reader users",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71845",
+      "author": "NikolaKrtinic",
+      "state": "open",
+      "linked_issue_numbers": [
+        70497
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71848,
+      "pr_title": "fix(a11y): announce quiz scores after submission",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71848",
+      "author": "yashagarwal6",
+      "state": "open",
+      "linked_issue_numbers": [
+        70497
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71850,
+      "pr_title": "fix(client): invoke error action creators in settings sagas",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71850",
+      "author": "Jivhesh",
+      "state": "open",
+      "linked_issue_numbers": [
+        71585
       ]
     },
     {
@@ -477,58 +444,14 @@
       ]
     },
     {
-      "repo": "golang/go",
-      "pr_number": 84205,
-      "pr_title": "net: document that address lookups return at least one address on success",
-      "pr_url": "https://github.com/golang/go/pull/84205",
-      "author": "iglm",
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 72122,
+      "pr_title": "fix: improve daily coding challenge calendar accessibility",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72122",
+      "author": "SathyashreeGunasekaran2007",
       "state": "open",
       "linked_issue_numbers": [
-        43506
-      ]
-    },
-    {
-      "repo": "golang/go",
-      "pr_number": 84206,
-      "pr_title": "net: clarify ListenConfig context lifetime",
-      "pr_url": "https://github.com/golang/go/pull/84206",
-      "author": "iglm",
-      "state": "open",
-      "linked_issue_numbers": [
-        28120
-      ]
-    },
-    {
-      "repo": "golang/go",
-      "pr_number": 84207,
-      "pr_title": "io/fs: clarify that defined FileMode bit values are public API",
-      "pr_url": "https://github.com/golang/go/pull/84207",
-      "author": "iglm",
-      "state": "open",
-      "linked_issue_numbers": [
-        25422
-      ]
-    },
-    {
-      "repo": "kestra-io/kestra",
-      "pr_number": 24033,
-      "pr_title": "fix(ux): show readable errors instead of regex, class names and missing spaces",
-      "pr_url": "https://github.com/kestra-io/kestra/pull/24033",
-      "author": "LeonxLJX",
-      "state": "open",
-      "linked_issue_numbers": [
-        23450
-      ]
-    },
-    {
-      "repo": "kestra-io/kestra",
-      "pr_number": 24034,
-      "pr_title": "fix: improve invalid namespace validation message",
-      "pr_url": "https://github.com/kestra-io/kestra/pull/24034",
-      "author": "sparsh337",
-      "state": "open",
-      "linked_issue_numbers": [
-        23450
+        71819
       ]
     },
     {
@@ -540,28 +463,6 @@
       "state": "open",
       "linked_issue_numbers": [
         23889
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145235,
-      "pr_title": "api: migrate PodSpec.NodeName to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145235",
-      "author": "Dhruv-Sh-git",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145249,
-      "pr_title": "Migrate PodSpec.PreemptionPolicy to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145249",
-      "author": "vraj8902",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
       ]
     },
     {
@@ -620,14 +521,36 @@
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35785,
-      "pr_title": "feat: filter out distractors with shared meanings in TilesMode game",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35785",
-      "author": "Irwnda",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145284,
+      "pr_title": "Dv termination message policy",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145284",
+      "author": "Aaina26",
       "state": "open",
       "linked_issue_numbers": [
-        35743
+        145215
+      ]
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145290,
+      "pr_title": "Migrate PodSpec.HostnameOverride to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145290",
+      "author": "DJL1n",
+      "state": "open",
+      "linked_issue_numbers": [
+        145215
+      ]
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145298,
+      "pr_title": "api: migrate PodSpec.SchedulingGates to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145298",
+      "author": "rnjsxodyd90",
+      "state": "open",
+      "linked_issue_numbers": [
+        145215
       ]
     },
     {
@@ -752,14 +675,124 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1196,
-      "pr_title": "DOCK009: flag Dockerfile RUN chmod setuid/setgid (u+s/4755) (fixes #1070)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1196",
-      "author": "gabrialhooks2",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36072,
+      "pr_title": "content: add new cultural etiquette tip",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36072",
+      "author": "Sanjubhati1010",
       "state": "open",
       "linked_issue_numbers": [
-        1070
+        36065
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36074,
+      "pr_title": "Add new dialect entries for Kansai and Okinawa",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36074",
+      "author": "Bhuvanesh-2007",
+      "state": "open",
+      "linked_issue_numbers": [
+        36057
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36080,
+      "pr_title": "Fix mistakes in Japanese common phrases",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36080",
+      "author": "vandnaofficial2008-sudo",
+      "state": "open",
+      "linked_issue_numbers": [
+        36021
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36087,
+      "pr_title": "content: add new grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36087",
+      "author": "Himanshu-0FFicial",
+      "state": "open",
+      "linked_issue_numbers": [
+        35970
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36112,
+      "pr_title": "fix(vocab): correct \u4e0a\u3052\u308b definition to 'to lift,to raise'",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36112",
+      "author": "yose7f4",
+      "state": "open",
+      "linked_issue_numbers": [
+        36064
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36114,
+      "pr_title": "fix(audio): preserve click activation for speech synthesis in Firefox",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36114",
+      "author": "yose7f4",
+      "state": "open",
+      "linked_issue_numbers": [
+        36111
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36123,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36123",
+      "author": "liuwenliang-us",
+      "state": "open",
+      "linked_issue_numbers": [
+        36121
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36124,
+      "pr_title": "content: add new video game quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36124",
+      "author": "Himanshu-0FFicial",
+      "state": "open",
+      "linked_issue_numbers": [
+        36098
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36127,
+      "pr_title": "docs: add new community note line #35",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36127",
+      "author": "Himanshu-0FFicial",
+      "state": "open",
+      "linked_issue_numbers": [
+        36117
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36128,
+      "pr_title": "content: add new common mistake",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36128",
+      "author": "Himanshu-0FFicial",
+      "state": "open",
+      "linked_issue_numbers": [
+        36115
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36140,
+      "pr_title": "Add etiquette tips for queueing in Japan",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36140",
+      "author": "Guhan-10",
+      "state": "open",
+      "linked_issue_numbers": [
+        36138
       ]
     },
     {
@@ -1040,28 +1073,6 @@
       ]
     },
     {
-      "repo": "microsoft/vscode",
-      "pr_number": 354505,
-      "pr_title": "fix(git): restore Commit (Amend) for detached HEAD",
-      "pr_url": "https://github.com/microsoft/vscode/pull/354505",
-      "author": "lszomoru",
-      "state": "open",
-      "linked_issue_numbers": [
-        247936
-      ]
-    },
-    {
-      "repo": "microsoft/vscode",
-      "pr_number": 354542,
-      "pr_title": "Clarify TabInputWebview view type documentation",
-      "pr_url": "https://github.com/microsoft/vscode/pull/354542",
-      "author": "TharunBabu-05",
-      "state": "open",
-      "linked_issue_numbers": [
-        201884
-      ]
-    },
-    {
       "repo": "mlco2/codecarbon",
       "pr_number": 1461,
       "pr_title": "docs: update dashboard screenshot",
@@ -1214,6 +1225,17 @@
       "state": "open",
       "linked_issue_numbers": [
         122
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "pr_number": 103762,
+      "pr_title": "fix(types): parameter on AppType is used incorrectly",
+      "pr_url": "https://github.com/vercel/next.js/pull/103762",
+      "author": "AhmadBilalDSA",
+      "state": "open",
+      "linked_issue_numbers": [
+        42846
       ]
     }
   ]
