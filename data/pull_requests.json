@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T13:01:13.180261Z",
+  "generated_at": "2026-12-24T13:09:12.645582Z",
   "repos_tracked": 35,
-  "pr_count": 112,
+  "pr_count": 109,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -181,13 +181,13 @@
     },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 339,
-      "pr_title": "Export ranked recall matches as CSV",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/339",
-      "author": "VENKATESH7569",
+      "pr_number": 359,
+      "pr_title": "feat: add stats --by-tag (#322)",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/359",
+      "author": "umeshtharukaofficial",
       "state": "open",
       "linked_issue_numbers": [
-        321
+        322
       ]
     },
     {
@@ -287,6 +287,17 @@
       "state": "open",
       "linked_issue_numbers": [
         2909
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 71843,
+      "pr_title": "test(e2e): add failing test for screen reader caret past 500 chars",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71843",
+      "author": "rizwan-rizu",
+      "state": "open",
+      "linked_issue_numbers": [
+        70025
       ]
     },
     {
@@ -455,6 +466,28 @@
       ]
     },
     {
+      "repo": "golang/go",
+      "pr_number": 84331,
+      "pr_title": "cmd/go: support -C=off to ignore the current directory",
+      "pr_url": "https://github.com/golang/go/pull/84331",
+      "author": "shuhuNB515",
+      "state": "open",
+      "linked_issue_numbers": [
+        56868
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84332,
+      "pr_title": "go/build, cmd/go: ignore non-Go files with a _test name suffix",
+      "pr_url": "https://github.com/golang/go/pull/84332",
+      "author": "shuhuNB515",
+      "state": "open",
+      "linked_issue_numbers": [
+        52921
+      ]
+    },
+    {
       "repo": "kestra-io/kestra",
       "pr_number": 24088,
       "pr_title": "fix(core): run each MySQL purge batch in its own transaction",
@@ -463,61 +496,6 @@
       "state": "open",
       "linked_issue_numbers": [
         23889
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145254,
-      "pr_title": "Add API convention and verifier for selector nil/empty semantics",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145254",
-      "author": "dywongcloud",
-      "state": "open",
-      "linked_issue_numbers": [
-        25836
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145263,
-      "pr_title": "api: migrate PodSpec.ReadinessGates to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145263",
-      "author": "rnjsxodyd90",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145264,
-      "pr_title": "Migrate PodStatus.ObservedGeneration minimum to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145264",
-      "author": "uzairhameed",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145270,
-      "pr_title": "api: migrate PodSpec.RuntimeClassName to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145270",
-      "author": "rangeegnar",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145274,
-      "pr_title": "api: migrate PodSpec.ServiceAccountName to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145274",
-      "author": "YO-WHATS-UP2",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
       ]
     },
     {
@@ -554,91 +532,14 @@
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35988,
-      "pr_title": "fix(content): remove duplicate Japanese video game quote entries",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35988",
-      "author": "Torch4084",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145318,
+      "pr_title": "api: migrate PodSpec.DNSPolicy to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145318",
+      "author": "iluv7",
       "state": "open",
       "linked_issue_numbers": [
-        35976
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35992,
-      "pr_title": "fix(content): remove duplicate Japanese etiquette entries",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35992",
-      "author": "Torch4084",
-      "state": "open",
-      "linked_issue_numbers": [
-        35989
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 35993,
-      "pr_title": "content: add new japanese false friend",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/35993",
-      "author": "Torch4084",
-      "state": "open",
-      "linked_issue_numbers": [
-        35986
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36000,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36000",
-      "author": "akshaytheflash",
-      "state": "open",
-      "linked_issue_numbers": [
-        35897
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36006,
-      "pr_title": "Add saffron-dusk theme to community themes",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36006",
-      "author": "Shreya657",
-      "state": "open",
-      "linked_issue_numbers": [
-        36004
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36024,
-      "pr_title": "content: add new common mistake",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36024",
-      "author": "Gauravchaudhary76",
-      "state": "open",
-      "linked_issue_numbers": [
-        36021
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36033,
-      "pr_title": "add Autumn Maple theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36033",
-      "author": "Anubhav108-hub",
-      "state": "open",
-      "linked_issue_numbers": [
-        36027
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36042,
-      "pr_title": "feat: add auto-advance option on correct answers in non-blitz modes",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36042",
-      "author": "baror3",
-      "state": "open",
-      "linked_issue_numbers": [
-        24294
+        145215
       ]
     },
     {
@@ -796,14 +697,69 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1197,
-      "pr_title": "TF028: GCS bucket with uniform bucket-level access disabled (fixes #1167)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1197",
-      "author": "razihaid786",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36154,
+      "pr_title": "Add trivia question about Japan's highest mountain",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36154",
+      "author": "vandnaofficial2008-sudo",
       "state": "open",
       "linked_issue_numbers": [
-        1167
+        36152
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36155,
+      "pr_title": "Add new facts about Japan to json file",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36155",
+      "author": "vandnaofficial2008-sudo",
+      "state": "open",
+      "linked_issue_numbers": [
+        36147
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36167,
+      "pr_title": "fix(audio): preserve user-gesture TTS playback and harden AudioContext",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36167",
+      "author": "AtharvVhanalkar",
+      "state": "open",
+      "linked_issue_numbers": [
+        36102
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36169,
+      "pr_title": "content: add new regional dialect entry",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36169",
+      "author": "AtharvVhanalkar",
+      "state": "open",
+      "linked_issue_numbers": [
+        36165
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36170,
+      "pr_title": "content: add new japanese idiom",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36170",
+      "author": "AtharvVhanalkar",
+      "state": "open",
+      "linked_issue_numbers": [
+        36162
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36171,
+      "pr_title": "content: add new video game quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36171",
+      "author": "AtharvVhanalkar",
+      "state": "open",
+      "linked_issue_numbers": [
+        36160
       ]
     },
     {
@@ -1084,6 +1040,28 @@
       ]
     },
     {
+      "repo": "nodejs/node",
+      "pr_number": 68568,
+      "pr_title": "buffer: fix 32-bit truncation in copy past 2^32 bytes",
+      "pr_url": "https://github.com/nodejs/node/pull/68568",
+      "author": "61465",
+      "state": "open",
+      "linked_issue_numbers": [
+        55422
+      ]
+    },
+    {
+      "repo": "nodejs/node",
+      "pr_number": 68580,
+      "pr_title": "buffer: fix 32-bit truncation in copy past 2^32 bytes",
+      "pr_url": "https://github.com/nodejs/node/pull/68580",
+      "author": "61465",
+      "state": "open",
+      "linked_issue_numbers": [
+        55422
+      ]
+    },
+    {
       "repo": "sandstorm-io/sandstorm",
       "pr_number": 3782,
       "pr_title": "docs: align inbound SMTP port documentation with installer behavior",
@@ -1225,17 +1203,6 @@
       "state": "open",
       "linked_issue_numbers": [
         122
-      ]
-    },
-    {
-      "repo": "vercel/next.js",
-      "pr_number": 103762,
-      "pr_title": "fix(types): parameter on AppType is used incorrectly",
-      "pr_url": "https://github.com/vercel/next.js/pull/103762",
-      "author": "AhmadBilalDSA",
-      "state": "open",
-      "linked_issue_numbers": [
-        42846
       ]
     }
   ]
