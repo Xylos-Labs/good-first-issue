@@ -1,6 +1,8 @@
 import unittest
 from datetime import datetime, timedelta, timezone
+
 from gfi.freshness import check_freshness
+
 
 class FreshnessTests(unittest.TestCase):
     def test_seven_day_boundary(self):

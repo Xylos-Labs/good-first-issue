@@ -1,17 +1,18 @@
 """Tests for gfi.fetch helpers. Stdlib unittest, no network access."""
+
 import contextlib
 import io
 import os
-import tempfile
-from unittest import mock
-from unittest.mock import patch
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from gfi import fetch  # noqa: E402
+from gfi import fetch
 
 
 def sample_issue(**overrides):
@@ -67,7 +68,9 @@ class TestBuildHeaders(unittest.TestCase):
 
 class TestNormalizeIssue(unittest.TestCase):
     def test_normal_case(self):
-        issue = fetch.normalize_issue(sample_issue(), "owner/a", "Python", 123, ["good first issue"])
+        issue = fetch.normalize_issue(
+            sample_issue(), "owner/a", "Python", 123, ["good first issue"]
+        )
         self.assertEqual(
             issue,
             {
@@ -136,7 +139,9 @@ class TestIssueRefs(unittest.TestCase):
         )
 
     def test_link_pr_to_issue_via_body(self):
-        issues = [fetch.normalize_issue(sample_issue(), "owner/a", "Python", 1, ["good first issue"])]
+        issues = [
+            fetch.normalize_issue(sample_issue(), "owner/a", "Python", 1, ["good first issue"])
+        ]
         prs = [fetch.normalize_pr(sample_pr(), "owner/a")]
         linked = fetch.link_prs_to_issues(issues, prs, {7: "Fixes #42"})
         self.assertEqual(len(linked), 1)
@@ -144,22 +149,30 @@ class TestIssueRefs(unittest.TestCase):
         self.assertEqual(issues[0]["linked_prs"], [7])
 
     def test_link_pr_to_issue_via_title(self):
-        issues = [fetch.normalize_issue(sample_issue(), "owner/a", "Python", 1, ["good first issue"])]
+        issues = [
+            fetch.normalize_issue(sample_issue(), "owner/a", "Python", 1, ["good first issue"])
+        ]
         prs = [fetch.normalize_pr(sample_pr(title="Fix #42 for real", body=""), "owner/a")]
         linked = fetch.link_prs_to_issues(issues, prs, {7: ""})
         self.assertEqual(linked[0]["linked_issue_numbers"], [42])
         self.assertEqual(issues[0]["linked_prs"], [7])
 
     def test_pr_without_tracked_ref_is_not_linked(self):
-        issues = [fetch.normalize_issue(sample_issue(), "owner/a", "Python", 1, ["good first issue"])]
+        issues = [
+            fetch.normalize_issue(sample_issue(), "owner/a", "Python", 1, ["good first issue"])
+        ]
         prs = [fetch.normalize_pr(sample_pr(body="Fixes #999"), "owner/a")]
         linked = fetch.link_prs_to_issues(issues, prs, {7: "Fixes #999"})
         self.assertEqual(linked, [])
         self.assertEqual(issues[0]["linked_prs"], [])
 
     def test_pr_linking_multiple_issues(self):
-        issue_a = fetch.normalize_issue(sample_issue(), "owner/a", "Python", 1, ["good first issue"])
-        issue_b = fetch.normalize_issue(sample_issue(number=43), "owner/a", "Python", 1, ["help wanted"])
+        issue_a = fetch.normalize_issue(
+            sample_issue(), "owner/a", "Python", 1, ["good first issue"]
+        )
+        issue_b = fetch.normalize_issue(
+            sample_issue(number=43), "owner/a", "Python", 1, ["help wanted"]
+        )
         prs = [fetch.normalize_pr(sample_pr(body="Closes #42 and #43"), "owner/a")]
         linked = fetch.link_prs_to_issues([issue_a, issue_b], prs, {7: "Closes #42 and #43"})
         self.assertEqual(linked[0]["linked_issue_numbers"], [42, 43])
@@ -171,7 +184,11 @@ class TestLinkPrsToIssues(unittest.TestCase):
     """Direct tests for the PR-linking rules in issue #16."""
 
     def test_fixes_123_in_body_links_issue_123(self):
-        issues = [fetch.normalize_issue(sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"])]
+        issues = [
+            fetch.normalize_issue(
+                sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"]
+            )
+        ]
         prs = [fetch.normalize_pr(sample_pr(body="Fixes #123"), "owner/a")]
         linked = fetch.link_prs_to_issues(issues, prs, {7: "Fixes #123"})
         self.assertEqual(len(linked), 1)
@@ -179,7 +196,11 @@ class TestLinkPrsToIssues(unittest.TestCase):
         self.assertEqual(issues[0]["linked_prs"], [7])
 
     def test_untracked_ref_ignored_alongside_tracked_ref(self):
-        issues = [fetch.normalize_issue(sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"])]
+        issues = [
+            fetch.normalize_issue(
+                sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"]
+            )
+        ]
         prs = [fetch.normalize_pr(sample_pr(body="Fixes #123 and #999"), "owner/a")]
         linked = fetch.link_prs_to_issues(issues, prs, {7: "Fixes #123 and #999"})
         self.assertEqual(len(linked), 1)
@@ -187,8 +208,12 @@ class TestLinkPrsToIssues(unittest.TestCase):
         self.assertEqual(issues[0]["linked_prs"], [7])
 
     def test_pr_linking_two_tracked_issues_lists_both(self):
-        issue_a = fetch.normalize_issue(sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"])
-        issue_b = fetch.normalize_issue(sample_issue(number=124), "owner/a", "Python", 1, ["help wanted"])
+        issue_a = fetch.normalize_issue(
+            sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"]
+        )
+        issue_b = fetch.normalize_issue(
+            sample_issue(number=124), "owner/a", "Python", 1, ["help wanted"]
+        )
         prs = [fetch.normalize_pr(sample_pr(body="Fixes #123, closes #124"), "owner/a")]
         linked = fetch.link_prs_to_issues([issue_a, issue_b], prs, {7: "Fixes #123, closes #124"})
         self.assertEqual(len(linked), 1)
@@ -197,16 +222,28 @@ class TestLinkPrsToIssues(unittest.TestCase):
         self.assertEqual(issue_b["linked_prs"], [7])
 
     def test_same_issue_mentioned_twice_links_once(self):
-        issues = [fetch.normalize_issue(sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"])]
-        prs = [fetch.normalize_pr(sample_pr(title="Fix #123", body="Fixes #123, see also #123"), "owner/a")]
+        issues = [
+            fetch.normalize_issue(
+                sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"]
+            )
+        ]
+        prs = [
+            fetch.normalize_pr(
+                sample_pr(title="Fix #123", body="Fixes #123, see also #123"), "owner/a"
+            )
+        ]
         linked = fetch.link_prs_to_issues(issues, prs, {7: "Fixes #123, see also #123"})
         self.assertEqual(len(linked), 1)
         self.assertEqual(linked[0]["linked_issue_numbers"], [123])
         self.assertEqual(issues[0]["linked_prs"], [7])
 
     def test_linked_prs_filled_for_every_pr_linking_the_issue(self):
-        issue_linked = fetch.normalize_issue(sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"])
-        issue_unlinked = fetch.normalize_issue(sample_issue(number=124), "owner/a", "Python", 1, ["help wanted"])
+        issue_linked = fetch.normalize_issue(
+            sample_issue(number=123), "owner/a", "Python", 1, ["good first issue"]
+        )
+        issue_unlinked = fetch.normalize_issue(
+            sample_issue(number=124), "owner/a", "Python", 1, ["help wanted"]
+        )
         prs = [
             fetch.normalize_pr(sample_pr(number=7, body="Fixes #123"), "owner/a"),
             fetch.normalize_pr(sample_pr(number=8, body="Closes #123"), "owner/a"),
@@ -254,9 +291,7 @@ class TestRepoTable(unittest.TestCase):
         meta = {}
         counts = {"owner/c": 2, "owner/a": 2, "owner/b": 5}
         rows = fetch.build_repo_rows(repos, meta, counts, {})
-        self.assertEqual(
-            [r["repo"] for r in rows], ["owner/b", "owner/c", "owner/a"]
-        )
+        self.assertEqual([r["repo"] for r in rows], ["owner/b", "owner/c", "owner/a"])
 
     def test_build_rows_does_not_change_input_order(self):
         repos = ["owner/b", "owner/a"]
@@ -276,17 +311,28 @@ class TestRepoTable(unittest.TestCase):
             }
         ]
         table = fetch.render_repo_table(rows)
-        self.assertIn("| Repository | Language | Stars | Open issues | Open linked PRs | Last updated |", table)
+        self.assertIn(
+            "| Repository | Language | Stars | Open issues | Open linked PRs | Last updated |",
+            table,
+        )
         self.assertIn("[owner/a](https://github.com/owner/a)", table)
         self.assertIn("| Python | 10 | [2](https://github.com/owner/a/issues?q=x) | 1 |", table)
 
     def test_last_updated_uses_existing_metadata_and_handles_missing_dates(self):
         repos = ["owner/a", "owner/b"]
         meta = {}
-        with patch.object(fetch, "api_get", side_effect=[
-            {"language": "Python", "pushed_at": "2026-12-04T10:30:00Z"}, [], [],
-            {"language": "Go", "pushed_at": None}, [], [],
-        ]) as api:
+        with patch.object(
+            fetch,
+            "api_get",
+            side_effect=[
+                {"language": "Python", "pushed_at": "2026-12-04T10:30:00Z"},
+                [],
+                [],
+                {"language": "Go", "pushed_at": None},
+                [],
+                [],
+            ],
+        ) as api:
             for repo in repos:
                 meta[repo] = {}
                 fetch.fetch_repo_issues(repo, None, metadata_out=meta[repo])
@@ -321,7 +367,9 @@ class TestRepoTable(unittest.TestCase):
         self.assertLess(table.index("[10]("), table.index("[2]("))
 
     def test_update_readme_table(self):
-        readme = "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        readme = (
+            "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        )
         updated = fetch.update_readme_table(readme, "| new | table |")
         self.assertIn("| new | table |", updated)
         self.assertNotIn("old table", updated)
@@ -337,9 +385,30 @@ class TestRepoTable(unittest.TestCase):
 class TestByLanguage(unittest.TestCase):
     def test_groups_repos_and_sums_issues(self):
         rows = [
-            {"repo": "owner/py-a", "language": "Python", "count": 3, "stars": 1, "pr_count": 0, "url": "u"},
-            {"repo": "owner/py-b", "language": "Python", "count": 2, "stars": 1, "pr_count": 0, "url": "u"},
-            {"repo": "owner/go-a", "language": "Go", "count": 4, "stars": 1, "pr_count": 0, "url": "u"},
+            {
+                "repo": "owner/py-a",
+                "language": "Python",
+                "count": 3,
+                "stars": 1,
+                "pr_count": 0,
+                "url": "u",
+            },
+            {
+                "repo": "owner/py-b",
+                "language": "Python",
+                "count": 2,
+                "stars": 1,
+                "pr_count": 0,
+                "url": "u",
+            },
+            {
+                "repo": "owner/go-a",
+                "language": "Go",
+                "count": 4,
+                "stars": 1,
+                "pr_count": 0,
+                "url": "u",
+            },
         ]
         self.assertEqual(
             fetch.build_by_language(rows),
@@ -351,9 +420,30 @@ class TestByLanguage(unittest.TestCase):
 
     def test_ordered_by_issues_desc_then_name_asc(self):
         rows = [
-            {"repo": "owner/a", "language": "Rust", "count": 3, "stars": 0, "pr_count": 0, "url": "u"},
-            {"repo": "owner/b", "language": "Go", "count": 3, "stars": 0, "pr_count": 0, "url": "u"},
-            {"repo": "owner/c", "language": "Python", "count": 10, "stars": 0, "pr_count": 0, "url": "u"},
+            {
+                "repo": "owner/a",
+                "language": "Rust",
+                "count": 3,
+                "stars": 0,
+                "pr_count": 0,
+                "url": "u",
+            },
+            {
+                "repo": "owner/b",
+                "language": "Go",
+                "count": 3,
+                "stars": 0,
+                "pr_count": 0,
+                "url": "u",
+            },
+            {
+                "repo": "owner/c",
+                "language": "Python",
+                "count": 10,
+                "stars": 0,
+                "pr_count": 0,
+                "url": "u",
+            },
         ]
         self.assertEqual(
             list(fetch.build_by_language(rows)),
@@ -372,7 +462,14 @@ class TestByLanguage(unittest.TestCase):
 
     def test_zero_issue_repos_still_count(self):
         rows = [
-            {"repo": "owner/a", "language": "Python", "count": 0, "stars": 0, "pr_count": 0, "url": "u"},
+            {
+                "repo": "owner/a",
+                "language": "Python",
+                "count": 0,
+                "stars": 0,
+                "pr_count": 0,
+                "url": "u",
+            },
         ]
         self.assertEqual(
             fetch.build_by_language(rows),
@@ -397,9 +494,7 @@ class TestMainByLanguage(unittest.TestCase):
             issues_file = root / "issues.json"
             prs_file = root / "pull_requests.json"
             readme_file = root / "README.md"
-            readme_file.write_text(
-                "# Title\n\n<!-- BEGIN REPOS -->\n\nold\n\n<!-- END REPOS -->\n"
-            )
+            readme_file.write_text("# Title\n\n<!-- BEGIN REPOS -->\n\nold\n\n<!-- END REPOS -->\n")
             with (
                 patch.object(fetch, "REPOS_FILE", repos_file),
                 patch.object(fetch, "ISSUES_FILE", issues_file),
@@ -444,6 +539,8 @@ class TestMainByLanguage(unittest.TestCase):
             self.assertIn("| Python | 5 | [1](", table)
             self.assertIn("| Go | 7 | [3](", table)
             self.assertIn("| - | 0 | [0](", table)
+
+
 class TestLastRefreshed(unittest.TestCase):
     def test_format_last_refreshed_iso_with_z(self):
         self.assertEqual(
@@ -464,7 +561,9 @@ class TestLastRefreshed(unittest.TestCase):
         )
 
     def test_update_readme_table_writes_line_under_table(self):
-        readme = "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        readme = (
+            "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        )
         updated = fetch.update_readme_table(
             readme, "| new | table |", "2026-12-04T03:25:00.123456Z"
         )
@@ -483,7 +582,9 @@ class TestLastRefreshed(unittest.TestCase):
         )
 
     def test_update_readme_table_replaces_old_line_on_rerun(self):
-        readme = "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        readme = (
+            "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        )
         first = fetch.update_readme_table(readme, "| new | table |", "2026-12-04T03:25:00Z")
         second = fetch.update_readme_table(first, "| new | table |", "2026-12-05T06:56:32Z")
         self.assertIn("Last refreshed: 2026-12-05 06:56 UTC", second)
@@ -495,7 +596,6 @@ class TestLastRefreshed(unittest.TestCase):
         updated = fetch.update_readme_table(readme, "| new | table |")
         self.assertIn("| new | table |", updated)
         self.assertNotIn("Last refreshed:", updated)
-
 
     def test_update_readme_table_missing_begin_marker_only(self):
         readme = "# Title\n\n<!-- END REPOS -->\n"
@@ -520,7 +620,9 @@ class TestLastRefreshed(unittest.TestCase):
         self.assertLess(updated.index("| new | table |"), end)
 
     def test_update_readme_table_twice_renders_table_once(self):
-        readme = "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        readme = (
+            "# Title\n\n<!-- BEGIN REPOS -->\n\nold table\n\n<!-- END REPOS -->\n\nMore text.\n"
+        )
         table = fetch.render_repo_table(
             [
                 {
@@ -586,9 +688,9 @@ class TestLastRefreshed(unittest.TestCase):
         updated = fetch.update_readme_table(readme, fetch.render_repo_table(rows))
         self.assertIn("| [owner/a](https://github.com/owner/a) | Python | 5 |", updated)
         self.assertIn("| [owner/b](https://github.com/owner/b) | - | 0 |", updated)
-        self.assertLess(
-            updated.index("[owner/a]"), updated.index("[owner/b]")
-        )
+        self.assertLess(updated.index("[owner/a]"), updated.index("[owner/b]"))
+
+
 class TestRepoHealthCheck(unittest.TestCase):
     def test_archived_and_renamed_repo(self):
         fake_meta = {
@@ -643,5 +745,7 @@ class TestRepoHealthCheck(unittest.TestCase):
         with mock.patch.object(fetch, "api_get", side_effect=[fake_meta, [], []]):
             fetch.fetch_repo_issues("owner/repo", None, notes_out=notes)
         self.assertEqual(notes, [])
+
+
 if __name__ == "__main__":
     unittest.main()

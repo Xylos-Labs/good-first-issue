@@ -24,7 +24,9 @@ class TestManualPRLinks(unittest.TestCase):
                 }
             }
         }
-        with patch.object(fetch.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(result).encode())) as open_url:
+        with patch.object(
+            fetch.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(result).encode())
+        ) as open_url:
             manual_links = fetch.fetch_manual_pr_links(repo, prs, "test")
 
         open_url.assert_called_once()
@@ -44,6 +46,8 @@ class TestManualPRLinks(unittest.TestCase):
     def test_graphql_errors_are_reported(self):
         prs = [fetch.normalize_pr({"number": 7}, "owner/repo")]
         response = io.BytesIO(b'{"errors": [{"message": "API unavailable"}]}')
-        with patch.object(fetch.urllib.request, "urlopen", return_value=response):
-            with self.assertRaisesRegex(ValueError, "did not return manual PR links"):
-                fetch.fetch_manual_pr_links("owner/repo", prs, "test")
+        with (
+            patch.object(fetch.urllib.request, "urlopen", return_value=response),
+            self.assertRaisesRegex(ValueError, "did not return manual PR links"),
+        ):
+            fetch.fetch_manual_pr_links("owner/repo", prs, "test")
