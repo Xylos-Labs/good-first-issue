@@ -1,4 +1,5 @@
 """Reject generated issue data older than seven days."""
+
 import json
 import sys
 from datetime import datetime, timedelta, timezone

@@ -36,10 +36,22 @@ class DropStalePrsTest(unittest.TestCase):
 class FetchRepoPrsTest(unittest.TestCase):
     def test_non_open_prs_from_the_api_are_skipped(self):
         raw = [
-            {"number": 1, "title": "Open", "html_url": "u1", "state": "open",
-             "user": {"login": "someone", "type": "User"}, "body": "Fixes #7"},
-            {"number": 2, "title": "Merged", "html_url": "u2", "state": "closed",
-             "user": {"login": "someone", "type": "User"}, "body": ""},
+            {
+                "number": 1,
+                "title": "Open",
+                "html_url": "u1",
+                "state": "open",
+                "user": {"login": "someone", "type": "User"},
+                "body": "Fixes #7",
+            },
+            {
+                "number": 2,
+                "title": "Merged",
+                "html_url": "u2",
+                "state": "closed",
+                "user": {"login": "someone", "type": "User"},
+                "body": "",
+            },
         ]
         with patch.object(fetch, "api_get", return_value=raw):
             prs, bodies, error = fetch.fetch_repo_prs("owner/repo", None)

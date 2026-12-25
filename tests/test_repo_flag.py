@@ -1,4 +1,5 @@
 """Tests for the --repo flag of gfi.fetch. Stdlib unittest, no network."""
+
 import contextlib
 import io
 import json
@@ -41,11 +42,7 @@ def make_pr(repo, pr_number, linked_body=""):
 
 def make_readme(rows):
     table = fetch.render_repo_table(rows)
-    return (
-        "# Title\n\n<!-- BEGIN REPOS -->\n\n"
-        + table
-        + "\n\n<!-- END REPOS -->\n\nMore text.\n"
-    )
+    return "# Title\n\n<!-- BEGIN REPOS -->\n\n" + table + "\n\n<!-- END REPOS -->\n\nMore text.\n"
 
 
 def row_for(repo, language, stars, count, pr_count):
@@ -150,16 +147,12 @@ class RepoFlagTests(unittest.TestCase):
     def test_single_repo_replaces_only_that_repo(self):
         issues_map = {"owner/a": ([self.new_issue_a], "Python", 99, "")}
         prs_map = {"owner/a": ([self.new_pr_a], {7: "Fixes #10"}, "")}
-        self.assertEqual(
-            self.run_main(["--repo", "owner/a"], issues_map, prs_map), 0
-        )
+        self.assertEqual(self.run_main(["--repo", "owner/a"], issues_map, prs_map), 0)
         data = json.loads(self.issues_file.read_text())
         self.assertEqual(data["repos_tracked"], 2)
         self.assertEqual(data["issue_count"], 2)
         self.assertEqual(data["repos_failed"], ["owner/c"])
-        self.assertEqual(
-            data["repo_failure_reasons"], {"owner/c": "HTTP 404 on repo metadata"}
-        )
+        self.assertEqual(data["repo_failure_reasons"], {"owner/c": "HTTP 404 on repo metadata"})
         self.assertEqual(data["repo_notes"], {"owner/b": ["archived"]})
         by_repo = {issue["repo"]: issue for issue in data["issues"]}
         self.assertEqual(by_repo["owner/b"], self.old_issue_b)
@@ -168,9 +161,7 @@ class RepoFlagTests(unittest.TestCase):
         self.assertEqual(pr_data["pr_count"], 2)
         by_repo_pr = {pr["repo"]: pr for pr in pr_data["pull_requests"]}
         self.assertEqual(by_repo_pr["owner/b"], self.old_pr_b)
-        self.assertEqual(
-            by_repo_pr["owner/a"]["linked_issue_numbers"], [10]
-        )
+        self.assertEqual(by_repo_pr["owner/a"]["linked_issue_numbers"], [10])
         new_readme = self.readme_file.read_text()
         old_row_b = fetch.render_repo_row(row_for("owner/b", "Go", 7, 1, 0))
         self.assertIn(old_row_b, new_readme)
@@ -204,15 +195,11 @@ class RepoFlagTests(unittest.TestCase):
             contextlib.redirect_stdout(io.StringIO()),
             contextlib.redirect_stderr(io.StringIO()),
         ):
-            self.assertEqual(
-                fetch.main(["--repo", "owner/a", "--repo", "owner/b"]), 0
-            )
+            self.assertEqual(fetch.main(["--repo", "owner/a", "--repo", "owner/b"]), 0)
         fetched = [c.args[0] for c in mock_issues.call_args_list]
         self.assertEqual(fetched, ["owner/a", "owner/b"])
         data = json.loads(self.issues_file.read_text())
-        self.assertEqual(
-            {issue["number"] for issue in data["issues"]}, {10, 20}
-        )
+        self.assertEqual({issue["number"] for issue in data["issues"]}, {10, 20})
 
     def test_multiple_names_after_one_flag(self):
         issues_map = {
@@ -270,9 +257,7 @@ class RepoFlagTests(unittest.TestCase):
         issues_map = {"owner/a": ([self.new_issue_a], "Python", 99, "")}
         self.assertEqual(self.run_main(["--repo", "Owner/A"], issues_map), 0)
         data = json.loads(self.issues_file.read_text())
-        self.assertEqual(
-            {issue["number"] for issue in data["issues"]}, {2, 10}
-        )
+        self.assertEqual({issue["number"] for issue in data["issues"]}, {2, 10})
 
     def test_failed_refresh_keeps_old_entries(self):
         issues_map = {"owner/a": ([], None, 0, "HTTP 404 on repo metadata")}
@@ -282,9 +267,7 @@ class RepoFlagTests(unittest.TestCase):
         self.assertEqual(by_repo["owner/a"], self.old_issue_a)
         self.assertEqual(by_repo["owner/b"], self.old_issue_b)
         self.assertEqual(data["repos_failed"], ["owner/c", "owner/a"])
-        self.assertEqual(
-            data["repo_failure_reasons"]["owner/a"], "HTTP 404 on repo metadata"
-        )
+        self.assertEqual(data["repo_failure_reasons"]["owner/a"], "HTTP 404 on repo metadata")
         self.assertEqual(self.readme_file.read_text(), self.old_readme)
 
     def test_dry_run_with_repo_writes_nothing(self):
@@ -294,9 +277,7 @@ class RepoFlagTests(unittest.TestCase):
             self.prs_file.read_text(),
             self.readme_file.read_text(),
         )
-        self.assertEqual(
-            self.run_main(["--dry-run", "--repo", "owner/a"], issues_map), 0
-        )
+        self.assertEqual(self.run_main(["--dry-run", "--repo", "owner/a"], issues_map), 0)
         after = (
             self.issues_file.read_text(),
             self.prs_file.read_text(),
@@ -330,15 +311,9 @@ class UpdateReadmeRowsTests(unittest.TestCase):
             [row_for("owner/a", "Python", 99, 3, 2)],
             ["owner/a", "owner/b"],
         )
-        self.assertIn(
-            fetch.render_repo_row(row_for("owner/a", "Python", 99, 3, 2)), updated
-        )
-        self.assertIn(
-            fetch.render_repo_row(row_for("owner/b", "Go", 7, 1, 0)), updated
-        )
-        self.assertNotIn(
-            fetch.render_repo_row(row_for("owner/a", "Python", 5, 1, 1)), updated
-        )
+        self.assertIn(fetch.render_repo_row(row_for("owner/a", "Python", 99, 3, 2)), updated)
+        self.assertIn(fetch.render_repo_row(row_for("owner/b", "Go", 7, 1, 0)), updated)
+        self.assertNotIn(fetch.render_repo_row(row_for("owner/a", "Python", 5, 1, 1)), updated)
 
     def test_inserts_missing_row_in_repo_order(self):
         readme = make_readme([row_for("owner/a", "Python", 5, 1, 1)])
@@ -355,9 +330,7 @@ class UpdateReadmeRowsTests(unittest.TestCase):
     def test_missing_markers_returns_text_unchanged(self):
         readme = "# Title\n\nNo markers here.\n"
         self.assertEqual(
-            fetch.update_readme_rows(
-                readme, [row_for("owner/a", "Python", 1, 1, 0)], ["owner/a"]
-            ),
+            fetch.update_readme_rows(readme, [row_for("owner/a", "Python", 1, 1, 0)], ["owner/a"]),
             readme,
         )
 

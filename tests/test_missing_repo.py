@@ -38,9 +38,7 @@ class MissingRepoTests(unittest.TestCase):
                 self.assertEqual(fetch.main([]), 0)
                 self.assertIn("gone/repo returned 404", err.getvalue())
                 self.assertIn("renamed or deleted", err.getvalue())
-                self.assertTrue(
-                    any("/healthy/repo" in c.args[0] for c in api.call_args_list)
-                )
+                self.assertTrue(any("/healthy/repo" in c.args[0] for c in api.call_args_list))
             data = json.loads(issues.read_text())
             self.assertEqual(data["repos_failed"], ["gone/repo"])
             self.assertIn("404", data["repo_failure_reasons"]["gone/repo"])
