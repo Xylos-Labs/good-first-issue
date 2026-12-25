@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-24T13:09:12.645582Z",
+  "generated_at": "2026-12-25T12:59:47.060184Z",
   "repos_tracked": 35,
-  "pr_count": 109,
+  "pr_count": 110,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -104,13 +104,24 @@
     },
     {
       "repo": "PicadoLabs/build-with-ai",
-      "pr_number": 304,
-      "pr_title": "feat(export): sync AGENTS.md and add optional SKILL.md",
-      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/304",
-      "author": "Pybsama",
+      "pr_number": 306,
+      "pr_title": "ci(security): pin GitHub Actions to full commit SHAs",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/306",
+      "author": "Sanjaykj23",
       "state": "open",
       "linked_issue_numbers": [
-        296
+        294
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 310,
+      "pr_title": "docs(license): remove MIT text so LICENSE is detected as Apache-2.0",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/310",
+      "author": "Riyanshverma",
+      "state": "open",
+      "linked_issue_numbers": [
+        290
       ]
     },
     {
@@ -181,13 +192,46 @@
     },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 359,
-      "pr_title": "feat: add stats --by-tag (#322)",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/359",
-      "author": "umeshtharukaofficial",
+      "pr_number": 372,
+      "pr_title": "feat(cli): add edit --session to move a note to another session (#172)",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/372",
+      "author": "shaktipy",
       "state": "open",
       "linked_issue_numbers": [
-        322
+        172
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 392,
+      "pr_title": "Add workspace list --json",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/392",
+      "author": "jay23606",
+      "state": "open",
+      "linked_issue_numbers": [
+        374
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 414,
+      "pr_title": "feat(cli): export note text with --format txt",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/414",
+      "author": "Pybsama",
+      "state": "open",
+      "linked_issue_numbers": [
+        377
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 415,
+      "pr_title": "feat(cli): page ranked recall matches with --offset",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/415",
+      "author": "Pybsama",
+      "state": "open",
+      "linked_issue_numbers": [
+        407
       ]
     },
     {
@@ -276,6 +320,18 @@
       "state": "open",
       "linked_issue_numbers": [
         2573
+      ]
+    },
+    {
+      "repo": "aden-hive/hive",
+      "pr_number": 7588,
+      "pr_title": "docs: clarify running the first task in the dashboard",
+      "pr_url": "https://github.com/aden-hive/hive/pull/7588",
+      "author": "chiragdhunna",
+      "state": "open",
+      "linked_issue_numbers": [
+        5411,
+        5902
       ]
     },
     {
@@ -488,47 +544,14 @@
       ]
     },
     {
-      "repo": "kestra-io/kestra",
-      "pr_number": 24088,
-      "pr_title": "fix(core): run each MySQL purge batch in its own transaction",
-      "pr_url": "https://github.com/kestra-io/kestra/pull/24088",
-      "author": "pratikadamas",
+      "repo": "keephq/keep",
+      "pr_number": 7070,
+      "pr_title": "feat(alerts): support bulk self-assignment of selected alerts",
+      "pr_url": "https://github.com/keephq/keep/pull/7070",
+      "author": "chiragdhunna",
       "state": "open",
       "linked_issue_numbers": [
-        23889
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145284,
-      "pr_title": "Dv termination message policy",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145284",
-      "author": "Aaina26",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145290,
-      "pr_title": "Migrate PodSpec.HostnameOverride to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145290",
-      "author": "DJL1n",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145298,
-      "pr_title": "api: migrate PodSpec.SchedulingGates to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145298",
-      "author": "rnjsxodyd90",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
+        1495
       ]
     },
     {
@@ -543,36 +566,14 @@
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36045,
-      "pr_title": "content: add new grammar point (#36036)",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36045",
-      "author": "bimapopo345",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145348,
+      "pr_title": "api: migrate Container.ImagePullPolicy to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145348",
+      "author": "iluv7",
       "state": "open",
       "linked_issue_numbers": [
-        36036
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36047,
-      "pr_title": "content: add new trivia question (#36034)",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36047",
-      "author": "bimapopo345",
-      "state": "open",
-      "linked_issue_numbers": [
-        36034
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36051,
-      "pr_title": "content: add new trivia question",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36051",
-      "author": "bimapopo345",
-      "state": "open",
-      "linked_issue_numbers": [
-        36009
+        145215
       ]
     },
     {
@@ -753,35 +754,46 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36171,
-      "pr_title": "content: add new video game quote",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36171",
-      "author": "AtharvVhanalkar",
+      "pr_number": 36251,
+      "pr_title": "content: add new japanese proverb",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36251",
+      "author": "EzRudeus",
       "state": "open",
       "linked_issue_numbers": [
-        36160
+        36232
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1198,
-      "pr_title": "DOCK014: Dockerfile ADD of a remote URL with no checksum verification (fixes #1177)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1198",
-      "author": "razihaid786",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36252,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36252",
+      "author": "EzRudeus",
       "state": "open",
       "linked_issue_numbers": [
-        1177
+        36230
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1200,
-      "pr_title": "feat: add TF031 \u2014 ECR scan-on-push disabled (fixes #1170)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1200",
-      "author": "lthompson26",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36253,
+      "pr_title": "content: add new grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36253",
+      "author": "EzRudeus",
       "state": "open",
       "linked_issue_numbers": [
-        1170
+        36209
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36284,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36284",
+      "author": "sayedrisat",
+      "state": "open",
+      "linked_issue_numbers": [
+        36260
       ]
     },
     {
@@ -1029,6 +1041,28 @@
       ]
     },
     {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1274,
+      "pr_title": "feat: add GQL003 rule for C# GraphQL introspection (#1189)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1274",
+      "author": "saurabhbhoir456",
+      "state": "open",
+      "linked_issue_numbers": [
+        1189
+      ]
+    },
+    {
+      "repo": "microsoft/vscode",
+      "pr_number": 354793,
+      "pr_title": "Fix HTML formatting with whitespace between script comments",
+      "pr_url": "https://github.com/microsoft/vscode/pull/354793",
+      "author": "Kjubikstronk",
+      "state": "open",
+      "linked_issue_numbers": [
+        213628
+      ]
+    },
+    {
       "repo": "mlco2/codecarbon",
       "pr_number": 1461,
       "pr_title": "docs: update dashboard screenshot",
@@ -1037,28 +1071,6 @@
       "state": "open",
       "linked_issue_numbers": [
         1423
-      ]
-    },
-    {
-      "repo": "nodejs/node",
-      "pr_number": 68568,
-      "pr_title": "buffer: fix 32-bit truncation in copy past 2^32 bytes",
-      "pr_url": "https://github.com/nodejs/node/pull/68568",
-      "author": "61465",
-      "state": "open",
-      "linked_issue_numbers": [
-        55422
-      ]
-    },
-    {
-      "repo": "nodejs/node",
-      "pr_number": 68580,
-      "pr_title": "buffer: fix 32-bit truncation in copy past 2^32 bytes",
-      "pr_url": "https://github.com/nodejs/node/pull/68580",
-      "author": "61465",
-      "state": "open",
-      "linked_issue_numbers": [
-        55422
       ]
     },
     {
