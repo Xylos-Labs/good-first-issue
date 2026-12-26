@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-25T12:59:47.060184Z",
+  "generated_at": "2026-12-26T12:20:54.792752Z",
   "repos_tracked": 35,
-  "pr_count": 110,
+  "pr_count": 111,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -115,13 +115,57 @@
     },
     {
       "repo": "PicadoLabs/build-with-ai",
-      "pr_number": 310,
-      "pr_title": "docs(license): remove MIT text so LICENSE is detected as Apache-2.0",
-      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/310",
+      "pr_number": 323,
+      "pr_title": "test(benchmark): compare decision retention and slop markers across workflows",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/323",
+      "author": "MAfshaan17",
+      "state": "open",
+      "linked_issue_numbers": [
+        318
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 336,
+      "pr_title": "test(export): cover dry run and overwrite protection",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/336",
+      "author": "blazze-dev",
+      "state": "open",
+      "linked_issue_numbers": [
+        316
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 338,
+      "pr_title": "refactor(cli): move command handlers into lib modules",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/338",
       "author": "Riyanshverma",
       "state": "open",
       "linked_issue_numbers": [
-        290
+        317
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 339,
+      "pr_title": "test(export): cover dry run and overwrite protection in every mode",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/339",
+      "author": "Riyanshverma",
+      "state": "open",
+      "linked_issue_numbers": [
+        316
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 340,
+      "pr_title": "fix(state): keep recovery warnings out of --json output",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/340",
+      "author": "Riyanshverma",
+      "state": "open",
+      "linked_issue_numbers": [
+        312
       ]
     },
     {
@@ -203,35 +247,24 @@
     },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 392,
-      "pr_title": "Add workspace list --json",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/392",
-      "author": "jay23606",
+      "pr_number": 448,
+      "pr_title": "feat(cli): add --limit to conflicts command",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/448",
+      "author": "maheshgouda05",
       "state": "open",
       "linked_issue_numbers": [
-        374
+        430
       ]
     },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 414,
-      "pr_title": "feat(cli): export note text with --format txt",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/414",
-      "author": "Pybsama",
+      "pr_number": 449,
+      "pr_title": "feat(cli): filter similar notes by session",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/449",
+      "author": "neilmorse",
       "state": "open",
       "linked_issue_numbers": [
-        377
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 415,
-      "pr_title": "feat(cli): page ranked recall matches with --offset",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/415",
-      "author": "Pybsama",
-      "state": "open",
-      "linked_issue_numbers": [
-        407
+        402
       ]
     },
     {
@@ -254,6 +287,28 @@
       "state": "open",
       "linked_issue_numbers": [
         14
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 41,
+      "pr_title": "Generate Bash and Zsh completions from the CLI parser",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/41",
+      "author": "jeremyjpj0916",
+      "state": "open",
+      "linked_issue_numbers": [
+        28
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 42,
+      "pr_title": "feat(cost): add table format for cost summaries",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/42",
+      "author": "senarais",
+      "state": "open",
+      "linked_issue_numbers": [
+        21
       ]
     },
     {
@@ -555,14 +610,14 @@
       ]
     },
     {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145318,
-      "pr_title": "api: migrate PodSpec.DNSPolicy to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145318",
-      "author": "iluv7",
+      "repo": "kstonekuan/tambourine-voice",
+      "pr_number": 334,
+      "pr_title": "Feat: add a warehouse receiving dictation example",
+      "pr_url": "https://github.com/kstonekuan/tambourine-voice/pull/334",
+      "author": "jeremyjpj0916",
       "state": "open",
       "linked_issue_numbers": [
-        145215
+        74
       ]
     },
     {
@@ -577,135 +632,14 @@
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36072,
-      "pr_title": "content: add new cultural etiquette tip",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36072",
-      "author": "Sanjubhati1010",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145380,
+      "pr_title": "api: migrate Container.Name to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145380",
+      "author": "iluv7",
       "state": "open",
       "linked_issue_numbers": [
-        36065
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36074,
-      "pr_title": "Add new dialect entries for Kansai and Okinawa",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36074",
-      "author": "Bhuvanesh-2007",
-      "state": "open",
-      "linked_issue_numbers": [
-        36057
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36080,
-      "pr_title": "Fix mistakes in Japanese common phrases",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36080",
-      "author": "vandnaofficial2008-sudo",
-      "state": "open",
-      "linked_issue_numbers": [
-        36021
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36087,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36087",
-      "author": "Himanshu-0FFicial",
-      "state": "open",
-      "linked_issue_numbers": [
-        35970
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36112,
-      "pr_title": "fix(vocab): correct \u4e0a\u3052\u308b definition to 'to lift,to raise'",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36112",
-      "author": "yose7f4",
-      "state": "open",
-      "linked_issue_numbers": [
-        36064
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36114,
-      "pr_title": "fix(audio): preserve click activation for speech synthesis in Firefox",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36114",
-      "author": "yose7f4",
-      "state": "open",
-      "linked_issue_numbers": [
-        36111
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36123,
-      "pr_title": "content: add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36123",
-      "author": "liuwenliang-us",
-      "state": "open",
-      "linked_issue_numbers": [
-        36121
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36124,
-      "pr_title": "content: add new video game quote",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36124",
-      "author": "Himanshu-0FFicial",
-      "state": "open",
-      "linked_issue_numbers": [
-        36098
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36127,
-      "pr_title": "docs: add new community note line #35",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36127",
-      "author": "Himanshu-0FFicial",
-      "state": "open",
-      "linked_issue_numbers": [
-        36117
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36128,
-      "pr_title": "content: add new common mistake",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36128",
-      "author": "Himanshu-0FFicial",
-      "state": "open",
-      "linked_issue_numbers": [
-        36115
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36140,
-      "pr_title": "Add etiquette tips for queueing in Japan",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36140",
-      "author": "Guhan-10",
-      "state": "open",
-      "linked_issue_numbers": [
-        36138
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36154,
-      "pr_title": "Add trivia question about Japan's highest mountain",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36154",
-      "author": "vandnaofficial2008-sudo",
-      "state": "open",
-      "linked_issue_numbers": [
-        36152
+        145215
       ]
     },
     {
@@ -797,14 +731,80 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1202,
-      "pr_title": "feat(rules): add GHA004 for branch-pinned GitHub Actions uses",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1202",
-      "author": "techkayacodes",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36293,
+      "pr_title": "Add new anime quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36293",
+      "author": "Sanjubhati1010",
       "state": "open",
       "linked_issue_numbers": [
-        1181
+        36291
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36309,
+      "pr_title": "content: add new japanese false friend",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36309",
+      "author": "kumarayush08740-rgb",
+      "state": "open",
+      "linked_issue_numbers": [
+        36275
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36326,
+      "pr_title": "content: add new video game quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36326",
+      "author": "k1yr5",
+      "state": "open",
+      "linked_issue_numbers": [
+        36319
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36332,
+      "pr_title": "content: add new japanese false friend",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36332",
+      "author": "k1yr5",
+      "state": "open",
+      "linked_issue_numbers": [
+        36327
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36333,
+      "pr_title": "theme: add new Noh Mask theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36333",
+      "author": "k1yr5",
+      "state": "open",
+      "linked_issue_numbers": [
+        36306
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36335,
+      "pr_title": "theme: add new Kimono Silk theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36335",
+      "author": "rajshekharbind",
+      "state": "open",
+      "linked_issue_numbers": [
+        35928
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36356,
+      "pr_title": "feat: add Bunko to reading resources",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36356",
+      "author": "raghavjangid72309-svg",
+      "state": "open",
+      "linked_issue_numbers": [
+        33491
       ]
     },
     {
@@ -1052,14 +1052,25 @@
       ]
     },
     {
-      "repo": "microsoft/vscode",
-      "pr_number": 354793,
-      "pr_title": "Fix HTML formatting with whitespace between script comments",
-      "pr_url": "https://github.com/microsoft/vscode/pull/354793",
-      "author": "Kjubikstronk",
+      "repo": "loophalt/loophalt",
+      "pr_number": 1278,
+      "pr_title": "DOCK010: flag Dockerfile EXPOSE of sensitive admin ports 2375/22/3389 (fixes #1071)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1278",
+      "author": "gabrialhooks2",
       "state": "open",
       "linked_issue_numbers": [
-        213628
+        1071
+      ]
+    },
+    {
+      "repo": "microsoft/vscode",
+      "pr_number": 354882,
+      "pr_title": "Git: honor git.autoStash when switching branches",
+      "pr_url": "https://github.com/microsoft/vscode/pull/354882",
+      "author": "Sergey-Bar",
+      "state": "open",
+      "linked_issue_numbers": [
+        240571
       ]
     },
     {
