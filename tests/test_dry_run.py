@@ -15,10 +15,7 @@ class DryRunTests(unittest.TestCase):
             root = Path(directory)
             repos = root / "repositories.txt"
             repos.write_text("owner/repo\n")
-            outputs = [
-                root / name
-                for name in ("issues.json", "pull_requests.json", "README.md")
-            ]
+            outputs = [root / name for name in ("issues.json", "pull_requests.json", "README.md")]
             for path in outputs:
                 path.write_text("original contents")
             with (
@@ -37,6 +34,4 @@ class DryRunTests(unittest.TestCase):
                 issues.assert_called_once()
                 prs.assert_called_once()
                 self.assertIn("Dry run", out.getvalue())
-            self.assertEqual(
-                [p.read_text() for p in outputs], ["original contents"] * 3
-            )
+            self.assertEqual([p.read_text() for p in outputs], ["original contents"] * 3)

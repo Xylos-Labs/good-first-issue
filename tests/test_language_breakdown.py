@@ -1,4 +1,5 @@
 """Tests for the per-language breakdown (issue #8). Stdlib unittest, no network."""
+
 import contextlib
 import io
 import os
@@ -10,7 +11,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from gfi import fetch  # noqa: E402
+from gfi import fetch
 
 
 def repo_row(repo, language, count, stars=0, pr_count=0):

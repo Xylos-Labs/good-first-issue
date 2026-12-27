@@ -11,11 +11,7 @@ class PaginationTests(unittest.TestCase):
             if "/issues?" not in url:
                 return {"language": "Python"}
             if "good%20first%20issue" in url:
-                return (
-                    [{"number": n} for n in (1, 2)]
-                    if "page=1" in url
-                    else [{"number": 3}]
-                )
+                return [{"number": n} for n in (1, 2)] if "page=1" in url else [{"number": 3}]
             return [{"number": 3}]
 
         with (

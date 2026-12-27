@@ -102,7 +102,10 @@ def parse_repo_list(text: str) -> list[str]:
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", line) or line.split("/")[1] in {".", ".."}:
+        if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", line) or line.split("/")[1] in {
+            ".",
+            "..",
+        }:
             invalid.append(line)
             continue
         if line not in repos:
@@ -134,7 +137,11 @@ def api_get(url: str, token: str | None) -> object:
         except Exception as exc:
             if VERBOSE:
                 print(f"GET {url} failed: {exc}", file=sys.stderr)
-            if not isinstance(exc, urllib.error.HTTPError) or exc.code not in (403, 429) or attempt == 3:
+            if (
+                not isinstance(exc, urllib.error.HTTPError)
+                or exc.code not in (403, 429)
+                or attempt == 3
+            ):
                 raise
             retry_after = exc.headers.get("Retry-After") if exc.headers else None
             try:
@@ -142,7 +149,6 @@ def api_get(url: str, token: str | None) -> object:
             except ValueError:
                 delay = 5 * 2**attempt
             time.sleep(delay)
-
 
 
 def normalize_issue(
@@ -189,9 +195,15 @@ def fetch_repo_issues(
     try:
         meta = api_get(f"{API_BASE}/repos/{repo}", token)
     except urllib.error.HTTPError as exc:
-        return [], None, 0, (
-            f"{repo} returned 404 - the repo may have been renamed or deleted"
-            if exc.code == 404 else f"HTTP {exc.code} on repo metadata"
+        return (
+            [],
+            None,
+            0,
+            (
+                f"{repo} returned 404 - the repo may have been renamed or deleted"
+                if exc.code == 404
+                else f"HTTP {exc.code} on repo metadata"
+            ),
         )
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return [], None, 0, f"network error on repo metadata: {exc}"
@@ -213,10 +225,7 @@ def fetch_repo_issues(
     errors: list[str] = []
     for label in LABELS:
         encoded = label.replace(" ", "%20")
-        url = (
-            f"{API_BASE}/repos/{repo}/issues"
-            f"?state=open&labels={encoded}&per_page={PER_PAGE}"
-        )
+        url = f"{API_BASE}/repos/{repo}/issues?state=open&labels={encoded}&per_page={PER_PAGE}"
         page = 1
         while True:
             try:
@@ -268,10 +277,7 @@ def drop_stale_prs(prs: list[dict]) -> list[dict]:
     it must not stay in data/pull_requests.json or count in the README.
     Records without a state are kept, matching normalize_pr's default.
     """
-    return [
-        pr for pr in prs
-        if isinstance(pr, dict) and pr.get("state", "open") == "open"
-    ]
+    return [pr for pr in prs if isinstance(pr, dict) and pr.get("state", "open") == "open"]
 
 
 def extract_issue_refs(text: str) -> list[int]:
@@ -474,9 +480,7 @@ def build_by_language(rows: list[dict]) -> dict[str, dict[str, int]]:
         entry = grouped.setdefault(language, {"repos": 0, "issues": 0})
         entry["repos"] += 1
         entry["issues"] += row["count"]
-    return dict(
-        sorted(grouped.items(), key=lambda item: (-item[1]["issues"], item[0]))
-    )
+    return dict(sorted(grouped.items(), key=lambda item: (-item[1]["issues"], item[0])))
 
 
 def format_last_refreshed(generated_at: str) -> str:
@@ -523,10 +527,9 @@ def update_readme_rows(readme_text: str, rows: list[dict], repos: list[str]) -> 
             replaced.add(match.group(1))
         else:
             out.append(line)
-    for repo in new_lines:
+    for repo, line in new_lines.items():
         if repo in replaced:
             continue
-        line = new_lines[repo]
         index = repos.index(repo)
         insert_at: int | None = None
         for previous in reversed(repos[:index]):
@@ -561,6 +564,8 @@ def load_json_payload(path: Path) -> dict:
     except (OSError, json.JSONDecodeError):
         return {}
     return data if isinstance(data, dict) else {}
+
+
 def build_language_rows(repo_rows: list[dict]) -> list[dict]:
     """Aggregate repo rows into one row per language.
 
@@ -638,7 +643,9 @@ def main(argv: list[str] | None = None) -> int:
     global VERBOSE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verbose", action="store_true", help="Log API requests to stderr")
-    parser.add_argument("--dry-run", action="store_true", help="Fetch and summarize without writing files")
+    parser.add_argument(
+        "--dry-run", action="store_true", help="Fetch and summarize without writing files"
+    )
     parser.add_argument(
         "--repo",
         action="append",
@@ -752,11 +759,9 @@ def main(argv: list[str] | None = None) -> int:
             if isinstance(issue, dict) and issue.get("repo") not in refreshed_set
         ]
         merged_issues.extend(all_issues)
-        merged_prs = drop_stale_prs([
-            pr
-            for pr in old_prs
-            if isinstance(pr, dict) and pr.get("repo") not in refreshed_set
-        ])
+        merged_prs = drop_stale_prs(
+            [pr for pr in old_prs if isinstance(pr, dict) and pr.get("repo") not in refreshed_set]
+        )
         merged_prs.extend(all_prs)
         all_issues = merged_issues
         all_prs = merged_prs
@@ -816,17 +821,24 @@ def main(argv: list[str] | None = None) -> int:
         language_table = render_language_table(build_language_rows(rows))
         if README_FILE.exists():
             old_text = README_FILE.read_text(encoding="utf-8")
-            repos_text = update_readme_rows(old_text, rows, repos) if selected is not None else update_readme_table(old_text, table, payload["generated_at"])
+            repos_text = (
+                update_readme_rows(old_text, rows, repos)
+                if selected is not None
+                else update_readme_table(old_text, table, payload["generated_at"])
+            )
             if repos_text == old_text:
                 print(
                     "README.md repos markers not found, repos table not updated",
                     file=sys.stderr,
                 )
-            new_text =repos_text if selected is not None else  update_readme_language_table(repos_text, language_table)
+            new_text = (
+                repos_text
+                if selected is not None
+                else update_readme_language_table(repos_text, language_table)
+            )
             if selected is None and new_text == repos_text:
                 print(
-                    "README.md language markers not found, "
-                    "language table not updated",
+                    "README.md language markers not found, language table not updated",
                     file=sys.stderr,
                 )
             if new_text != old_text:
