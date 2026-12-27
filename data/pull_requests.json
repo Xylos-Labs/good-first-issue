@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-26T12:20:54.792752Z",
+  "generated_at": "2026-12-27T12:35:07.135589Z",
   "repos_tracked": 35,
-  "pr_count": 111,
+  "pr_count": 130,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -169,14 +169,14 @@
       ]
     },
     {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 90,
-      "pr_title": "feat(cli): add a readable table format for list",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/90",
-      "author": "cloudgpuapp",
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 343,
+      "pr_title": "docs(changelog): record changes since version 1.4.0",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/343",
+      "author": "Hiue259",
       "state": "open",
       "linked_issue_numbers": [
-        80
+        313
       ]
     },
     {
@@ -268,6 +268,239 @@
       ]
     },
     {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 457,
+      "pr_title": "Import JSON arrays produced by the export command",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/457",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        440
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 458,
+      "pr_title": "Export search matches with `--format csv`",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/458",
+      "author": "leofratu",
+      "state": "open",
+      "linked_issue_numbers": [
+        431,
+        434
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 459,
+      "pr_title": "Filter sessions by minimum note count",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/459",
+      "author": "leofratu",
+      "state": "open",
+      "linked_issue_numbers": [
+        431,
+        434
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 460,
+      "pr_title": "Read a single effective value with config show",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/460",
+      "author": "ShahadatTest",
+      "state": "open",
+      "linked_issue_numbers": [
+        443
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 461,
+      "pr_title": "feat(cli): filter listed tags by prefix",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/461",
+      "author": "Hiue259",
+      "state": "open",
+      "linked_issue_numbers": [
+        433
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 462,
+      "pr_title": "feat(cli): add native Nushell completions",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/462",
+      "author": "Hiue259",
+      "state": "open",
+      "linked_issue_numbers": [
+        444
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 463,
+      "pr_title": "Add quiet mode to remember",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/463",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        427
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 464,
+      "pr_title": "Limit the sessions list after sorting",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/464",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        393
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 465,
+      "pr_title": "Add quiet mode to edit",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/465",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        428
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 466,
+      "pr_title": "Allow a session override when importing notes",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/466",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        410
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 467,
+      "pr_title": "Add inclusive UTC dates to count",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/467",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        405
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 468,
+      "pr_title": "Limit note exports after applying the filters",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/468",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        411
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 469,
+      "pr_title": "Add JSON output to the backup listing",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/469",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        404
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 470,
+      "pr_title": "Allow adding a tag without replacing existing tags",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/470",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        399
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 471,
+      "pr_title": "Add Markdown output for store statistics",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/471",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        435
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 472,
+      "pr_title": "Allow a positive limit on extracted facts",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/472",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        437
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 473,
+      "pr_title": "Add a shared tag list to imported notes",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/473",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        439
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 474,
+      "pr_title": "Add a CSV format for summary counts",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/474",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        408
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 475,
+      "pr_title": "feat: sort exported memories by date or title",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/475",
+      "author": "blazze-dev",
+      "state": "open",
+      "linked_issue_numbers": [
+        438
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 476,
+      "pr_title": "feat: add dry-run to consolidate",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/476",
+      "author": "kparitosh07",
+      "state": "open",
+      "linked_issue_numbers": [
+        446
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 477,
+      "pr_title": "feat: limit graph queries and DOT output to one session",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/477",
+      "author": "Pybsama",
+      "state": "open",
+      "linked_issue_numbers": [
+        436
+      ]
+    },
+    {
       "repo": "Xylos-Labs/agent-ops-mini",
       "pr_number": 39,
       "pr_title": "feat(cost): export filtered cost records as CSV",
@@ -309,6 +542,17 @@
       "state": "open",
       "linked_issue_numbers": [
         21
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 43,
+      "pr_title": "feat(prompts): add opt-in color to prompt diffs",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/43",
+      "author": "senarais",
+      "state": "open",
+      "linked_issue_numbers": [
+        24
       ]
     },
     {
@@ -391,46 +635,24 @@
     },
     {
       "repo": "arc53/DocsGPT",
-      "pr_number": 3523,
-      "pr_title": "Add : PostHog connector and update locale descriptions",
-      "pr_url": "https://github.com/arc53/DocsGPT/pull/3523",
-      "author": "haddybhaiya",
+      "pr_number": 3571,
+      "pr_title": "feat(connectors): add MotherDuck remote MCP connector preset (#2935)",
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3571",
+      "author": "tanya-95",
       "state": "open",
       "linked_issue_numbers": [
-        2909
+        2935
       ]
     },
     {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71843,
-      "pr_title": "test(e2e): add failing test for screen reader caret past 500 chars",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71843",
-      "author": "rizwan-rizu",
+      "repo": "aregtech/areg-sdk",
+      "pr_number": 933,
+      "pr_title": "Integrate MegaLinter c_cpp workflow action (#204)",
+      "pr_url": "https://github.com/aregtech/areg-sdk/pull/933",
+      "author": "Himanshur-debug",
       "state": "open",
       "linked_issue_numbers": [
-        70025
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71845,
-      "pr_title": "fix(client): announce quiz score to screen reader users",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71845",
-      "author": "NikolaKrtinic",
-      "state": "open",
-      "linked_issue_numbers": [
-        70497
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71848,
-      "pr_title": "fix(a11y): announce quiz scores after submission",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71848",
-      "author": "yashagarwal6",
-      "state": "open",
-      "linked_issue_numbers": [
-        70497
+        204
       ]
     },
     {
@@ -578,24 +800,13 @@
     },
     {
       "repo": "golang/go",
-      "pr_number": 84331,
-      "pr_title": "cmd/go: support -C=off to ignore the current directory",
-      "pr_url": "https://github.com/golang/go/pull/84331",
+      "pr_number": 84393,
+      "pr_title": "crypto/ecdsa: validate keys on custom curves",
+      "pr_url": "https://github.com/golang/go/pull/84393",
       "author": "shuhuNB515",
       "state": "open",
       "linked_issue_numbers": [
-        56868
-      ]
-    },
-    {
-      "repo": "golang/go",
-      "pr_number": 84332,
-      "pr_title": "go/build, cmd/go: ignore non-Go files with a _test name suffix",
-      "pr_url": "https://github.com/golang/go/pull/84332",
-      "author": "shuhuNB515",
-      "state": "open",
-      "linked_issue_numbers": [
-        52921
+        22210
       ]
     },
     {
@@ -622,17 +833,6 @@
     },
     {
       "repo": "kubernetes/kubernetes",
-      "pr_number": 145348,
-      "pr_title": "api: migrate Container.ImagePullPolicy to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145348",
-      "author": "iluv7",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
       "pr_number": 145380,
       "pr_title": "api: migrate Container.Name to declarative validation",
       "pr_url": "https://github.com/kubernetes/kubernetes/pull/145380",
@@ -643,14 +843,47 @@
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36155,
-      "pr_title": "Add new facts about Japan to json file",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36155",
-      "author": "vandnaofficial2008-sudo",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145391,
+      "pr_title": "api: migrate containerPort and hostPort to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145391",
+      "author": "suoyu555",
       "state": "open",
       "linked_issue_numbers": [
-        36147
+        145215
+      ]
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145400,
+      "pr_title": "api: migrate Container.Image to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145400",
+      "author": "iluv7",
+      "state": "open",
+      "linked_issue_numbers": [
+        145215
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36042,
+      "pr_title": "feat: add auto-advance option on correct answers in non-blitz modes",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36042",
+      "author": "baror3",
+      "state": "open",
+      "linked_issue_numbers": [
+        24294
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36114,
+      "pr_title": "fix(audio): preserve click activation for speech synthesis in Firefox",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36114",
+      "author": "yose7f4",
+      "state": "open",
+      "linked_issue_numbers": [
+        36111
       ]
     },
     {
@@ -666,32 +899,87 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36169,
-      "pr_title": "content: add new regional dialect entry",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36169",
-      "author": "AtharvVhanalkar",
+      "pr_number": 36387,
+      "pr_title": "content: add new cultural etiquette tip",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36387",
+      "author": "k1yr5",
       "state": "open",
       "linked_issue_numbers": [
-        36165
+        36329
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36170,
-      "pr_title": "content: add new japanese idiom",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36170",
-      "author": "AtharvVhanalkar",
+      "pr_number": 36388,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36388",
+      "author": "k1yr5",
       "state": "open",
       "linked_issue_numbers": [
-        36162
+        36310
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36251,
+      "pr_number": 36391,
+      "pr_title": "Update anime-quotes.json",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36391",
+      "author": "epangar",
+      "state": "open",
+      "linked_issue_numbers": [
+        36385
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36392,
+      "pr_title": "Update japan-facts.json",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36392",
+      "author": "epangar",
+      "state": "open",
+      "linked_issue_numbers": [
+        36341
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36394,
+      "pr_title": "Update japanese-grammar.json",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36394",
+      "author": "epangar",
+      "state": "open",
+      "linked_issue_numbers": [
+        36269
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36397,
+      "pr_title": "content: add new anime quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36397",
+      "author": "tusharrr5",
+      "state": "open",
+      "linked_issue_numbers": [
+        36350
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36398,
+      "pr_title": "content: add new trivia question",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36398",
+      "author": "tusharrr5",
+      "state": "open",
+      "linked_issue_numbers": [
+        36348
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36403,
       "pr_title": "content: add new japanese proverb",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36251",
-      "author": "EzRudeus",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36403",
+      "author": "SAHAYAHENIHT",
       "state": "open",
       "linked_issue_numbers": [
         36232
@@ -699,87 +987,10 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36252,
-      "pr_title": "content: add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36252",
-      "author": "EzRudeus",
-      "state": "open",
-      "linked_issue_numbers": [
-        36230
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36253,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36253",
-      "author": "EzRudeus",
-      "state": "open",
-      "linked_issue_numbers": [
-        36209
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36284,
-      "pr_title": "content: add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36284",
-      "author": "sayedrisat",
-      "state": "open",
-      "linked_issue_numbers": [
-        36260
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36293,
-      "pr_title": "Add new anime quote",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36293",
-      "author": "Sanjubhati1010",
-      "state": "open",
-      "linked_issue_numbers": [
-        36291
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36309,
-      "pr_title": "content: add new japanese false friend",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36309",
-      "author": "kumarayush08740-rgb",
-      "state": "open",
-      "linked_issue_numbers": [
-        36275
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36326,
-      "pr_title": "content: add new video game quote",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36326",
-      "author": "k1yr5",
-      "state": "open",
-      "linked_issue_numbers": [
-        36319
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36332,
-      "pr_title": "content: add new japanese false friend",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36332",
-      "author": "k1yr5",
-      "state": "open",
-      "linked_issue_numbers": [
-        36327
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36333,
+      "pr_number": 36406,
       "pr_title": "theme: add new Noh Mask theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36333",
-      "author": "k1yr5",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36406",
+      "author": "SAHAYAHENIHT",
       "state": "open",
       "linked_issue_numbers": [
         36306
@@ -787,35 +998,46 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36335,
-      "pr_title": "theme: add new Kimono Silk theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36335",
-      "author": "rajshekharbind",
+      "pr_number": 36407,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36407",
+      "author": "SAHAYAHENIHT",
       "state": "open",
       "linked_issue_numbers": [
-        35928
+        36230
       ]
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36356,
-      "pr_title": "feat: add Bunko to reading resources",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36356",
-      "author": "raghavjangid72309-svg",
+      "pr_number": 36414,
+      "pr_title": "content: add new trivia question",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36414",
+      "author": "k1yr5",
       "state": "open",
       "linked_issue_numbers": [
-        33491
+        36315
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1203,
-      "pr_title": "New rule KUB023: Kubernetes unsafe sysctls (fixes #1175)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1203",
-      "author": "aleenaharbers4",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36439,
+      "pr_title": "content: add new common mistake",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36439",
+      "author": "Anubhav108-hub",
       "state": "open",
       "linked_issue_numbers": [
-        1175
+        36437
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36442,
+      "pr_title": "content: add new cultural etiquette tip",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36442",
+      "author": "ShivanshuPrakash",
+      "state": "open",
+      "linked_issue_numbers": [
+        36435
       ]
     },
     {
@@ -1060,17 +1282,6 @@
       "state": "open",
       "linked_issue_numbers": [
         1071
-      ]
-    },
-    {
-      "repo": "microsoft/vscode",
-      "pr_number": 354882,
-      "pr_title": "Git: honor git.autoStash when switching branches",
-      "pr_url": "https://github.com/microsoft/vscode/pull/354882",
-      "author": "Sergey-Bar",
-      "state": "open",
-      "linked_issue_numbers": [
-        240571
       ]
     },
     {
