@@ -143,6 +143,21 @@ class TestIssueRefs(unittest.TestCase):
         self.assertEqual(linked[0]["linked_issue_numbers"], [42])
         self.assertEqual(issues[0]["linked_prs"], [7])
 
+    def test_qualified_refs_only_link_to_the_same_repo(self):
+        repo = "owner/my.repo"
+        for text, expected in (
+            ("Fixes other/my.repo#42", []),
+            ("See owner/other-repo#42", []),
+            ("Closes OWNER/My.Repo#42", [7]),
+            ("See other/repo#42, fixes #42", [7]),
+        ):
+            with self.subTest(text=text):
+                issue = fetch.normalize_issue(sample_issue(), repo, "Python", 1, [])
+                pr = fetch.normalize_pr(sample_pr(title="See other/repo#42"), repo)
+                linked = fetch.link_prs_to_issues([issue], [pr], {7: text})
+                self.assertEqual(issue["linked_prs"], expected)
+                self.assertEqual(linked, [pr] if expected else [])
+
     def test_link_pr_to_issue_via_title(self):
         issues = [fetch.normalize_issue(sample_issue(), "owner/a", "Python", 1, ["good first issue"])]
         prs = [fetch.normalize_pr(sample_pr(title="Fix #42 for real", body=""), "owner/a")]
