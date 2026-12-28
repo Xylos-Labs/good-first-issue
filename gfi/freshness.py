@@ -6,6 +6,8 @@ from pathlib import Path
 
 
 def check_freshness(data: dict, now: datetime | None = None) -> None:
+    if not isinstance(data, dict) or not isinstance(data.get('generated_at'), str):
+        raise ValueError('generated_at must be a timestamp string')
     timestamp = datetime.fromisoformat(data['generated_at'].replace('Z', '+00:00'))
     if timestamp.tzinfo is None:
         raise ValueError('generated_at must include a timezone')
