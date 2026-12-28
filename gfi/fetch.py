@@ -81,7 +81,7 @@ TABLE_BEGIN = "<!-- BEGIN REPOS -->"
 TABLE_END = "<!-- END REPOS -->"
 LANG_BEGIN = "<!-- BEGIN LANGUAGES -->"
 LANG_END = "<!-- END LANGUAGES -->"
-ISSUE_REF_RE = re.compile(r"#(\d+)\b")
+ISSUE_REF_RE = re.compile(r"(?<![\w./-])(?:([\w-]+/[\w.-]+))?#(\d+)\b")
 
 ROOT = Path(__file__).resolve().parent.parent
 REPOS_FILE = ROOT / "data" / "repositories.txt"
@@ -274,9 +274,13 @@ def drop_stale_prs(prs: list[dict]) -> list[dict]:
     ]
 
 
-def extract_issue_refs(text: str) -> list[int]:
-    """Find issue numbers mentioned as #<number> in a title or body."""
-    return [int(match) for match in ISSUE_REF_RE.findall(text or "")]
+def extract_issue_refs(text: str, repo: str | None = None) -> list[int]:
+    """Find unqualified references and references qualified with this repo."""
+    return [
+        int(number)
+        for target, number in ISSUE_REF_RE.findall(text or "")
+        if not target or (repo and target.lower() == repo.lower())
+    ]
 
 
 def fetch_repo_prs(repo: str, token: str | None) -> tuple[list[dict], dict[int, str], str]:
@@ -371,7 +375,8 @@ def link_prs_to_issues(
     for pr in prs:
         number = pr["pr_number"]
         text = pr["pr_title"] + "\n" + raw_pr_bodies.get(number, "")
-        refs = tracked.intersection(set(extract_issue_refs(text)) | manual_links.get(number, set()))
+        mentions = set(extract_issue_refs(text, pr.get("repo")))
+        refs = tracked.intersection(mentions | manual_links.get(number, set()))
         if not refs:
             continue
         pr["linked_issue_numbers"] = sorted(refs)
