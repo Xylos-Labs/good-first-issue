@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T15:27:59.674515Z",
+  "generated_at": "2026-12-29T14:28:42.091846Z",
   "repos_tracked": 35,
-  "pr_count": 126,
+  "pr_count": 118,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -136,6 +136,50 @@
       ]
     },
     {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 346,
+      "pr_title": "test(tracking): end-to-end dogfooding & prompt effectiveness audit",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/346",
+      "author": "flaviomartil",
+      "state": "open",
+      "linked_issue_numbers": [
+        335
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 90,
+      "pr_title": "feat(cli): add a readable table format for list",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/90",
+      "author": "cloudgpuapp",
+      "state": "open",
+      "linked_issue_numbers": [
+        80
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 189,
+      "pr_title": "Allow edit to move a note to another session",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/189",
+      "author": "n0liu",
+      "state": "open",
+      "linked_issue_numbers": [
+        172
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 190,
+      "pr_title": "feat: add persistent recall history #151",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/190",
+      "author": "rayulumukku",
+      "state": "open",
+      "linked_issue_numbers": [
+        151
+      ]
+    },
+    {
       "repo": "Xylos-Labs/agent-memory-mini",
       "pr_number": 266,
       "pr_title": "feat(cli): report doctor diagnostics and repairs as JSON",
@@ -249,50 +293,6 @@
     },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 463,
-      "pr_title": "Add quiet mode to remember",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/463",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        427
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 464,
-      "pr_title": "Limit the sessions list after sorting",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/464",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        393
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 465,
-      "pr_title": "Add quiet mode to edit",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/465",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        428
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 466,
-      "pr_title": "Allow a session override when importing notes",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/466",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        410
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
       "pr_number": 467,
       "pr_title": "Add inclusive UTC dates to count",
       "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/467",
@@ -300,94 +300,6 @@
       "state": "open",
       "linked_issue_numbers": [
         405
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 468,
-      "pr_title": "Limit note exports after applying the filters",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/468",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        411
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 469,
-      "pr_title": "Add JSON output to the backup listing",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/469",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        404
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 470,
-      "pr_title": "Allow adding a tag without replacing existing tags",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/470",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        399
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 471,
-      "pr_title": "Add Markdown output for store statistics",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/471",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        435
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 472,
-      "pr_title": "Allow a positive limit on extracted facts",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/472",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        437
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 473,
-      "pr_title": "Add a shared tag list to imported notes",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/473",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        439
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 474,
-      "pr_title": "Add a CSV format for summary counts",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/474",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        408
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 475,
-      "pr_title": "feat: sort exported memories by date or title",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/475",
-      "author": "blazze-dev",
-      "state": "open",
-      "linked_issue_numbers": [
-        438
       ]
     },
     {
@@ -403,68 +315,35 @@
     },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 478,
-      "pr_title": "Print only the resolved decision value on request",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/478",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        429
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 479,
-      "pr_title": "Sort the workspace list by name, store, or current workspace",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/479",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        442
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 480,
-      "pr_title": "Sort matching notes before search pagination",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/480",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        432
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 481,
-      "pr_title": "Add a JSON deletion summary to forget",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/481",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        441
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 482,
-      "pr_title": "Add Mermaid graph export",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/482",
-      "author": "siddi-Harshini",
-      "state": "open",
-      "linked_issue_numbers": [
-        396
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 484,
-      "pr_title": "Preview git-backed store sync with --dry-run",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/484",
+      "pr_number": 486,
+      "pr_title": "feat: export selected notes as XML (#397)",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/486",
       "author": "Pybsama",
       "state": "open",
       "linked_issue_numbers": [
-        445
+        397
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 487,
+      "pr_title": "Preview and delete untagged notes with forget",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/487",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        409
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-memory-mini",
+      "pr_number": 488,
+      "pr_title": "Add a quickstart that saves and recalls notes in a temporary store",
+      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/488",
+      "author": "sws168",
+      "state": "open",
+      "linked_issue_numbers": [
+        413
       ]
     },
     {
@@ -613,17 +492,6 @@
     },
     {
       "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71955,
-      "pr_title": "fix(client): expose daily challenge details to screen readers and che\u2026",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71955",
-      "author": "Himanshu-Sharma12",
-      "state": "open",
-      "linked_issue_numbers": [
-        71819
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
       "pr_number": 71996,
       "pr_title": "fix(client): Do not silently drop errors in settings sagas",
       "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71996",
@@ -722,14 +590,36 @@
       ]
     },
     {
-      "repo": "golang/go",
-      "pr_number": 84393,
-      "pr_title": "crypto/ecdsa: validate keys on custom curves",
-      "pr_url": "https://github.com/golang/go/pull/84393",
-      "author": "shuhuNB515",
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 72179,
+      "pr_title": "fix(a11y): expose daily challenge details in calendar",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72179",
+      "author": "bydxy",
       "state": "open",
       "linked_issue_numbers": [
-        22210
+        71819
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 72180,
+      "pr_title": "fix(client): expose daily challenge details in the archive calendar",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72180",
+      "author": "chachu03",
+      "state": "open",
+      "linked_issue_numbers": [
+        71819
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84485,
+      "pr_title": "net: ignore hosts file entries of the wrong address family",
+      "pr_url": "https://github.com/golang/go/pull/84485",
+      "author": "stufently",
+      "state": "open",
+      "linked_issue_numbers": [
+        20327
       ]
     },
     {
@@ -741,6 +631,28 @@
       "state": "open",
       "linked_issue_numbers": [
         1495
+      ]
+    },
+    {
+      "repo": "kestra-io/kestra",
+      "pr_number": 24248,
+      "pr_title": "fix(core): wrap narrow docs panel content and stack big cards",
+      "pr_url": "https://github.com/kestra-io/kestra/pull/24248",
+      "author": "vikramsingh117",
+      "state": "open",
+      "linked_issue_numbers": [
+        18439
+      ]
+    },
+    {
+      "repo": "kestra-io/kestra",
+      "pr_number": 24271,
+      "pr_title": "fix(core): infer map additionalProperties and deprecate annotation attribute",
+      "pr_url": "https://github.com/kestra-io/kestra/pull/24271",
+      "author": "Kanhaiyaji",
+      "state": "open",
+      "linked_issue_numbers": [
+        989
       ]
     },
     {
@@ -756,57 +668,24 @@
     },
     {
       "repo": "kubernetes/kubernetes",
-      "pr_number": 145400,
-      "pr_title": "api: migrate Container.Image to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145400",
-      "author": "iluv7",
+      "pr_number": 145487,
+      "pr_title": "Fix fake clientset to delete the tracked pod on eviction",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145487",
+      "author": "adisivaprasad",
       "state": "open",
       "linked_issue_numbers": [
-        145215
+        112168
       ]
     },
     {
       "repo": "kubernetes/kubernetes",
-      "pr_number": 145415,
-      "pr_title": "api: migrate PodStatus.NominatedNodeName to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145415",
-      "author": "nishanth9218-beep",
+      "pr_number": 145499,
+      "pr_title": "api: migrate PodSpec.DeprecatedServiceAccount to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145499",
+      "author": "kginonredhat",
       "state": "open",
       "linked_issue_numbers": [
         145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145443,
-      "pr_title": "Declarative validation for the Pod OS name requirement",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145443",
-      "author": "Eljo-M",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145456,
-      "pr_title": "api: migrate regular container probe minimums to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145456",
-      "author": "moitrasayan007",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145459,
-      "pr_title": "Add SELinux recursive relabeling coverage for ConfigMap volumes",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145459",
-      "author": "shubhamprateek",
-      "state": "open",
-      "linked_issue_numbers": [
-        86080
       ]
     },
     {
@@ -844,17 +723,6 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36397,
-      "pr_title": "content: add new anime quote",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36397",
-      "author": "tusharrr5",
-      "state": "open",
-      "linked_issue_numbers": [
-        36350
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
       "pr_number": 36398,
       "pr_title": "content: add new trivia question",
       "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36398",
@@ -862,17 +730,6 @@
       "state": "open",
       "linked_issue_numbers": [
         36348
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36406,
-      "pr_title": "theme: add new Noh Mask theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36406",
-      "author": "SAHAYAHENIHT",
-      "state": "open",
-      "linked_issue_numbers": [
-        36306
       ]
     },
     {
@@ -976,17 +833,6 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36504,
-      "pr_title": "add-japanese-mistake-841 branch",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36504",
-      "author": "matz2009",
-      "state": "open",
-      "linked_issue_numbers": [
-        36500
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
       "pr_number": 36521,
       "pr_title": "Add quote from Fire Emblem series",
       "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36521",
@@ -997,14 +843,80 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1205,
-      "pr_title": "Add rule TF027: flag Azure storage accounts allowing cleartext HTTP (fixes #1166)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1205",
-      "author": "adminusaattorneys",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36537,
+      "pr_title": "feat: add Soba Slate theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36537",
+      "author": "Anubhav108-hub",
       "state": "open",
       "linked_issue_numbers": [
-        1166
+        36533
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36538,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36538",
+      "author": "Himanshu-0FFicial",
+      "state": "open",
+      "linked_issue_numbers": [
+        36535
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36554,
+      "pr_title": "content: add new regional dialect entry",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36554",
+      "author": "Shreya657",
+      "state": "open",
+      "linked_issue_numbers": [
+        36552
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36580,
+      "pr_title": "Add Japanese Learner Mistake 841",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36580",
+      "author": "matz2009",
+      "state": "open",
+      "linked_issue_numbers": [
+        36500
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36583,
+      "pr_title": "add new japanese idiom",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36583",
+      "author": "matz2009",
+      "state": "open",
+      "linked_issue_numbers": [
+        36427
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36586,
+      "pr_title": "content: add new japanese false friend",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36586",
+      "author": "wojciechwierzbicki645",
+      "state": "open",
+      "linked_issue_numbers": [
+        36584
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36589,
+      "pr_title": "fix(vocabulary): filter duplicate meaning distractors",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36589",
+      "author": "Gon270",
+      "state": "open",
+      "linked_issue_numbers": [
+        33855
       ]
     },
     {
@@ -1231,13 +1143,13 @@
     },
     {
       "repo": "microsoft/vscode",
-      "pr_number": 354985,
-      "pr_title": "Git: revert selected lines without discarding adjacent edits",
-      "pr_url": "https://github.com/microsoft/vscode/pull/354985",
-      "author": "dmitrivMS",
+      "pr_number": 355057,
+      "pr_title": "git: support Windows subst drives in root resolution and repository matching",
+      "pr_url": "https://github.com/microsoft/vscode/pull/355057",
+      "author": "mradityasonicse",
       "state": "open",
       "linked_issue_numbers": [
-        88369
+        100274
       ]
     },
     {
