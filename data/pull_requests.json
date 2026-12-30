@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:28:42.091846Z",
+  "generated_at": "2026-12-30T13:36:21.865915Z",
   "repos_tracked": 35,
   "pr_count": 118,
   "pull_requests": [
@@ -60,28 +60,6 @@
     },
     {
       "repo": "PicadoLabs/build-with-ai",
-      "pr_number": 300,
-      "pr_title": "refactor(templates): replace hardcoded recommendedAI names with capability aliases",
-      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/300",
-      "author": "Hiue259",
-      "state": "open",
-      "linked_issue_numbers": [
-        293
-      ]
-    },
-    {
-      "repo": "PicadoLabs/build-with-ai",
-      "pr_number": 323,
-      "pr_title": "test(benchmark): compare decision retention and slop markers across workflows",
-      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/323",
-      "author": "MAfshaan17",
-      "state": "open",
-      "linked_issue_numbers": [
-        318
-      ]
-    },
-    {
-      "repo": "PicadoLabs/build-with-ai",
       "pr_number": 336,
       "pr_title": "test(export): cover dry run and overwrite protection",
       "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/336",
@@ -137,13 +115,46 @@
     },
     {
       "repo": "PicadoLabs/build-with-ai",
-      "pr_number": 346,
-      "pr_title": "test(tracking): end-to-end dogfooding & prompt effectiveness audit",
-      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/346",
-      "author": "flaviomartil",
+      "pr_number": 355,
+      "pr_title": "fix(mcp): handle unavailable state when listing and getting prompts",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/355",
+      "author": "Debykyl88",
       "state": "open",
       "linked_issue_numbers": [
-        335
+        353
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 356,
+      "pr_title": "fix(aiclient): skip directory targets when writing file blocks",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/356",
+      "author": "Sinan2114",
+      "state": "open",
+      "linked_issue_numbers": [
+        354
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 358,
+      "pr_title": "fix(mcp): reject array values for decisions in complete_step",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/358",
+      "author": "jay23606",
+      "state": "open",
+      "linked_issue_numbers": [
+        352
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 360,
+      "pr_title": "fix(templates): enforce https and size limit for remote templates",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/360",
+      "author": "CoBrIX44",
+      "state": "open",
+      "linked_issue_numbers": [
+        351
       ]
     },
     {
@@ -293,17 +304,6 @@
     },
     {
       "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 467,
-      "pr_title": "Add inclusive UTC dates to count",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/467",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        405
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
       "pr_number": 476,
       "pr_title": "feat: add dry-run to consolidate",
       "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/476",
@@ -311,39 +311,6 @@
       "state": "open",
       "linked_issue_numbers": [
         446
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 486,
-      "pr_title": "feat: export selected notes as XML (#397)",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/486",
-      "author": "Pybsama",
-      "state": "open",
-      "linked_issue_numbers": [
-        397
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 487,
-      "pr_title": "Preview and delete untagged notes with forget",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/487",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        409
-      ]
-    },
-    {
-      "repo": "Xylos-Labs/agent-memory-mini",
-      "pr_number": 488,
-      "pr_title": "Add a quickstart that saves and recalls notes in a temporary store",
-      "pr_url": "https://github.com/Xylos-Labs/agent-memory-mini/pull/488",
-      "author": "sws168",
-      "state": "open",
-      "linked_issue_numbers": [
-        413
       ]
     },
     {
@@ -399,6 +366,29 @@
       "state": "open",
       "linked_issue_numbers": [
         24
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 44,
+      "pr_title": "feat(prompts): export prompt versions to Markdown",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/44",
+      "author": "Pybsama",
+      "state": "open",
+      "linked_issue_numbers": [
+        6,
+        27
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 45,
+      "pr_title": "List individual cost records newest first",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/45",
+      "author": "Eljees",
+      "state": "open",
+      "linked_issue_numbers": [
+        4
       ]
     },
     {
@@ -477,28 +467,6 @@
       "linked_issue_numbers": [
         5411,
         5902
-      ]
-    },
-    {
-      "repo": "arc53/DocsGPT",
-      "pr_number": 3571,
-      "pr_title": "feat(connectors): add MotherDuck remote MCP connector preset (#2935)",
-      "pr_url": "https://github.com/arc53/DocsGPT/pull/3571",
-      "author": "tanya-95",
-      "state": "open",
-      "linked_issue_numbers": [
-        2935
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 71996,
-      "pr_title": "fix(client): Do not silently drop errors in settings sagas",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71996",
-      "author": "arajaram",
-      "state": "open",
-      "linked_issue_numbers": [
-        71585
       ]
     },
     {
@@ -623,6 +591,28 @@
       ]
     },
     {
+      "repo": "golang/go",
+      "pr_number": 84533,
+      "pr_title": "fmt: add an example for Formatter",
+      "pr_url": "https://github.com/golang/go/pull/84533",
+      "author": "Dairus01",
+      "state": "open",
+      "linked_issue_numbers": [
+        42476
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "pr_number": 84534,
+      "pr_title": "regexp: add an example for flags",
+      "pr_url": "https://github.com/golang/go/pull/84534",
+      "author": "Dairus01",
+      "state": "open",
+      "linked_issue_numbers": [
+        24136
+      ]
+    },
+    {
       "repo": "keephq/keep",
       "pr_number": 7070,
       "pr_title": "feat(alerts): support bulk self-assignment of selected alerts",
@@ -631,17 +621,6 @@
       "state": "open",
       "linked_issue_numbers": [
         1495
-      ]
-    },
-    {
-      "repo": "kestra-io/kestra",
-      "pr_number": 24248,
-      "pr_title": "fix(core): wrap narrow docs panel content and stack big cards",
-      "pr_url": "https://github.com/kestra-io/kestra/pull/24248",
-      "author": "vikramsingh117",
-      "state": "open",
-      "linked_issue_numbers": [
-        18439
       ]
     },
     {
@@ -668,17 +647,6 @@
     },
     {
       "repo": "kubernetes/kubernetes",
-      "pr_number": 145487,
-      "pr_title": "Fix fake clientset to delete the tracked pod on eviction",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145487",
-      "author": "adisivaprasad",
-      "state": "open",
-      "linked_issue_numbers": [
-        112168
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
       "pr_number": 145499,
       "pr_title": "api: migrate PodSpec.DeprecatedServiceAccount to declarative validation",
       "pr_url": "https://github.com/kubernetes/kubernetes/pull/145499",
@@ -689,36 +657,36 @@
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36391,
-      "pr_title": "Update anime-quotes.json",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36391",
-      "author": "epangar",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145513,
+      "pr_title": "api: migrate PodStatus.QOSClass to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145513",
+      "author": "rishavnandi",
       "state": "open",
       "linked_issue_numbers": [
-        36385
+        145215
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36392,
-      "pr_title": "Update japan-facts.json",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36392",
-      "author": "epangar",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145518,
+      "pr_title": "api: migrate VolumeMount.MountPath and VolumeDevice.DevicePath to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145518",
+      "author": "iluv7",
       "state": "open",
       "linked_issue_numbers": [
-        36341
+        145215
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36394,
-      "pr_title": "Update japanese-grammar.json",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36394",
-      "author": "epangar",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145531,
+      "pr_title": "api: migrate PodSecurityContext.FSGroupChangePolicy to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145531",
+      "author": "liusonglei796",
       "state": "open",
       "linked_issue_numbers": [
-        36269
+        145215
       ]
     },
     {
@@ -796,17 +764,6 @@
       "state": "open",
       "linked_issue_numbers": [
         36478
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36495,
-      "pr_title": "content: add new cultural etiquette tip",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36495",
-      "author": "Torch4084",
-      "state": "open",
-      "linked_issue_numbers": [
-        36404
       ]
     },
     {
@@ -920,14 +877,69 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1206,
-      "pr_title": "TF029: flag Cloud SQL instances that do not require SSL (fixes #1168)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1206",
-      "author": "caliphajaleeb",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36598,
+      "pr_title": "content: add new wallpaper url #4",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36598",
+      "author": "surajsinh111",
       "state": "open",
       "linked_issue_numbers": [
-        1168
+        36595
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36604,
+      "pr_title": "content: add new cultural etiquette tip",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36604",
+      "author": "Shubham-Mohite7",
+      "state": "open",
+      "linked_issue_numbers": [
+        36587
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36610,
+      "pr_title": "theme: add new Ruby Kabuki theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36610",
+      "author": "Sanjhi807",
+      "state": "open",
+      "linked_issue_numbers": [
+        36602
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36614,
+      "pr_title": "content: add Japan fact about capsule hotels",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36614",
+      "author": "Sanjhi807",
+      "state": "open",
+      "linked_issue_numbers": [
+        36605
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36648,
+      "pr_title": "theme: add new Yukata Breeze theme",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36648",
+      "author": "hhxpoint",
+      "state": "open",
+      "linked_issue_numbers": [
+        36635
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36649,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36649",
+      "author": "hhxpoint",
+      "state": "open",
+      "linked_issue_numbers": [
+        36637
       ]
     },
     {
@@ -1139,17 +1151,6 @@
       "state": "open",
       "linked_issue_numbers": [
         1071
-      ]
-    },
-    {
-      "repo": "microsoft/vscode",
-      "pr_number": 355057,
-      "pr_title": "git: support Windows subst drives in root resolution and repository matching",
-      "pr_url": "https://github.com/microsoft/vscode/pull/355057",
-      "author": "mradityasonicse",
-      "state": "open",
-      "linked_issue_numbers": [
-        100274
       ]
     },
     {
