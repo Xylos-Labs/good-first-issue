@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-30T13:36:21.865915Z",
+  "generated_at": "2026-12-31T13:50:35.106848Z",
   "repos_tracked": 35,
-  "pr_count": 118,
+  "pr_count": 115,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -155,6 +155,28 @@
       "state": "open",
       "linked_issue_numbers": [
         351
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 362,
+      "pr_title": "fix(security): reject case-insensitive reserved paths in resolveTargetPath",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/362",
+      "author": "Anurag-S1ngh",
+      "state": "open",
+      "linked_issue_numbers": [
+        349
+      ]
+    },
+    {
+      "repo": "PicadoLabs/build-with-ai",
+      "pr_number": 363,
+      "pr_title": "fix(validator): tighten targetFiles path traversal check",
+      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/363",
+      "author": "Anurag-S1ngh",
+      "state": "open",
+      "linked_issue_numbers": [
+        350
       ]
     },
     {
@@ -392,6 +414,28 @@
       ]
     },
     {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 46,
+      "pr_title": "feat(traces): list the slowest tools with --top",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/46",
+      "author": "senarais",
+      "state": "open",
+      "linked_issue_numbers": [
+        9
+      ]
+    },
+    {
+      "repo": "Xylos-Labs/agent-ops-mini",
+      "pr_number": 47,
+      "pr_title": "feat(cost): group summaries by session",
+      "pr_url": "https://github.com/Xylos-Labs/agent-ops-mini/pull/47",
+      "author": "bsse23094",
+      "state": "open",
+      "linked_issue_numbers": [
+        5
+      ]
+    },
+    {
       "repo": "Xylos-Labs/xylos-llm-apps",
       "pr_number": 35,
       "pr_title": "feat: add summary length control to text-summarizer",
@@ -471,61 +515,6 @@
     },
     {
       "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 72014,
-      "pr_title": "fix(client): hide table and link on Microsoft C# Certficiation",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72014",
-      "author": "JoshuaCaba",
-      "state": "open",
-      "linked_issue_numbers": [
-        71470
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 72047,
-      "pr_title": "fix(client): improve daily challenge calendar accessibility",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72047",
-      "author": "adamouelb-tech",
-      "state": "open",
-      "linked_issue_numbers": [
-        71819
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 72083,
-      "pr_title": "fix(client): load challenge demos without the project preview sandbox",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72083",
-      "author": "glitchoff",
-      "state": "open",
-      "linked_issue_numbers": [
-        70200
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 72095,
-      "pr_title": "fix(client): hide exam results on public cert and timeline pages",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72095",
-      "author": "hkwongax",
-      "state": "open",
-      "linked_issue_numbers": [
-        71470
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 72096,
-      "pr_title": "fix(a11y): improve daily coding challenge calendar accessibility",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72096",
-      "author": "debugmode06",
-      "state": "open",
-      "linked_issue_numbers": [
-        71819
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
       "pr_number": 72122,
       "pr_title": "fix: improve daily coding challenge calendar accessibility",
       "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72122",
@@ -577,6 +566,17 @@
       "state": "open",
       "linked_issue_numbers": [
         71819
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 72193,
+      "pr_title": "fix: Fix/settings sagas error handling",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72193",
+      "author": "Shubhamvverma",
+      "state": "open",
+      "linked_issue_numbers": [
+        71585
       ]
     },
     {
@@ -635,6 +635,17 @@
       ]
     },
     {
+      "repo": "kestra-io/kestra",
+      "pr_number": 24309,
+      "pr_title": "fix(core): stop timestampNano returning wrapped values for dates outside the long range",
+      "pr_url": "https://github.com/kestra-io/kestra/pull/24309",
+      "author": "akhandagrwl-29",
+      "state": "open",
+      "linked_issue_numbers": [
+        24195
+      ]
+    },
+    {
       "repo": "kstonekuan/tambourine-voice",
       "pr_number": 334,
       "pr_title": "Feat: add a warehouse receiving dictation example",
@@ -643,39 +654,6 @@
       "state": "open",
       "linked_issue_numbers": [
         74
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145499,
-      "pr_title": "api: migrate PodSpec.DeprecatedServiceAccount to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145499",
-      "author": "kginonredhat",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145513,
-      "pr_title": "api: migrate PodStatus.QOSClass to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145513",
-      "author": "rishavnandi",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145518,
-      "pr_title": "api: migrate VolumeMount.MountPath and VolumeDevice.DevicePath to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145518",
-      "author": "iluv7",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
       ]
     },
     {
@@ -690,25 +668,14 @@
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36398,
-      "pr_title": "content: add new trivia question",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36398",
-      "author": "tusharrr5",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145565,
+      "pr_title": "core/v1, validation: migrate PodSpec.RestartPolicy to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145565",
+      "author": "Dhiraj706Sardar",
       "state": "open",
       "linked_issue_numbers": [
-        36348
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36439,
-      "pr_title": "content: add new common mistake",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36439",
-      "author": "Anubhav108-hub",
-      "state": "open",
-      "linked_issue_numbers": [
-        36437
+        145215
       ]
     },
     {
@@ -746,17 +713,6 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36484,
-      "pr_title": "content: add new anime quote",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36484",
-      "author": "stephenjamesada",
-      "state": "open",
-      "linked_issue_numbers": [
-        36482
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
       "pr_number": 36488,
       "pr_title": "content: add new trivia question",
       "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36488",
@@ -764,39 +720,6 @@
       "state": "open",
       "linked_issue_numbers": [
         36478
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36496,
-      "pr_title": "content: add new regional dialect entry",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36496",
-      "author": "Torch4084",
-      "state": "open",
-      "linked_issue_numbers": [
-        36489
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36499,
-      "pr_title": "content: add new japanese false friend",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36499",
-      "author": "Torch4084",
-      "state": "open",
-      "linked_issue_numbers": [
-        36491
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36521,
-      "pr_title": "Add quote from Fire Emblem series",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36521",
-      "author": "lovishmenaria14-gif",
-      "state": "open",
-      "linked_issue_numbers": [
-        36519
       ]
     },
     {
@@ -943,14 +866,58 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1207,
-      "pr_title": "[Rule]: new rule TF027 \u2014 Terraform azurerm_storage_account with https_traffic_only_enabled = false",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1207",
-      "author": "neila31",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36681,
+      "pr_title": "Add explanation for '\u301c\u305f\u3089' conditional",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36681",
+      "author": "NishkaPrasan",
       "state": "open",
       "linked_issue_numbers": [
-        1166
+        36675
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36684,
+      "pr_title": "fix(vocabulary): normalize invisible characters and whitespace in copied answers",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36684",
+      "author": "yose7f4",
+      "state": "open",
+      "linked_issue_numbers": [
+        27882
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36717,
+      "pr_title": "Fix pronunciation audio button rendering (#36641)",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36717",
+      "author": "SathyashreeGunasekaran2007",
+      "state": "open",
+      "linked_issue_numbers": [
+        36641
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36723,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36723",
+      "author": "sathyasubha07",
+      "state": "open",
+      "linked_issue_numbers": [
+        36721
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36737,
+      "pr_title": "Add anime quote 119",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36737",
+      "author": "Islam-Sobhy-Yousof",
+      "state": "open",
+      "linked_issue_numbers": [
+        36732
       ]
     },
     {
