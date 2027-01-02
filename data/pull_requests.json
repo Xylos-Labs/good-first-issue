@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T14:26:07.092901Z",
+  "generated_at": "2027-01-02T12:56:54.852381Z",
   "repos_tracked": 35,
-  "pr_count": 115,
+  "pr_count": 112,
   "pull_requests": [
     {
       "repo": "JeelGajera/jspdf-md-renderer",
@@ -26,6 +26,17 @@
       ]
     },
     {
+      "repo": "JeelGajera/jspdf-md-renderer",
+      "pr_number": 124,
+      "pr_title": "Support opt-in manual Markdown page breaks",
+      "pr_url": "https://github.com/JeelGajera/jspdf-md-renderer/pull/124",
+      "author": "42potatohead",
+      "state": "open",
+      "linked_issue_numbers": [
+        121
+      ]
+    },
+    {
       "repo": "PicadoLabs/build-with-ai",
       "pr_number": 336,
       "pr_title": "test(export): cover dry run and overwrite protection",
@@ -34,50 +45,6 @@
       "state": "open",
       "linked_issue_numbers": [
         316
-      ]
-    },
-    {
-      "repo": "PicadoLabs/build-with-ai",
-      "pr_number": 338,
-      "pr_title": "refactor(cli): move command handlers into lib modules",
-      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/338",
-      "author": "Riyanshverma",
-      "state": "open",
-      "linked_issue_numbers": [
-        317
-      ]
-    },
-    {
-      "repo": "PicadoLabs/build-with-ai",
-      "pr_number": 339,
-      "pr_title": "test(export): cover dry run and overwrite protection in every mode",
-      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/339",
-      "author": "Riyanshverma",
-      "state": "open",
-      "linked_issue_numbers": [
-        316
-      ]
-    },
-    {
-      "repo": "PicadoLabs/build-with-ai",
-      "pr_number": 340,
-      "pr_title": "fix(state): keep recovery warnings out of --json output",
-      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/340",
-      "author": "Riyanshverma",
-      "state": "open",
-      "linked_issue_numbers": [
-        312
-      ]
-    },
-    {
-      "repo": "PicadoLabs/build-with-ai",
-      "pr_number": 343,
-      "pr_title": "docs(changelog): record changes since version 1.4.0",
-      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/343",
-      "author": "Hiue259",
-      "state": "open",
-      "linked_issue_numbers": [
-        313
       ]
     },
     {
@@ -133,17 +100,6 @@
       "state": "open",
       "linked_issue_numbers": [
         352
-      ]
-    },
-    {
-      "repo": "PicadoLabs/build-with-ai",
-      "pr_number": 374,
-      "pr_title": "docs(changelog): summarize unreleased changes",
-      "pr_url": "https://github.com/PicadoLabs/build-with-ai/pull/374",
-      "author": "Anurag-S1ngh",
-      "state": "open",
-      "linked_issue_numbers": [
-        313
       ]
     },
     {
@@ -471,6 +427,17 @@
     },
     {
       "repo": "freeCodeCamp/freeCodeCamp",
+      "pr_number": 72047,
+      "pr_title": "fix(client): improve daily challenge calendar accessibility",
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72047",
+      "author": "adamouelb-tech",
+      "state": "open",
+      "linked_issue_numbers": [
+        71819
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
       "pr_number": 72083,
       "pr_title": "fix(client): load challenge demos without the project preview sandbox",
       "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72083",
@@ -478,17 +445,6 @@
       "state": "open",
       "linked_issue_numbers": [
         70200
-      ]
-    },
-    {
-      "repo": "freeCodeCamp/freeCodeCamp",
-      "pr_number": 72096,
-      "pr_title": "fix(a11y): improve daily coding challenge calendar accessibility",
-      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/72096",
-      "author": "debugmode06",
-      "state": "open",
-      "linked_issue_numbers": [
-        71819
       ]
     },
     {
@@ -558,28 +514,6 @@
       ]
     },
     {
-      "repo": "golang/go",
-      "pr_number": 84533,
-      "pr_title": "fmt: add an example for Formatter",
-      "pr_url": "https://github.com/golang/go/pull/84533",
-      "author": "Dairus01",
-      "state": "open",
-      "linked_issue_numbers": [
-        42476
-      ]
-    },
-    {
-      "repo": "golang/go",
-      "pr_number": 84534,
-      "pr_title": "regexp: add an example for flags",
-      "pr_url": "https://github.com/golang/go/pull/84534",
-      "author": "Dairus01",
-      "state": "open",
-      "linked_issue_numbers": [
-        24136
-      ]
-    },
-    {
       "repo": "keephq/keep",
       "pr_number": 7070,
       "pr_title": "feat(alerts): support bulk self-assignment of selected alerts",
@@ -613,6 +547,17 @@
       ]
     },
     {
+      "repo": "kestra-io/kestra",
+      "pr_number": 24341,
+      "pr_title": "fix(core): keep non-string values in replace and escapeChar filters",
+      "pr_url": "https://github.com/kestra-io/kestra/pull/24341",
+      "author": "ducnt3",
+      "state": "open",
+      "linked_issue_numbers": [
+        24340
+      ]
+    },
+    {
       "repo": "kstonekuan/tambourine-voice",
       "pr_number": 334,
       "pr_title": "Feat: add a warehouse receiving dictation example",
@@ -621,17 +566,6 @@
       "state": "open",
       "linked_issue_numbers": [
         74
-      ]
-    },
-    {
-      "repo": "kubernetes/kubernetes",
-      "pr_number": 145565,
-      "pr_title": "core/v1, validation: migrate PodSpec.RestartPolicy to declarative validation",
-      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145565",
-      "author": "Dhiraj706Sardar",
-      "state": "open",
-      "linked_issue_numbers": [
-        145215
       ]
     },
     {
@@ -646,102 +580,36 @@
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36583,
-      "pr_title": "add new japanese idiom",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36583",
-      "author": "matz2009",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145588,
+      "pr_title": "api: migrate PodSpec.DNSConfig list limits to declarative validation",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145588",
+      "author": "Aakashwije",
       "state": "open",
       "linked_issue_numbers": [
-        36427
+        145215
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36586,
-      "pr_title": "content: add new japanese false friend",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36586",
-      "author": "wojciechwierzbicki645",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145591,
+      "pr_title": "Validate Pod supplementalGroupsPolicy declaratively",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145591",
+      "author": "shyamkrishna21",
       "state": "open",
       "linked_issue_numbers": [
-        36584
+        145215
       ]
     },
     {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36589,
-      "pr_title": "fix(vocabulary): filter duplicate meaning distractors",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36589",
-      "author": "Gon270",
+      "repo": "kubernetes/kubernetes",
+      "pr_number": 145597,
+      "pr_title": "added declarative validation for two Pod topology spread policies",
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/145597",
+      "author": "shyamkrishna21",
       "state": "open",
       "linked_issue_numbers": [
-        33855
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36598,
-      "pr_title": "content: add new wallpaper url #4",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36598",
-      "author": "surajsinh111",
-      "state": "open",
-      "linked_issue_numbers": [
-        36595
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36610,
-      "pr_title": "theme: add new Ruby Kabuki theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36610",
-      "author": "Sanjhi807",
-      "state": "open",
-      "linked_issue_numbers": [
-        36602
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36614,
-      "pr_title": "content: add Japan fact about capsule hotels",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36614",
-      "author": "Sanjhi807",
-      "state": "open",
-      "linked_issue_numbers": [
-        36605
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36648,
-      "pr_title": "theme: add new Yukata Breeze theme",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36648",
-      "author": "hhxpoint",
-      "state": "open",
-      "linked_issue_numbers": [
-        36635
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36649,
-      "pr_title": "content: add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36649",
-      "author": "hhxpoint",
-      "state": "open",
-      "linked_issue_numbers": [
-        36637
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36681,
-      "pr_title": "Add explanation for '\u301c\u305f\u3089' conditional",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36681",
-      "author": "NishkaPrasan",
-      "state": "open",
-      "linked_issue_numbers": [
-        36675
+        145215
       ]
     },
     {
@@ -779,17 +647,6 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36737,
-      "pr_title": "Add anime quote 119",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36737",
-      "author": "Islam-Sobhy-Yousof",
-      "state": "open",
-      "linked_issue_numbers": [
-        36732
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
       "pr_number": 36746,
       "pr_title": "content: add new grammar point",
       "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36746",
@@ -797,17 +654,6 @@
       "state": "open",
       "linked_issue_numbers": [
         36730
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
-      "pr_number": 36747,
-      "pr_title": "content: add new grammar point",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36747",
-      "author": "Kumar-s75",
-      "state": "open",
-      "linked_issue_numbers": [
-        36618
       ]
     },
     {
@@ -889,17 +735,6 @@
     },
     {
       "repo": "lingdojo/kana-dojo",
-      "pr_number": 36801,
-      "pr_title": "content: add new japan fact",
-      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36801",
-      "author": "nikexiaobai",
-      "state": "open",
-      "linked_issue_numbers": [
-        36795
-      ]
-    },
-    {
-      "repo": "lingdojo/kana-dojo",
       "pr_number": 36809,
       "pr_title": "content: add new video game quote",
       "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36809",
@@ -921,25 +756,135 @@
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1208,
-      "pr_title": "#1169: Add TF030 \u2014 flag MSK cluster with client_broker = \"PLAINTEXT\"",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1208",
-      "author": "zgule3",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36828,
+      "pr_title": "content: add new common mistake",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36828",
+      "author": "mursalhayat1",
       "state": "open",
       "linked_issue_numbers": [
-        1169
+        36818
       ]
     },
     {
-      "repo": "loophalt/loophalt",
-      "pr_number": 1209,
-      "pr_title": "Add TF032: flag GKE master_authorized_networks open to 0.0.0.0/0 (fixes #1171)",
-      "pr_url": "https://github.com/loophalt/loophalt/pull/1209",
-      "author": "kiranhassan1472",
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36829,
+      "pr_title": "content: add new anime quote",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36829",
+      "author": "Islam-Sobhy-Yousof",
       "state": "open",
       "linked_issue_numbers": [
-        1171
+        36732
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36830,
+      "pr_title": "content: add new japanese false friend",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36830",
+      "author": "mursalhayat1",
+      "state": "open",
+      "linked_issue_numbers": [
+        36810
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36831,
+      "pr_title": "content: add new grammar point",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36831",
+      "author": "mursalhayat1",
+      "state": "open",
+      "linked_issue_numbers": [
+        36802
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36832,
+      "pr_title": "content: add new japanese proverb",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36832",
+      "author": "mursalhayat1",
+      "state": "open",
+      "linked_issue_numbers": [
+        36797
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36833,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36833",
+      "author": "mursalhayat1",
+      "state": "open",
+      "linked_issue_numbers": [
+        36795
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36834,
+      "pr_title": "content: add new japanese idiom",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36834",
+      "author": "mursalhayat1",
+      "state": "open",
+      "linked_issue_numbers": [
+        36776
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36835,
+      "pr_title": "content: add new japanese proverb",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36835",
+      "author": "mursalhayat1",
+      "state": "open",
+      "linked_issue_numbers": [
+        36826
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36836,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36836",
+      "author": "mursalhayat1",
+      "state": "open",
+      "linked_issue_numbers": [
+        36824
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36852,
+      "pr_title": "content: add new cultural etiquette tip",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36852",
+      "author": "midhatfullstack81",
+      "state": "open",
+      "linked_issue_numbers": [
+        36850
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36887,
+      "pr_title": "content: add new japan fact",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36887",
+      "author": "raghavjangid72309-svg",
+      "state": "open",
+      "linked_issue_numbers": [
+        36884
+      ]
+    },
+    {
+      "repo": "lingdojo/kana-dojo",
+      "pr_number": 36888,
+      "pr_title": "content: add new regional dialect entry",
+      "pr_url": "https://github.com/lingdojo/kana-dojo/pull/36888",
+      "author": "Prasanna-Nadrajan",
+      "state": "open",
+      "linked_issue_numbers": [
+        36875
       ]
     },
     {
@@ -1121,6 +1066,17 @@
       ]
     },
     {
+      "repo": "loophalt/loophalt",
+      "pr_number": 1317,
+      "pr_title": "GHA004: flag GitHub Actions pinned to a branch (fixes #1181)",
+      "pr_url": "https://github.com/loophalt/loophalt/pull/1317",
+      "author": "caliphajaleeb",
+      "state": "open",
+      "linked_issue_numbers": [
+        1181
+      ]
+    },
+    {
       "repo": "mlco2/codecarbon",
       "pr_number": 1461,
       "pr_title": "docs: update dashboard screenshot",
@@ -1129,6 +1085,17 @@
       "state": "open",
       "linked_issue_numbers": [
         1423
+      ]
+    },
+    {
+      "repo": "nodejs/node",
+      "pr_number": 68816,
+      "pr_title": "test: add known issue tests for confirmed bugs",
+      "pr_url": "https://github.com/nodejs/node/pull/68816",
+      "author": "avivkeller",
+      "state": "open",
+      "linked_issue_numbers": [
+        12606
       ]
     },
     {
